@@ -114,31 +114,29 @@ export function TasksToolbar({
           })}
         </div>
 
-        <div className={cn(box, "w-[142px]")}>
-          <FilterSelect
-            ariaLabel="Priority"
-            value={priority}
-            onChange={(value) => setParam("priority", value)}
-            options={PRIORITIES}
-            className="h-8 w-full min-w-0 text-[12.5px]"
-          />
-        </div>
+        {/* the trigger already carries the app's field border, so it is used bare:
+            a wrapper here reads as a box inside a box */}
+        <FilterSelect
+          ariaLabel="Priority"
+          value={priority}
+          onChange={(value) => setParam("priority", value)}
+          options={PRIORITIES}
+          className="h-[46px]! w-[142px] min-w-0 text-[12.5px]"
+        />
 
-        <div className={cn(box, "w-[158px]")}>
-          <FilterSelect
-            ariaLabel="Owner"
-            value={owner}
-            onChange={(value) => setParam("owner", value)}
-            options={[{ value: "", label: "Anyone" }, ...owners.map((user) => ({ value: user.id, label: user.name }))]}
-            className="h-8 w-full min-w-0 text-[12.5px]"
-          />
-        </div>
+        <FilterSelect
+          ariaLabel="Owner"
+          value={owner}
+          onChange={(value) => setParam("owner", value)}
+          options={[{ value: "", label: "Anyone" }, ...owners.map((user) => ({ value: user.id, label: user.name }))]}
+          className="h-[46px]! w-[158px] min-w-0 text-[12.5px]"
+        />
 
         {hasExtras ? (
           <button
             type="button"
             onClick={clearExtras}
-            className="h-[44px] shrink-0 cursor-pointer rounded-2xl border border-relay-hairline px-3 text-[12.5px] font-medium text-relay-text-2 transition-colors hover:bg-relay-raised hover:text-white"
+            className="h-[46px] shrink-0 cursor-pointer rounded-2xl border border-relay-hairline px-3 text-[12.5px] font-medium text-relay-text-2 transition-colors hover:bg-relay-raised hover:text-white"
           >
             Clear
           </button>
