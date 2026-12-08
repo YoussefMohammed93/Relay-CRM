@@ -69,6 +69,15 @@ export default function CompaniesLoading() {
         </table>
         </div>
       </div>
+
+      {/* the pager row the real page ends with, so nothing jumps when data lands */}
+      <div className="flex flex-col gap-3 border-t border-relay-hairline-soft pt-3 sm:flex-row sm:items-center sm:justify-between">
+        <Skeleton className="h-4 w-44" />
+        <div className="flex items-center justify-between gap-2 sm:justify-end sm:gap-3">
+          <Skeleton className="h-9 w-[124px] rounded-xl" />
+          <Skeleton className="h-8 w-[172px] rounded-xl" />
+        </div>
+      </div>
     </div>
   );
 }

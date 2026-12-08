@@ -19,7 +19,7 @@ export default function ContactsLoading() {
         <Skeleton className="h-9 w-[130px] rounded-xl" />
       </div>
 
-      <div className="glass border border-relay-card-border overflow-hidden rounded-2xl">
+      <div className="surface border border-relay-card-border overflow-hidden rounded-2xl">
         <div className="border-b border-relay-hairline px-4 py-3">
           <Skeleton className="h-3 w-full max-w-[520px]" />
         </div>
@@ -40,6 +40,15 @@ export default function ContactsLoading() {
             <Skeleton className="hidden h-4 w-16 lg:block" />
           </div>
         ))}
+      </div>
+
+      {/* the pager row the real page ends with, so nothing jumps when data lands */}
+      <div className="flex flex-col gap-3 border-t border-relay-hairline-soft pt-3 sm:flex-row sm:items-center sm:justify-between">
+        <Skeleton className="h-4 w-40" />
+        <div className="flex items-center justify-between gap-2 sm:justify-end sm:gap-3">
+          <Skeleton className="h-9 w-[124px] rounded-xl" />
+          <Skeleton className="h-8 w-[172px] rounded-xl" />
+        </div>
       </div>
     </div>
   );

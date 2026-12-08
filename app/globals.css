@@ -158,6 +158,19 @@
   --relay-raised: rgba(255, 255, 255, 0.045);
   --relay-raised-hover: rgba(255, 255, 255, 0.07);
   --relay-rim: rgba(255, 255, 255, 0.5);
+
+  /* --- Dashboard backdrop, dashboard only ---------------------------------
+     The art he approved, used as the file itself: blue mist entering from the
+     left, falling off to near-black on the right. It sits above the page
+     background and below the content, covers the content area at every width
+     without stretching (cover keeps the 1.78 ratio and crops instead), and is
+     anchored left so the glow stays where it was drawn.
+
+     --relay-dashboard-card-alpha is the single number that decides how much of
+     the glow reads through the KPI cards: 0 is clear glass, 1 is a solid card. */
+  --relay-dashboard-backdrop: url("/dashboard-backdrop.png");
+  --relay-dashboard-backdrop-brightness: 0.9;
+  --relay-dashboard-card-alpha: 0.55;
 }
 
 @theme inline {
@@ -265,6 +278,33 @@
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
+  }
+
+  /* The dashboard backdrop: above the page background, below the content.
+     It lives inside the dashboard's own stacking context, so it never covers
+     the sidebar, the topbar or the mobile nav. */
+  .dashboard-backdrop {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+    background-image: var(--relay-dashboard-backdrop);
+    background-position: left center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: brightness(var(--relay-dashboard-backdrop-brightness)) saturate(1.05);
+    pointer-events: none;
+  }
+
+  /* A dashboard card: the same glass as every other surface, except the
+     surface alpha is its own token so the art and the card are tuned
+     together with one number. */
+  .dashboard-card {
+    position: relative;
+    background: rgba(8, 16, 36, var(--relay-dashboard-card-alpha));
+    backdrop-filter: var(--relay-blur);
+    -webkit-backdrop-filter: var(--relay-blur);
+    border: 1px solid var(--relay-card-border);
+    box-shadow: 0 30px 70px -34px rgba(0, 3, 12, 0.9);
   }
 }
 

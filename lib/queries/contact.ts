@@ -1,4 +1,6 @@
 import { prisma } from "@/lib/db";
+import { Prisma } from "@/lib/generated/prisma/client";
+import { DEFAULT_PAGE_SIZE, paged, type PageRequest, type Paged } from "@/lib/pagination";
 
 export type ContactListItem = {
   id: string;
@@ -23,67 +25,106 @@ export type ContactFilters = {
   sort?: "name" | "pipeline" | "activity";
 };
 
-export async function listContacts(filters: ContactFilters = {}): Promise<ContactListItem[]> {
-  const { q, ownerId, companyId, source, sort = "name" } = filters;
+type ContactRow = {
+  id: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  title: string | null;
+  company_id: string | null;
+  company_name: string | null;
+  owner_name: string | null;
+  owner_color: string | null;
+  open_deals: number;
+  open_pipeline: number;
+  last_activity: Date | null;
+};
 
-  const rows = await prisma.contact.findMany({
-    where: {
-      archivedAt: null,
-      ...(ownerId ? { ownerId } : {}),
-      ...(companyId ? { companyId } : {}),
-      ...(source ? { source: source as never } : {}),
-      ...(q
-        ? {
-            OR: [
-              { firstName: { contains: q, mode: "insensitive" as const } },
-              { lastName: { contains: q, mode: "insensitive" as const } },
-              { email: { contains: q, mode: "insensitive" as const } },
-              { title: { contains: q, mode: "insensitive" as const } },
-              { company: { name: { contains: q, mode: "insensitive" as const } } },
-            ],
-          }
-        : {}),
-    },
-    include: {
-      owner: { select: { name: true, avatarColor: true } },
-      company: { select: { id: true, name: true } },
-      deals: { select: { amount: true, status: true, lastActivityAt: true } },
-    },
-  });
+/** Every sort ends with the unique id, so paging can never repeat or skip a row. */
+const CONTACT_ORDER = {
+  name: Prisma.sql`ct."firstName" ASC, ct."lastName" ASC, ct.id ASC`,
+  pipeline: Prisma.sql`open_pipeline DESC, ct."firstName" ASC, ct."lastName" ASC, ct.id ASC`,
+  activity: Prisma.sql`last_activity DESC NULLS LAST, ct."firstName" ASC, ct."lastName" ASC, ct.id ASC`,
+} as const;
 
-  const items = rows.map((row) => {
-    const open = row.deals.filter((d) => d.status === "OPEN");
-    const lastActivity = row.deals.reduce<Date | null>((latest, deal) => {
-      if (!latest || deal.lastActivityAt > latest) return deal.lastActivityAt;
-      return latest;
-    }, null);
-    return {
-      id: row.id,
-      firstName: row.firstName,
-      lastName: row.lastName,
-      email: row.email,
-      title: row.title,
-      companyId: row.company?.id ?? null,
-      companyName: row.company?.name ?? null,
-      ownerName: row.owner?.name ?? null,
-      ownerColor: row.owner?.avatarColor ?? "slate",
-      openDeals: open.length,
-      openPipeline: open.reduce((sum, d) => sum + Number(d.amount), 0),
-      lastActivity,
-    };
-  });
+/**
+ * Same contract as the companies list: one count plus one page query, both over
+ * the same filters, so the pager and the rows can never disagree.
+ */
+export async function listContacts(
+  filters: ContactFilters = {},
+  request: PageRequest = { page: 1, pageSize: DEFAULT_PAGE_SIZE },
+): Promise<Paged<ContactListItem>> {
+  const { q, ownerId, companyId, source } = filters;
+  const order = CONTACT_ORDER[filters.sort ?? "name"] ?? CONTACT_ORDER.name;
+  const term = q?.trim() ? `%${q.trim()}%` : null;
 
-  items.sort((a, b) => {
-    if (sort === "pipeline") return b.openPipeline - a.openPipeline;
-    if (sort === "activity") {
-      const at = a.lastActivity?.getTime() ?? 0;
-      const bt = b.lastActivity?.getTime() ?? 0;
-      return bt - at;
+  const from = Prisma.sql`
+    FROM "Contact" ct
+    LEFT JOIN "Company" co ON co.id = ct."companyId"
+  `;
+
+  const where = Prisma.sql`
+    WHERE ct."archivedAt" IS NULL
+    ${ownerId ? Prisma.sql`AND ct."ownerId" = ${ownerId}` : Prisma.empty}
+    ${companyId ? Prisma.sql`AND ct."companyId" = ${companyId}` : Prisma.empty}
+    ${source ? Prisma.sql`AND ct.source::text = ${source}` : Prisma.empty}
+    ${
+      term
+        ? Prisma.sql`AND (ct."firstName" ILIKE ${term} OR ct."lastName" ILIKE ${term} OR ct.email ILIKE ${term} OR ct.title ILIKE ${term} OR co.name ILIKE ${term})`
+        : Prisma.empty
     }
-    return `${a.firstName} ${a.lastName}`.localeCompare(`${b.firstName} ${b.lastName}`);
-  });
+  `;
 
-  return items;
+  const [counted] = await prisma.$queryRaw<{ count: number }[]>(Prisma.sql`
+    SELECT count(*)::int AS count ${from} ${where}
+  `);
+  const total = Number(counted?.count ?? 0);
+
+  const pageCount = Math.max(1, Math.ceil(total / request.pageSize));
+  const page = Math.min(Math.max(1, request.page), pageCount);
+  const offset = (page - 1) * request.pageSize;
+
+  const rows =
+    total === 0
+      ? []
+      : await prisma.$queryRaw<ContactRow[]>(Prisma.sql`
+          SELECT
+            ct.id,
+            ct."firstName" AS first_name,
+            ct."lastName" AS last_name,
+            ct.email,
+            ct.title,
+            co.id AS company_id,
+            co.name AS company_name,
+            u.name AS owner_name,
+            u."avatarColor" AS owner_color,
+            (SELECT count(*) FROM "Deal" d WHERE d."contactId" = ct.id AND d.status = 'OPEN')::int AS open_deals,
+            COALESCE((SELECT sum(d.amount) FROM "Deal" d WHERE d."contactId" = ct.id AND d.status = 'OPEN'), 0)::float8 AS open_pipeline,
+            (SELECT max(d."lastActivityAt") FROM "Deal" d WHERE d."contactId" = ct.id) AS last_activity
+          ${from}
+          LEFT JOIN "User" u ON u.id = ct."ownerId"
+          ${where}
+          ORDER BY ${order}
+          LIMIT ${request.pageSize} OFFSET ${offset}
+        `);
+
+  const items: ContactListItem[] = rows.map((row) => ({
+    id: row.id,
+    firstName: row.first_name,
+    lastName: row.last_name,
+    email: row.email,
+    title: row.title,
+    companyId: row.company_id,
+    companyName: row.company_name,
+    ownerName: row.owner_name,
+    ownerColor: row.owner_color ?? "slate",
+    openDeals: Number(row.open_deals),
+    openPipeline: Number(row.open_pipeline),
+    lastActivity: row.last_activity,
+  }));
+
+  return paged(items, total, { page, pageSize: request.pageSize });
 }
 
 export async function getContactDetail(id: string) {
