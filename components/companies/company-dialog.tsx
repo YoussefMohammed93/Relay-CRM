@@ -17,7 +17,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, inputClass, popupSurface, secondaryButtonClass, selectClass } from "@/components/ui/field";
+import { Field, inputClass, popupSurface, secondaryButtonClass } from "@/components/ui/field";
+import { FilterSelect } from "@/components/ui/filter-select";
 import { companyInput } from "@/lib/schemas/company";
 import { createCompany, updateCompany } from "@/lib/actions/company";
 
@@ -154,14 +155,19 @@ export function CompanyDialog({
             </Field>
 
             <Field label="Size" htmlFor="company-size" error={form.formState.errors.size?.message}>
-              <select id="company-size" className={`${selectClass} w-full`} {...form.register("size")}>
-                <option value="">Not set</option>
-                {Object.entries(SIZE_LABEL).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
+              <FilterSelect
+                ariaLabel="Company size"
+                value={String(form.watch("size") ?? "")}
+                onChange={(value) => {
+                  form.setValue("size", (value || undefined) as FormValues["size"], { shouldDirty: true });
+                  form.clearErrors("size");
+                }}
+                className="w-full"
+                options={[
+                  { value: "", label: "Not set" },
+                  ...Object.entries(SIZE_LABEL).map(([value, label]) => ({ value, label })),
+                ]}
+              />
             </Field>
 
             <Field label="Location" htmlFor="company-location" error={form.formState.errors.location?.message}>
@@ -175,14 +181,16 @@ export function CompanyDialog({
           </div>
 
           <Field label="Owner" htmlFor="company-owner" error={form.formState.errors.ownerId?.message}>
-            <select id="company-owner" className={`${selectClass} w-full`} {...form.register("ownerId")}>
-              <option value="">Me</option>
-              {owners.map((owner) => (
-                <option key={owner.id} value={owner.id}>
-                  {owner.name}
-                </option>
-              ))}
-            </select>
+            <FilterSelect
+              ariaLabel="Owner"
+              value={form.watch("ownerId") ?? ""}
+              onChange={(value) => {
+                form.setValue("ownerId", value, { shouldDirty: true });
+                form.clearErrors("ownerId");
+              }}
+              className="w-full"
+              options={[{ value: "", label: "Me" }, ...owners.map((owner) => ({ value: owner.id, label: owner.name }))]}
+            />
           </Field>
 
           <DialogFooter className="mt-2">

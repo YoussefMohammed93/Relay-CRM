@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 
 import { selectClass } from "@/components/ui/field";
+import { FilterSelect } from "@/components/ui/filter-select";
 
 export function CompaniesToolbar({
   owners,
@@ -53,44 +54,36 @@ export function CompaniesToolbar({
         />
       </div>
 
-      <select
-        aria-label="Filter by owner"
-        className={`${selectClass} flex-1 sm:flex-none sm:w-auto sm:min-w-[140px]`}
+      <FilterSelect
+        ariaLabel="Filter by owner"
         value={params.get("owner") ?? ""}
-        onChange={(event) => setParam("owner", event.target.value)}
-      >
-        <option value="">All owners</option>
-        {owners.map((owner) => (
-          <option key={owner.id} value={owner.id}>
-            {owner.name}
-          </option>
-        ))}
-      </select>
+        onChange={(value) => setParam("owner", value)}
+        className="flex-1 sm:flex-none sm:min-w-[150px]"
+        options={[{ value: "", label: "All owners" }, ...owners.map((o) => ({ value: o.id, label: o.name }))]}
+      />
 
-      <select
-        aria-label="Filter by industry"
-        className={`${selectClass} flex-1 sm:flex-none sm:w-auto sm:min-w-[140px]`}
+      <FilterSelect
+        ariaLabel="Filter by industry"
         value={params.get("industry") ?? ""}
-        onChange={(event) => setParam("industry", event.target.value)}
-      >
-        <option value="">All industries</option>
-        {industries.map((industry) => (
-          <option key={industry} value={industry}>
-            {industry}
-          </option>
-        ))}
-      </select>
+        onChange={(value) => setParam("industry", value)}
+        className="flex-1 sm:flex-none sm:min-w-[150px]"
+        options={[
+          { value: "", label: "All industries" },
+          ...industries.map((industry) => ({ value: industry, label: industry })),
+        ]}
+      />
 
-      <select
-        aria-label="Sort"
-        className={`${selectClass} w-auto min-w-[130px]`}
+      <FilterSelect
+        ariaLabel="Sort"
         value={params.get("sort") ?? "name"}
-        onChange={(event) => setParam("sort", event.target.value === "name" ? "" : event.target.value)}
-      >
-        <option value="name">Name A-Z</option>
-        <option value="pipeline">Pipeline</option>
-        <option value="activity">Last activity</option>
-      </select>
+        onChange={(value) => setParam("sort", value === "name" ? "" : value)}
+        className="sm:min-w-[150px]"
+        options={[
+          { value: "name", label: "Name A-Z" },
+          { value: "pipeline", label: "Pipeline" },
+          { value: "activity", label: "Last activity" },
+        ]}
+      />
     </div>
   );
 }

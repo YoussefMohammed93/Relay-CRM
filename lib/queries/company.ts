@@ -125,7 +125,6 @@ export async function getCompanyDetail(id: string) {
 export async function companyFilterOptions() {
   const [owners, industries] = await Promise.all([
     prisma.user.findMany({
-      where: { isDemo: false },
       select: { id: true, name: true, avatarColor: true },
       orderBy: { name: "asc" },
     }),
