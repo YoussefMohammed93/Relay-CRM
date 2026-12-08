@@ -82,7 +82,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
           />
         )
       ) : (
-        <div className="glass glass-edge overflow-hidden rounded-2xl">
+        <div className="surface overflow-hidden rounded-2xl border border-relay-card-border">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">

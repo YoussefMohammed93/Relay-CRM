@@ -17,7 +17,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, inputClass, popupSurface, selectClass } from "@/components/ui/field";
+import { Field, inputClass, popupSurface, secondaryButtonClass } from "@/components/ui/field";
+import { FilterSelect } from "@/components/ui/filter-select";
 import { dealInput } from "@/lib/schemas/deal";
 import { createDeal } from "@/lib/actions/deal";
 
@@ -133,25 +134,35 @@ export function DealDialog({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Company" htmlFor="deal-company" error={form.formState.errors.companyId?.message}>
-              <select id="deal-company" className={`${selectClass} w-full`} {...form.register("companyId")}>
-                <option value="">Pick a company</option>
-                {companies.map((company) => (
-                  <option key={company.id} value={company.id}>
-                    {company.name}
-                  </option>
-                ))}
-              </select>
+              <FilterSelect
+                ariaLabel="Company"
+                value={String(form.watch("companyId") ?? "")}
+                onChange={(value) => {
+                  form.setValue("companyId", value as FormValues["companyId"], { shouldDirty: true });
+                  form.clearErrors("companyId");
+                }}
+                className="w-full"
+                options={[
+                  { value: "", label: "Pick a company" },
+                  ...companies.map((company) => ({ value: company.id, label: company.name })),
+                ]}
+              />
             </Field>
 
             <Field label="Contact" htmlFor="deal-contact" error={form.formState.errors.contactId?.message}>
-              <select id="deal-contact" className={`${selectClass} w-full`} {...form.register("contactId")}>
-                <option value="">No contact</option>
-                {contactOptions.map((contact) => (
-                  <option key={contact.id} value={contact.id}>
-                    {contact.name}
-                  </option>
-                ))}
-              </select>
+              <FilterSelect
+                ariaLabel="Contact"
+                value={String(form.watch("contactId") ?? "")}
+                onChange={(value) => {
+                  form.setValue("contactId", (value || undefined) as FormValues["contactId"], { shouldDirty: true });
+                  form.clearErrors("contactId");
+                }}
+                className="w-full"
+                options={[
+                  { value: "", label: "No contact" },
+                  ...contactOptions.map((contact) => ({ value: contact.id, label: contact.name })),
+                ]}
+              />
             </Field>
 
             <Field label="Amount (USD)" htmlFor="deal-amount" error={form.formState.errors.amount?.message}>
@@ -174,7 +185,7 @@ export function DealDialog({
               <input
                 id="deal-close"
                 type="date"
-                className={`${inputClass} w-full`}
+                className={`${inputClass} w-full [color-scheme:dark]`}
                 {...form.register("closeDate")}
               />
             </Field>
@@ -185,29 +196,34 @@ export function DealDialog({
               error={form.formState.errors.stageId?.message}
               hint={stage ? `${stage.probability}% probability` : undefined}
             >
-              <select id="deal-stage" className={`${selectClass} w-full`} {...form.register("stageId")}>
-                {stages.map((option) => (
-                  <option key={option.id} value={option.id}>
-                    {option.name}
-                  </option>
-                ))}
-              </select>
+              <FilterSelect
+                ariaLabel="Stage"
+                value={String(form.watch("stageId") ?? "")}
+                onChange={(value) => {
+                  form.setValue("stageId", value as FormValues["stageId"], { shouldDirty: true });
+                  form.clearErrors("stageId");
+                }}
+                className="w-full"
+                options={stages.map((option) => ({ value: option.id, label: option.name }))}
+              />
             </Field>
 
             <Field label="Owner" htmlFor="deal-owner" error={form.formState.errors.ownerId?.message}>
-              <select id="deal-owner" className={`${selectClass} w-full`} {...form.register("ownerId")}>
-                <option value="">Me</option>
-                {owners.map((owner) => (
-                  <option key={owner.id} value={owner.id}>
-                    {owner.name}
-                  </option>
-                ))}
-              </select>
+              <FilterSelect
+                ariaLabel="Owner"
+                value={String(form.watch("ownerId") ?? "")}
+                onChange={(value) => {
+                  form.setValue("ownerId", (value || undefined) as FormValues["ownerId"], { shouldDirty: true });
+                  form.clearErrors("ownerId");
+                }}
+                className="w-full"
+                options={[{ value: "", label: "Me" }, ...owners.map((owner) => ({ value: owner.id, label: owner.name }))]}
+              />
             </Field>
           </div>
 
           <DialogFooter className="mt-2">
-            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={pending}>
+            <Button type="button" onClick={() => setOpen(false)} disabled={pending} className={secondaryButtonClass}>
               Cancel
             </Button>
             <Button type="submit" disabled={pending}>

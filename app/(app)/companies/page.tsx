@@ -84,7 +84,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
             <Link
               key={company.id}
               href={`/companies/${company.id}`}
-              className="surface glass-edge block px-4 py-3 transition-colors active:bg-relay-raised-hover"
+              className="surface block rounded-2xl border border-relay-card-border px-4 py-3 transition-colors active:bg-relay-raised-hover"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -108,7 +108,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
             </Link>
           ))}
         </div>
-        <div className="surface glass-edge hidden overflow-hidden sm:block">
+        <div className="surface hidden overflow-hidden rounded-2xl border border-relay-card-border sm:block">
           <p className="flex items-center justify-between gap-2 border-b border-relay-hairline-soft px-4 py-2 text-[10.5px] font-medium uppercase tracking-[0.12em] text-relay-text-3 sm:hidden">
             Swipe for more
             <span aria-hidden className="text-relay-text-2">→</span>
