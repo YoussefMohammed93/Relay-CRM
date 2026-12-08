@@ -10,7 +10,7 @@ export default function ContactDetailLoading() {
     <div className="flex flex-col gap-5">
       <Skeleton className="h-4 w-20" />
 
-      <div className="surface glass-edge rounded-2xl px-5 py-5">
+      <div className="surface border border-relay-card-border rounded-2xl px-5 py-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <Skeleton className="size-12 shrink-0 rounded-full" />
@@ -42,7 +42,7 @@ export default function ContactDetailLoading() {
 
       <Skeleton className="h-12 w-[320px] max-w-full rounded-2xl" />
 
-      <div className="surface glass-edge overflow-hidden rounded-2xl">
+      <div className="surface border border-relay-card-border overflow-hidden rounded-2xl">
         {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}

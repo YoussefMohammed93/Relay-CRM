@@ -42,7 +42,7 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
         <ArrowLeft size={13} /> Companies
       </Link>
 
-      <header className="surface glass-edge px-5 py-5">
+      <header className="surface border border-relay-card-border px-5 py-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <h1 className="text-2xl font-semibold tracking-tight text-relay-text-1">{company.name}</h1>
@@ -135,11 +135,11 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
 
         <TabsContent value="contacts" className="mt-4">
           {company.contacts.length === 0 ? (
-            <p className="surface glass-edge px-5 py-8 text-center text-sm text-relay-text-3">
+            <p className="surface border border-relay-card-border px-5 py-8 text-center text-sm text-relay-text-3">
               No contacts yet.
             </p>
           ) : (
-            <ul className="surface glass-edge divide-y divide-relay-hairline-soft">
+            <ul className="surface border border-relay-card-border divide-y divide-relay-hairline-soft">
               {company.contacts.map((contact) => (
                 <li key={contact.id} className="flex items-center gap-3 px-4 py-3">
                   <Avatar className="size-8">
@@ -178,11 +178,11 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
 
         <TabsContent value="deals" className="mt-4">
           {company.deals.length === 0 ? (
-            <p className="surface glass-edge px-5 py-8 text-center text-sm text-relay-text-3">
+            <p className="surface border border-relay-card-border px-5 py-8 text-center text-sm text-relay-text-3">
               No deals for this company yet.
             </p>
           ) : (
-            <div className="surface glass-edge overflow-hidden">
+            <div className="surface border border-relay-card-border overflow-hidden">
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
@@ -217,11 +217,11 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
 
         <TabsContent value="activity" className="mt-4">
           {company.activities.length === 0 ? (
-            <p className="surface glass-edge px-5 py-8 text-center text-sm text-relay-text-3">
+            <p className="surface border border-relay-card-border px-5 py-8 text-center text-sm text-relay-text-3">
               Nothing logged against this company yet.
             </p>
           ) : (
-            <ol className="surface glass-edge px-5 py-4">
+            <ol className="surface border border-relay-card-border px-5 py-4">
               {company.activities.map((activity, index) => (
                 <li key={activity.id} className="relative flex gap-3 pb-4 last:pb-0">
                   {index < company.activities.length - 1 ? (
@@ -250,11 +250,11 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
 
         <TabsContent value="emails" className="mt-4">
           {company.emails.length === 0 ? (
-            <p className="surface glass-edge px-5 py-8 text-center text-sm text-relay-text-3">
+            <p className="surface border border-relay-card-border px-5 py-8 text-center text-sm text-relay-text-3">
               No email matched this domain yet.
             </p>
           ) : (
-            <ul className="surface glass-edge divide-y divide-relay-hairline-soft">
+            <ul className="surface border border-relay-card-border divide-y divide-relay-hairline-soft">
               {company.emails.map((email) => (
                 <li key={email.id} className="px-4 py-3">
                   <div className="flex items-baseline justify-between gap-3">

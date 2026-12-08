@@ -6,7 +6,7 @@ export default function CompanyDetailLoading() {
     <div className="flex flex-col gap-5">
       <Skeleton className="h-4 w-24" />
 
-      <div className="surface glass-edge px-5 py-5">
+      <div className="surface border border-relay-card-border px-5 py-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-2">
             <Skeleton className="h-7 w-56" />
@@ -32,7 +32,7 @@ export default function CompanyDetailLoading() {
 
       <Skeleton className="h-12 w-[380px] max-w-full rounded-xl" />
 
-      <div className="surface glass-edge overflow-hidden">
+      <div className="surface border border-relay-card-border overflow-hidden">
         {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}

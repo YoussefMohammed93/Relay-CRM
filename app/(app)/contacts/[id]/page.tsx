@@ -68,7 +68,7 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
         <ArrowLeft size={13} /> Contacts
       </Link>
 
-      <header className="glass glass-edge rounded-2xl px-5 py-5">
+      <header className="glass border border-relay-card-border rounded-2xl px-5 py-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <Avatar className="size-12 shrink-0">
@@ -194,7 +194,7 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
 
         <TabsContent value="deals" className="mt-4">
           {contact.deals.length === 0 ? (
-            <div className="glass glass-edge rounded-2xl px-5 py-8 text-center">
+            <div className="glass border border-relay-card-border rounded-2xl px-5 py-8 text-center">
               <p className="text-sm font-medium text-relay-text-1">No deals for {contact.firstName} yet</p>
               <p className="mt-1 text-[12.5px] text-relay-text-3">
                 A deal carries the amount, the stage and the close date for this relationship.
@@ -202,7 +202,7 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
               <div className="mt-4 flex justify-center">{dealEntry("New deal")}</div>
             </div>
           ) : (
-            <div className="glass glass-edge overflow-hidden rounded-2xl">
+            <div className="glass border border-relay-card-border overflow-hidden rounded-2xl">
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
@@ -257,11 +257,11 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
 
         <TabsContent value="activity" className="mt-4">
           {contact.activities.length === 0 ? (
-            <div className="glass glass-edge rounded-2xl px-5 py-8 text-center text-[12.5px] text-relay-text-3">
+            <div className="glass border border-relay-card-border rounded-2xl px-5 py-8 text-center text-[12.5px] text-relay-text-3">
               Nothing logged for {contact.firstName} yet.
             </div>
           ) : (
-            <ul className="glass glass-edge divide-y divide-relay-hairline-soft rounded-2xl">
+            <ul className="glass border border-relay-card-border divide-y divide-relay-hairline-soft rounded-2xl">
               {contact.activities.map((activity) => (
                 <li key={activity.id} className="flex items-start gap-3 px-4 py-3.5">
                   <Avatar className="mt-0.5 size-7 shrink-0">
@@ -288,11 +288,11 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
 
         <TabsContent value="emails" className="mt-4">
           {contact.emails.length === 0 ? (
-            <div className="glass glass-edge rounded-2xl px-5 py-8 text-center text-[12.5px] text-relay-text-3">
+            <div className="glass border border-relay-card-border rounded-2xl px-5 py-8 text-center text-[12.5px] text-relay-text-3">
               No email synced with {contact.firstName} yet.
             </div>
           ) : (
-            <ul className="glass glass-edge divide-y divide-relay-hairline-soft rounded-2xl">
+            <ul className="glass border border-relay-card-border divide-y divide-relay-hairline-soft rounded-2xl">
               {contact.emails.map((email) => (
                 <li key={email.id} className="flex flex-col gap-1 px-4 py-3.5">
                   <span className="flex items-center justify-between gap-3">

@@ -49,7 +49,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
             owners={owners}
             companies={companies}
             defaultOwnerId={user.id}
-            trigger={<Button size="sm">New contact</Button>}
+            trigger={<Button className="h-9 px-4">New contact</Button>}
           />
         }
       />
@@ -137,10 +137,10 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
               {contacts.map((contact) => (
                 <tr
                   key={contact.id}
-                  className="border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
+                  className="relative cursor-pointer border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
                 >
                   <td className="px-3 py-3 sm:px-4">
-                    <Link href={`/contacts/${contact.id}`} className="group flex items-center gap-3">
+                    <Link href={`/contacts/${contact.id}`} className="group flex items-center gap-3 after:absolute after:inset-0 after:content-['']">
                       <Avatar className="size-8 shrink-0">
                         <AvatarFallback className="text-[11px]">
                           {initials(`${contact.firstName} ${contact.lastName}`)}
@@ -156,7 +156,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
                   </td>
                   <td className="hidden px-4 py-3 text-relay-text-2 md:table-cell">
                     {contact.companyId ? (
-                      <Link href={`/companies/${contact.companyId}`} className="hover:text-relay-text-1">
+                      <Link href={`/companies/${contact.companyId}`} className="relative z-10 hover:text-relay-text-1">
                         {contact.companyName}
                       </Link>
                     ) : (

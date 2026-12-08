@@ -132,10 +132,10 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
                 <tr
                   key={company.id}
                   data-clickable="true"
-                  className="group/row relative border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
+                  className="group/row relative cursor-pointer border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
                 >
                   <td className="sticky left-0 z-10 whitespace-nowrap bg-[#051021] px-4 py-3 shadow-[1px_0_0_0_rgba(255,255,255,0.07)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-6 after:translate-x-full after:bg-gradient-to-r after:from-[#051021] after:to-transparent after:content-[''] transition-colors group-hover/row:bg-[#162131] sm:bg-transparent sm:shadow-none sm:after:hidden sm:group-hover/row:bg-transparent">
-                    <Link href={`/companies/${company.id}`} className="group flex flex-col">
+                    <Link href={`/companies/${company.id}`} className="group flex flex-col after:absolute after:inset-0 after:content-['']">
                       <span className="font-medium text-relay-text-1 group-hover:text-white">
                         {company.name}
                       </span>

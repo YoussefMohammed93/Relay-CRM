@@ -51,7 +51,7 @@ export default async function LoginPage() {
           </div>
         </div>
 
-        <div className="glass glass-edge rounded-3xl p-7">
+        <div className="glass border border-relay-card-border rounded-3xl p-7">
           <h1 className="text-xl font-semibold tracking-tight text-relay-text-1">Sign in</h1>
           <p className="mt-1 text-[13px] leading-relaxed text-relay-text-3">
             Companies, contacts and pipeline in one place.
