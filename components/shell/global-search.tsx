@@ -94,7 +94,7 @@ export function GlobalSearch() {
     <div ref={wrap} className="relative min-w-0 flex-1 max-w-[520px]">
       <MagnifyingGlass
         size={15}
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-relay-text-3"
+        className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-relay-text-3"
       />
       <input
         ref={input}
