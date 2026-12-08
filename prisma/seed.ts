@@ -9,7 +9,7 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL ?? "" }),
 });
 
-const SEED_VERSION = "2026-12-08.2";
+const SEED_VERSION = "2026-12-08.3";
 const PASSWORD = "relay-demo";
 const OWNER_PASSWORD = "relay-owner";
 
@@ -89,31 +89,58 @@ const DEALS = [
 
 async function main() {
   const passwordHash = await bcrypt.hash(PASSWORD, 10);
+  const ownerHash = await bcrypt.hash(OWNER_PASSWORD, 10);
 
-  // The visitor account: sees the whole workspace, changes nothing.
-  const demo = await prisma.user.upsert({
+  // Mona Adel becomes Ibrahim Adel, renamed in place so every deal, contact and
+  // activity that already pointed at her keeps pointing at her.
+  const renamed = await prisma.user.findUnique({ where: { email: "ibrahim@relay.dev" } });
+  if (!renamed) {
+    await prisma.user.updateMany({
+      where: { email: "mona@relay.dev" },
+      data: { email: "ibrahim@relay.dev", name: "Ibrahim Adel" },
+    });
+  }
+
+  // The admin: reads and writes everything.
+  const admin = await prisma.user.upsert({
     where: { email: "youssef@relay.dev" },
-    update: { isDemo: true },
-    create: { name: "Youssef Mohammed", email: "youssef@relay.dev", passwordHash, role: "ADMIN", avatarColor: "blue", isDemo: true },
-  });
-  // The real account, full access, same seeded workspace.
-  const owner = await prisma.user.upsert({
-    where: { email: "owner@relay.dev" },
-    update: { isDemo: false },
+    update: { name: "Youssef Mohammed", role: "ADMIN", isDemo: false, passwordHash: ownerHash },
     create: {
       name: "Youssef Mohammed",
-      email: "owner@relay.dev",
-      passwordHash: await bcrypt.hash(OWNER_PASSWORD, 10),
+      email: "youssef@relay.dev",
+      passwordHash: ownerHash,
       role: "ADMIN",
       avatarColor: "blue",
       isDemo: false,
     },
   });
-  const rep = await prisma.user.upsert({
-    where: { email: "mona@relay.dev" },
-    update: { isDemo: true },
-    create: { name: "Mona Adel", email: "mona@relay.dev", passwordHash, role: "REP", avatarColor: "teal", isDemo: true },
+
+  // The demo: the same workspace, the same role, so not one control goes
+  // missing for a visitor. Only the guard in the mutation path tells them apart.
+  const demo = await prisma.user.upsert({
+    where: { email: "ibrahim@relay.dev" },
+    update: { name: "Ibrahim Adel", role: "ADMIN", isDemo: true },
+    create: {
+      name: "Ibrahim Adel",
+      email: "ibrahim@relay.dev",
+      passwordHash,
+      role: "ADMIN",
+      avatarColor: "teal",
+      isDemo: true,
+    },
   });
+
+  // The extra full-access account from the previous round folds back into the
+  // admin row, so the owner dropdown has one Youssef Mohammed and nothing else.
+  const stale = await prisma.user.findUnique({ where: { email: "owner@relay.dev" } });
+  if (stale) {
+    await prisma.company.updateMany({ where: { ownerId: stale.id }, data: { ownerId: admin.id } });
+    await prisma.contact.updateMany({ where: { ownerId: stale.id }, data: { ownerId: admin.id } });
+    await prisma.deal.updateMany({ where: { ownerId: stale.id }, data: { ownerId: admin.id } });
+    await prisma.task.updateMany({ where: { ownerId: stale.id }, data: { ownerId: admin.id } });
+    await prisma.activity.updateMany({ where: { authorId: stale.id }, data: { authorId: admin.id } });
+    await prisma.user.delete({ where: { id: stale.id } });
+  }
 
   for (const stage of STAGES) {
     await prisma.pipelineStage.upsert({ where: { position: stage.position }, update: stage, create: stage });
@@ -126,7 +153,7 @@ async function main() {
       await prisma.company.upsert({
         where: { domain: company.domain },
         update: {},
-        create: { ...company, ownerId: owner.id },
+        create: { ...company, ownerId: admin.id },
       }),
     );
   }
@@ -159,7 +186,7 @@ async function main() {
       email: `${slug(spec.first)}.${slug(spec.last)}@${company.domain}`,
       title: spec.title,
       companyId: company.id,
-      ownerId: i % 3 === 0 ? rep.id : owner.id,
+      ownerId: i % 3 === 0 ? demo.id : admin.id,
       source: spec.source as "INBOUND" | "REFERRAL" | "OUTBOUND" | "EVENT" | "OTHER",
     };
     const existingId = existingByCompany.get(company.id)?.[slot];
@@ -185,7 +212,7 @@ async function main() {
         title: spec.title,
         companyId: company.id,
         contactId: contact.id,
-        ownerId: i % 4 === 0 ? rep.id : owner.id,
+        ownerId: i % 4 === 0 ? demo.id : admin.id,
         stageId: stage.id,
         amount: spec.amount,
         probability: stage.probability,
@@ -207,7 +234,7 @@ async function main() {
         dealId: deal.id,
         companyId: deal.companyId,
         contactId: deal.contactId,
-        authorId: i % 5 === 0 ? rep.id : owner.id,
+        authorId: i % 5 === 0 ? demo.id : admin.id,
         subject: i % 3 === 0 ? "Follow-up call" : null,
         body: i % 3 === 0 ? "Walked through the timeline and the next step." : "Logged from the seed.",
         occurredAt: new Date(now - i * 0.7 * day),
@@ -266,14 +293,14 @@ async function main() {
 
   await prisma.task.createMany({
     data: [
-      { title: "Send the Helios proposal", dueAt: new Date(now + 1 * day), ownerId: owner.id, dealId: deals[0].id, priority: "HIGH" },
-      { title: "Chase Verity legal comment", dueAt: new Date(now + 3 * day), ownerId: owner.id, dealId: deals[3].id, priority: "MEDIUM" },
-      { title: "Book the Onyx showroom call", dueAt: new Date(now + 5 * day), ownerId: rep.id, dealId: deals[5].id, priority: "LOW" },
+      { title: "Send the Helios proposal", dueAt: new Date(now + 1 * day), ownerId: admin.id, dealId: deals[0].id, priority: "HIGH" },
+      { title: "Chase Verity legal comment", dueAt: new Date(now + 3 * day), ownerId: admin.id, dealId: deals[3].id, priority: "MEDIUM" },
+      { title: "Book the Onyx showroom call", dueAt: new Date(now + 5 * day), ownerId: demo.id, dealId: deals[5].id, priority: "LOW" },
     ],
   });
 
-  console.log(`Seeded ${SEED_VERSION}: 3 users (${demo.email} read-only), ${companies.length} companies, ${contacts.length} contacts, ${deals.length} deals, ${templates.length} emails.`);
-  console.log(`Sign in with youssef@relay.dev / ${PASSWORD}`);
+  console.log(`Seeded ${SEED_VERSION}: 2 users (${demo.email} read-only), ${companies.length} companies, ${contacts.length} contacts, ${deals.length} deals, ${templates.length} emails.`);
+  console.log(`Sign in as ${admin.email} / ${OWNER_PASSWORD} (admin) or ${demo.email} / ${PASSWORD} (demo)`);
 }
 
 main()
