@@ -55,7 +55,9 @@ export default async function MessagePage({
   const canAssign = user.role === "ADMIN";
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
+    /* isolate for the same reason as the list page: the rows' layers must not
+       become the backdrop the sidebar's glass samples. */
+    <div className="isolate grid gap-4 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
       <div className="hidden min-w-0 flex-col gap-3 lg:flex">
         <InboxToolbar counts={counts} />
         <InboxList items={items} selectedId={message.id} search={search.toString()} />
