@@ -91,14 +91,12 @@ export default async function DealsPage({ searchParams }: { searchParams: Search
           label="Weighted"
           value={formatMoney(weighted)}
           caption="Amount × stage probability"
-          className="hidden sm:block"
         />
         <Stat label="Won" value={formatMoney(wonValue)} caption={`${won.length} won · ${lost.length} lost`} />
         <Stat
           label="Average deal"
           value={formatMoney(average)}
           caption={`Across ${deals.length} deals`}
-          className="hidden sm:block"
         />
       </div>
 

@@ -412,3 +412,14 @@
     scrollbar-color: var(--relay-scroll-thumb) var(--relay-scroll-track-tint);
   }
 }
+
+/* A deal card reads as its own surface: more opaque than the plain glass so the
+   title and the company line stay legible over the art, with the card border
+   token rather than the bright rim. */
+.deal-card {
+  position: relative;
+  background: rgba(12, 24, 48, 0.62);
+  backdrop-filter: var(--relay-blur);
+  border: 1px solid var(--relay-card-border);
+  box-shadow: 0 22px 50px -30px rgba(0, 3, 12, 0.85);
+}
