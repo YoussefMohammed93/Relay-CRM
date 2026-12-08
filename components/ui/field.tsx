@@ -36,7 +36,7 @@ export const inputClass =
   "h-9 w-full rounded-xl border border-relay-hairline bg-relay-raised px-3 text-sm text-relay-text-1 placeholder:text-relay-text-3/70 outline-none transition-colors focus:border-relay-accent/60 focus:bg-relay-raised-hover aria-[invalid=true]:border-relay-danger/60 disabled:opacity-60";
 
 export const selectClass =
-  "h-9 appearance-none rounded-xl border border-relay-hairline bg-relay-raised px-3 pr-8 text-sm text-relay-text-1 outline-none transition-colors focus:border-relay-accent/60 aria-[invalid=true]:border-relay-danger/60 disabled:opacity-60";
+  "glass-fill h-9 appearance-none rounded-xl border border-relay-hairline px-3 pr-8 text-sm text-relay-text-1 outline-none transition-colors focus:border-relay-accent/60 aria-[invalid=true]:border-relay-danger/60 disabled:opacity-60";
 
 /** A secondary button: outlined, readable, never a black slab that flips to white. */
 export const secondaryButtonClass =
@@ -55,9 +55,19 @@ export const tabBadgeClass =
 
 /** The trigger for the real Select component, matched to the inputs. */
 export const selectTriggerClass =
-  "h-9 w-full justify-between rounded-xl border border-relay-hairline bg-relay-raised px-3 text-sm text-relay-text-1 hover:bg-relay-raised-hover focus-visible:border-relay-accent/60 focus-visible:ring-0";
+  "glass-fill h-9 w-full justify-between rounded-xl border border-relay-hairline px-3 text-sm text-relay-text-1 hover:border-relay-card-border focus-visible:border-relay-accent/60 focus-visible:ring-0";
 
-/** Popups in this app are glass, never the preset's opaque popover. */
+/** Menus and selects float over the page, so they take the app's glass recipe
+ *  rather than a solid slab. */
+export const menuSurface: React.CSSProperties = {
+  background: "var(--relay-tint)",
+  backdropFilter: "var(--relay-blur)",
+  WebkitBackdropFilter: "var(--relay-blur)",
+  borderColor: "var(--relay-card-border)",
+};
+
+/** Dialogs stay the deepest surface in the app: a form you are filling in needs
+ *  to be readable, so it is glass with a heavy tint rather than clear glass. */
 export const popupSurface: React.CSSProperties = {
   background: "rgba(9, 20, 40, 0.94)",
   backdropFilter: "blur(28px) saturate(140%)",

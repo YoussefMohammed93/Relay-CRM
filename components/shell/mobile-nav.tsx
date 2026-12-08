@@ -23,7 +23,7 @@ export function MobileNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="glass border border-relay-card-border fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-between rounded-2xl bg-relay-surface/96 px-2 py-2 shadow-[0_20px_44px_-22px_rgba(0,3,12,0.92)] backdrop-blur-2xl lg:hidden">
+    <nav className="glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-between rounded-2xl border border-relay-card-border px-2 py-2 shadow-[0_20px_44px_-22px_rgba(0,3,12,0.92)] lg:hidden">
       {NAV.map(({ href, label, Icon }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);
         return (

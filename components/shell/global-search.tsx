@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 
 import { searchWorkspace, type SearchHit } from "@/lib/actions/search";
-import { popupSurface } from "@/components/ui/field";
+import { menuSurface } from "@/components/ui/field";
 
 const GROUPS: SearchHit["group"][] = ["Companies", "Contacts", "Deals"];
 
@@ -108,7 +108,7 @@ export function GlobalSearch() {
         aria-autocomplete="list"
         aria-label="Search companies, contacts and deals"
         placeholder="Search…"
-        className="h-9 w-full rounded-xl border border-relay-hairline bg-relay-raised pl-9 pr-14 text-sm text-relay-text-1 outline-none transition-colors placeholder:text-relay-text-3/70 focus:border-relay-accent/60 focus:bg-relay-raised-hover"
+        className="glass-fill h-9 w-full rounded-xl border border-relay-hairline pl-9 pr-14 text-sm text-relay-text-1 outline-none transition-colors placeholder:text-relay-text-3/70 focus:border-relay-accent/60"
       />
       <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 items-baseline gap-[3px] rounded-md border border-relay-hairline px-1.5 py-[3px] text-relay-text-3 sm:inline-flex">
         <span className="text-[10px] leading-none">⌘</span>
@@ -120,7 +120,7 @@ export function GlobalSearch() {
           id="global-search-results"
           role="listbox"
           className="absolute left-0 right-0 top-11 z-50 max-h-[60vh] overflow-y-auto rounded-2xl border p-1.5 text-relay-text-1 shadow-2xl"
-          style={popupSurface}
+          style={menuSurface}
         >
           {loading && hits.length === 0 ? (
             <p className="px-3 py-3 text-[12.5px] text-relay-text-3">Searching…</p>

@@ -141,7 +141,7 @@ export function DealDialog({
                   form.setValue("companyId", value as FormValues["companyId"], { shouldDirty: true });
                   form.clearErrors("companyId");
                 }}
-                className="w-full"
+                className="w-full bg-relay-raised"
                 options={[
                   { value: "", label: "Pick a company" },
                   ...companies.map((company) => ({ value: company.id, label: company.name })),
@@ -157,7 +157,7 @@ export function DealDialog({
                   form.setValue("contactId", (value || undefined) as FormValues["contactId"], { shouldDirty: true });
                   form.clearErrors("contactId");
                 }}
-                className="w-full"
+                className="w-full bg-relay-raised"
                 options={[
                   { value: "", label: "No contact" },
                   ...contactOptions.map((contact) => ({ value: contact.id, label: contact.name })),
@@ -203,7 +203,7 @@ export function DealDialog({
                   form.setValue("stageId", value as FormValues["stageId"], { shouldDirty: true });
                   form.clearErrors("stageId");
                 }}
-                className="w-full"
+                className="w-full bg-relay-raised"
                 options={stages.map((option) => ({ value: option.id, label: option.name }))}
               />
             </Field>
@@ -216,7 +216,7 @@ export function DealDialog({
                   form.setValue("ownerId", (value || undefined) as FormValues["ownerId"], { shouldDirty: true });
                   form.clearErrors("ownerId");
                 }}
-                className="w-full"
+                className="w-full bg-relay-raised"
                 options={[{ value: "", label: "Me" }, ...owners.map((owner) => ({ value: owner.id, label: owner.name }))]}
               />
             </Field>

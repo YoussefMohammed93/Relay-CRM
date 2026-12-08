@@ -142,7 +142,12 @@
   --relay-danger: #ff7a6b;
   /* the destructive action itself: deep enough to read as danger */
   --relay-danger-strong: #b42318;
-  --relay-tint: rgba(8, 16, 36, 0.36);
+  /* One glass recipe for every translucent surface: the sidebar, cards, fields,
+     selects, menus and the header bar. The alpha is the single number that
+     decides how much art reads through; 0.25 is the sidebar's own value, the
+     look he approved, so everything else is tuned to it. */
+  --relay-glass-alpha: 0.25;
+  --relay-tint: rgba(8, 16, 36, var(--relay-glass-alpha));
   /* Translucent surface for a selected item in a glass bar (mobile nav).
      Light mode gets its own value here rather than inverting this one. */
   --relay-nav-active: rgba(255, 255, 255, 0.082);
@@ -151,7 +156,9 @@
      longer honours, so every surface silently lost its frost. Written once,
      the minifier adds the prefix back for Safari and keeps the standard
      property for Chrome and Firefox. */
-  --relay-blur: blur(30px) saturate(135%) brightness(0.98);
+  /* The sidebar's blur. No brightness() term: it dimmed the art inside every
+     card instead of letting it read through. */
+  --relay-blur: blur(24px) saturate(135%);
   --relay-hairline: rgba(255, 255, 255, 0.14);
   /* one card border, one card corner, used everywhere.
      Same value as --relay-hairline on purpose: a card and the inputs inside it
@@ -164,18 +171,15 @@
   --relay-raised-hover: rgba(255, 255, 255, 0.07);
   --relay-rim: rgba(255, 255, 255, 0.5);
 
-  /* --- Dashboard backdrop, dashboard only ---------------------------------
-     The art he approved, used as the file itself: blue mist entering from the
-     left, falling off to near-black on the right. It sits above the page
-     background and below the content, covers the content area at every width
-     without stretching (cover keeps the 1.78 ratio and crops instead), and is
-     anchored left so the glow stays where it was drawn.
-
-     --relay-dashboard-card-alpha is the single number that decides how much of
-     the glow reads through the KPI cards: 0 is clear glass, 1 is a solid card. */
-  --relay-dashboard-backdrop: url("/dashboard-backdrop.png");
-  --relay-dashboard-backdrop-brightness: 0.9;
-  --relay-dashboard-card-alpha: 0.55;
+  /* --- App backdrop -------------------------------------------------------
+     The art he approved, used as the file itself, on every page of the app
+     except the login screen (which keeps its own). Blue mist entering from the
+     left, a soft bloom at the top right, falling to near-black between them.
+     It sits above the page background and below every piece of chrome; `cover`
+     keeps the 1.78 ratio and crops the right side instead of stretching it, and
+     it is anchored left so the glow stays where it was drawn. */
+  --relay-backdrop: url("/app-backdrop.png");
+  --relay-backdrop-brightness: 0.9;
 }
 
 @theme inline {
@@ -283,31 +287,26 @@
     pointer-events: none;
   }
 
-  /* The dashboard backdrop: the full page, above the page background and below
-     every piece of chrome. The layout renders it for the dashboard route only,
-     and the app shell sits in a higher stacking context (z-10), so the sidebar
-     and the topbar read as glass over the art while the mobile nav stays on top. */
-  .dashboard-backdrop {
+  /* The app backdrop: above the page background, below every piece of chrome.
+     The shell sits in a higher stacking context (z-10), so the sidebar, the
+     header bar and the mobile nav all stay on top of it. */
+  .app-backdrop {
     position: fixed;
     inset: 0;
     z-index: 0;
-    background-image: var(--relay-dashboard-backdrop);
+    background-image: var(--relay-backdrop);
     background-position: left center;
     background-repeat: no-repeat;
     background-size: cover;
-    filter: brightness(var(--relay-dashboard-backdrop-brightness)) saturate(1.05);
+    filter: brightness(var(--relay-backdrop-brightness)) saturate(1.05);
     pointer-events: none;
   }
 
-  /* A dashboard card: the same glass as every other surface, except the
-     surface alpha is its own token so the art and the card are tuned
-     together with one number. */
-  .dashboard-card {
-    position: relative;
-    background: rgba(8, 16, 36, var(--relay-dashboard-card-alpha));
+  /* Anything that should read as glass over the art, at the sidebar's recipe:
+     fields, selects, menus and the header bar. */
+  .glass-fill {
+    background: var(--relay-tint);
     backdrop-filter: var(--relay-blur);
-    border: 1px solid var(--relay-card-border);
-    box-shadow: 0 30px 70px -34px rgba(0, 3, 12, 0.9);
   }
 }
 
