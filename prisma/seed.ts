@@ -3,10 +3,11 @@ config({ path: ".env.local" });
 config();
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../lib/generated/prisma/client";
+import { normalizeDatabaseUrl } from "../lib/db-url";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL ?? "" }),
+  adapter: new PrismaPg({ connectionString: normalizeDatabaseUrl(process.env.DATABASE_URL ?? "") }),
 });
 
 const SEED_VERSION = "2026-12-08.3";
