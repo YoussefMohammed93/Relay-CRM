@@ -302,6 +302,22 @@
     pointer-events: none;
   }
 
+  /* The same art a second time, anchored top right, so the bloom he painted
+     into that corner survives on a wide screen. `cover` on the base copy crops
+     the right third away at 1440, which is exactly where the bloom lives, so
+     this copy brings that corner back; the mask fades it out well before the
+     middle, and the base copy underneath keeps the left glow untouched. */
+  .app-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--relay-backdrop);
+    background-position: right top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    mask-image: radial-gradient(85% 70% at 100% 0%, #000 0%, #000 26%, transparent 72%);
+  }
+
   /* Anything that should read as glass over the art, at the sidebar's recipe:
      fields, selects, menus and the header bar. */
   .glass-fill {
