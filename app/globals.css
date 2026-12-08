@@ -423,3 +423,11 @@
   border: 1px solid var(--relay-card-border);
   box-shadow: 0 22px 50px -30px rgba(0, 3, 12, 0.85);
 }
+
+/* The card in the air is opaque enough that the card beneath it never reads
+   through, which is what made the drag look broken on a phone. */
+.deal-card-dragging {
+  background: rgba(12, 24, 48, 0.94);
+  box-shadow: 0 34px 70px -28px rgba(0, 3, 12, 0.95);
+  cursor: grabbing;
+}

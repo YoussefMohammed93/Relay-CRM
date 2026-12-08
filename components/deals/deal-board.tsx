@@ -155,7 +155,7 @@ export function DealBoard({
 
       <DragOverlay dropAnimation={null} style={dragWidth ? { width: dragWidth } : undefined}>
         {draggingDeal ? (
-          <div className="deal-card w-full rounded-2xl px-3 py-2.5 shadow-2xl">
+          <div className="deal-card deal-card-dragging w-full rounded-2xl px-3 py-2.5 shadow-2xl">
             <p className="line-clamp-2 text-[13px] font-medium leading-snug text-relay-text-1">
               {draggingDeal.title}
             </p>
