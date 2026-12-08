@@ -3,6 +3,8 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 import { requireUser } from "@/lib/auth/session";
 import { companyFilterOptions, listCompanies, type CompanyFilters } from "@/lib/queries/company";
+import { readPageRequest } from "@/lib/pagination";
+import { PagedList } from "@/components/ui/pager";
 import { PageHeader, EmptyState } from "@/components/shell/page-header";
 import { CompaniesToolbar } from "@/components/companies/companies-toolbar";
 import { CompanyDialog } from "@/components/companies/company-dialog";
@@ -17,11 +19,14 @@ type SearchParams = Promise<{
   owner?: string;
   industry?: string;
   sort?: string;
+  page?: string;
+  perPage?: string;
 }>;
 
 export default async function CompaniesPage({ searchParams }: { searchParams: SearchParams }) {
   const user = await requireUser();
   const params = await searchParams;
+  const request = readPageRequest(params);
 
   const filters: CompanyFilters = {
     q: params.q,
@@ -30,10 +35,11 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
     sort: (params.sort as CompanyFilters["sort"]) ?? "name",
   };
 
-  const [{ owners, industries }, companies] = await Promise.all([
+  const [{ owners, industries }, result] = await Promise.all([
     companyFilterOptions(),
-    listCompanies(filters),
+    listCompanies(filters, request),
   ]);
+  const companies = result.items;
 
   const filtered = Boolean(params.q || params.owner || params.industry);
 
@@ -78,7 +84,15 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
           />
         )
       ) : (
-        <>
+        <PagedList
+          total={result.total}
+          page={result.page}
+          pageSize={result.pageSize}
+          pageCount={result.pageCount}
+          firstRow={result.firstRow}
+          lastRow={result.lastRow}
+          noun="companies"
+        >
         <div className="flex flex-col gap-2 sm:hidden">
           {companies.map((company) => (
             <Link
@@ -183,7 +197,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
             />
           </div>
         </div>
-        </>
+        </PagedList>
       )}
     </div>
   );

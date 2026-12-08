@@ -33,6 +33,8 @@ export function ContactsToolbar({
       const next = new URLSearchParams(params.toString());
       if (value) next.set(key, value);
       else next.delete(key);
+      // a filter or sort change starts a new result set, so it starts on page 1
+      next.delete("page");
       router.replace(`${pathname}?${next.toString()}`, { scroll: false });
     },
     [params, pathname, router],

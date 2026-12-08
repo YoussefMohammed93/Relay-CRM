@@ -3,6 +3,8 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 import { requireUser } from "@/lib/auth/session";
 import { contactFormOptions, listContacts, type ContactFilters } from "@/lib/queries/contact";
+import { readPageRequest } from "@/lib/pagination";
+import { PagedList } from "@/components/ui/pager";
 import { PageHeader, EmptyState } from "@/components/shell/page-header";
 import { ContactsToolbar } from "@/components/contacts/contacts-toolbar";
 import { ContactDialog } from "@/components/contacts/contact-dialog";
@@ -18,11 +20,14 @@ type SearchParams = Promise<{
   company?: string;
   source?: string;
   sort?: string;
+  page?: string;
+  perPage?: string;
 }>;
 
 export default async function ContactsPage({ searchParams }: { searchParams: SearchParams }) {
   const user = await requireUser();
   const params = await searchParams;
+  const request = readPageRequest(params);
 
   const filters: ContactFilters = {
     q: params.q,
@@ -32,10 +37,11 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
     sort: (params.sort as ContactFilters["sort"]) ?? "name",
   };
 
-  const [{ owners, companies }, contacts] = await Promise.all([
+  const [{ owners, companies }, result] = await Promise.all([
     contactFormOptions(),
-    listContacts(filters),
+    listContacts(filters, request),
   ]);
+  const contacts = result.items;
 
   const filtered = Boolean(params.q || params.owner || params.company || params.source);
 
@@ -76,13 +82,21 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
                 owners={owners}
                 companies={companies}
                 defaultOwnerId={user.id}
-                trigger={<Button size="sm">New contact</Button>}
+                trigger={<Button className="h-9 px-4">New contact</Button>}
               />
             }
           />
         )
       ) : (
-        <>
+        <PagedList
+          total={result.total}
+          page={result.page}
+          pageSize={result.pageSize}
+          pageCount={result.pageCount}
+          firstRow={result.firstRow}
+          lastRow={result.lastRow}
+          noun="contacts"
+        >
         <div className="flex flex-col gap-2 sm:hidden">
           {contacts.map((contact) => (
             <Link
@@ -192,7 +206,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
             </tbody>
           </table>
         </div>
-        </>
+        </PagedList>
       )}
     </div>
   );
