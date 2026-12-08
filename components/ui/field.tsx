@@ -55,7 +55,7 @@ export const selectTriggerClass =
 
 /** Popups in this app are glass, never the preset's opaque popover. */
 export const popupSurface: React.CSSProperties = {
-  background: "rgba(9, 20, 40, 0.88)",
+  background: "rgba(9, 20, 40, 0.94)",
   backdropFilter: "blur(28px) saturate(140%)",
   WebkitBackdropFilter: "blur(28px) saturate(140%)",
   borderColor: "rgba(255,255,255,0.12)",
