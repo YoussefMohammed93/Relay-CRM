@@ -26,13 +26,18 @@ export function LoginForm() {
     try {
       const result = await signInWithCredentials(values);
       if (!result.ok) {
+        // The message stays until the next attempt: an auth error the user
+        // cannot read is the same as no error at all.
         setServerError(result.message);
         form.setFocus("password");
         setPending(false);
       }
       // on success the action redirects, so the button stays in its pending state
-    } catch {
-      setServerError("Could not reach the server. Check the connection and try again.");
+    } catch (error) {
+      console.error("[login] request failed", error);
+      setServerError(
+        "The sign-in request did not reach the server. Check that the dev server is still running, then try again.",
+      );
       setPending(false);
     }
   });
@@ -48,7 +53,8 @@ export function LoginForm() {
       {serverError ? (
         <p
           role="alert"
-          className="rounded-xl border border-relay-danger/30 bg-relay-danger/10 px-3 py-2 text-[12.5px] leading-relaxed text-relay-danger"
+          aria-live="assertive"
+          className="rounded-xl border border-relay-danger/40 bg-relay-danger/15 px-3 py-2.5 text-[12.5px] leading-relaxed text-relay-danger"
         >
           {serverError}
         </p>

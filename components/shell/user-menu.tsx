@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { GearSix, SignOut } from "@phosphor-icons/react";
 
@@ -31,7 +32,7 @@ export function UserMenu({
           <button
             type="button"
             aria-label="Account menu"
-            className="flex items-center gap-2 rounded-full border border-relay-hairline py-1 pl-1 pr-2.5 text-left transition-colors hover:bg-relay-raised-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-relay-accent/60"
+            className="flex items-center gap-2 rounded-full border border-relay-hairline p-1 text-left sm:py-1 sm:pl-1 sm:pr-2.5 transition-colors hover:bg-relay-raised-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-relay-accent/60"
           >
             <span
               className="grid size-7 place-items-center rounded-full bg-relay-accent-soft text-[11px] font-semibold text-relay-text-1"
@@ -64,17 +65,14 @@ export function UserMenu({
         <DropdownMenuSeparator className="bg-relay-hairline-soft" />
         <div className="p-1">
           <DropdownMenuItem
-            disabled
-            className="flex cursor-not-allowed items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-3/60"
+            render={<Link href="/settings" />}
+            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-white [&_svg]:text-current"
           >
             <GearSix size={15} /> Settings
-            <span className="ml-auto rounded-md border border-relay-hairline px-1.5 py-0.5 text-[10px] text-relay-text-3">
-              قريبًا
-            </span>
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() => signOut({ redirectTo: "/login" })}
-            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-relay-text-1"
+            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-white [&_svg]:text-current"
           >
             <SignOut size={15} /> Sign out
           </DropdownMenuItem>

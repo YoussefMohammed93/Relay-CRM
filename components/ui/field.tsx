@@ -38,9 +38,24 @@ export const inputClass =
 export const selectClass =
   "h-9 appearance-none rounded-xl border border-relay-hairline bg-relay-raised px-3 pr-8 text-sm text-relay-text-1 outline-none transition-colors focus:border-relay-accent/60 aria-[invalid=true]:border-relay-danger/60 disabled:opacity-60";
 
+/** A secondary button: outlined, readable, never a black slab that flips to white. */
+export const secondaryButtonClass =
+  "border-relay-hairline bg-relay-raised text-relay-text-1 hover:border-relay-hairline hover:bg-relay-raised-hover hover:text-white";
+
+/** One tab treatment across the app: real padding, readable label, clear active state. */
+export const tabsListClass =
+  "inline-flex h-auto w-fit items-center gap-1 rounded-xl border border-relay-hairline bg-relay-raised/50 p-1";
+
+export const tabsTriggerClass =
+  "h-8 gap-1.5 rounded-lg px-3 text-[13px] font-medium text-relay-text-2 transition-colors data-active:bg-relay-raised-hover data-active:text-white hover:text-relay-text-1";
+
+/** The trigger for the real Select component, matched to the inputs. */
+export const selectTriggerClass =
+  "h-9 w-full justify-between rounded-xl border border-relay-hairline bg-relay-raised px-3 text-sm text-relay-text-1 hover:bg-relay-raised-hover focus-visible:border-relay-accent/60 focus-visible:ring-0";
+
 /** Popups in this app are glass, never the preset's opaque popover. */
 export const popupSurface: React.CSSProperties = {
-  background: "rgba(9, 20, 40, 0.88)",
+  background: "rgba(9, 20, 40, 0.94)",
   backdropFilter: "blur(28px) saturate(140%)",
   WebkitBackdropFilter: "blur(28px) saturate(140%)",
   borderColor: "rgba(255,255,255,0.12)",

@@ -31,7 +31,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       />
       <div className="relative mx-auto flex min-h-dvh w-full max-w-[1800px]">
         <Sidebar unread={unread} />
-        <div className="flex min-w-0 flex-1 flex-col gap-4 px-3 pb-24 pt-3 lg:px-6 lg:pb-8">
+        <div className="flex min-w-0 flex-1 flex-col gap-4 px-3 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-3 lg:px-6 lg:pb-8">
           <Topbar name={user.name} role={user.role} email={user.email} avatarColor={user.avatarColor} />
           {children}
         </div>
