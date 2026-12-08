@@ -171,6 +171,12 @@
   --relay-raised-hover: rgba(255, 255, 255, 0.07);
   --relay-rim: rgba(255, 255, 255, 0.5);
 
+  /* Scrollbars: one thin glass thumb, no behaviour change. Hover and drag keep
+     the same colour on purpose, so the bar never flickers under the pointer. */
+  --relay-scroll-thumb: rgba(255, 255, 255, 0.16);
+  --relay-scroll-track: transparent;
+  --relay-scroll-track-tint: rgba(255, 255, 255, 0.03);
+
   /* --- App backdrop -------------------------------------------------------
      One art file, on every page of the app except the login screen (which
      keeps its own). Deep navy field, soft blue mist in the lower left and the
@@ -349,3 +355,79 @@
   [role="option"]:hover svg {
     color: currentColor;
   }
+
+/* ---------------------------------------------------------------------------
+   Scrollbars
+   Appearance only: nothing here changes how far a container scrolls, where it
+   lands or how it snaps. The thumb is a thin translucent sliver that picks up
+   the glass behind it, and the track stays out of the way except on the two
+   long-lived surfaces (the page column and the sidebar) where a faint rail
+   helps the eye find the thumb.
+   --------------------------------------------------------------------------- */
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--relay-scroll-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  /* the transparent border + padding-box clip is what keeps it thin inside a
+     10px bar while the hit area stays comfortable */
+  background-color: var(--relay-scroll-thumb);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+/* Same colour while hovered, dragged and idle, so the bar never flickers. */
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--relay-scroll-thumb);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+#app-scroll::-webkit-scrollbar-track,
+#app-sidebar::-webkit-scrollbar-track {
+  background: var(--relay-scroll-track-tint);
+}
+
+/* Firefox, and anything else without the WebKit pseudo-elements. Scoped this
+   way on purpose: Chrome 121+ drops ::-webkit-scrollbar entirely the moment
+   scrollbar-color is set, so the two paths must never be live together. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--relay-scroll-thumb) var(--relay-scroll-track);
+  }
+
+  #app-scroll,
+  #app-sidebar {
+    scrollbar-color: var(--relay-scroll-thumb) var(--relay-scroll-track-tint);
+  }
+}
+
+/* A deal card reads as its own surface: more opaque than the plain glass so the
+   title and the company line stay legible over the art, with the card border
+   token rather than the bright rim. */
+.deal-card {
+  position: relative;
+  background: rgba(12, 24, 48, 0.62);
+  backdrop-filter: var(--relay-blur);
+  border: 1px solid var(--relay-card-border);
+  box-shadow: 0 22px 50px -30px rgba(0, 3, 12, 0.85);
+}
+
+/* The card in the air is opaque enough that the card beneath it never reads
+   through, which is what made the drag look broken on a phone. */
+.deal-card-dragging {
+  background: rgba(12, 24, 48, 0.94);
+  box-shadow: 0 34px 70px -28px rgba(0, 3, 12, 0.95);
+  cursor: grabbing;
+}

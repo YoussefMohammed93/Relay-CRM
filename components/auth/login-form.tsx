@@ -49,7 +49,7 @@ export function LoginForm() {
   });
 
   function useDemo() {
-    form.setValue("email", "youssef@relay.dev", { shouldValidate: false });
+    form.setValue("email", "ibrahim@relay.dev", { shouldValidate: false });
     form.setValue("password", "relay-demo", { shouldValidate: false });
     setServerError(null);
   }

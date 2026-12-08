@@ -9,6 +9,7 @@ export async function requireUser() {
     name: session.user.name ?? "",
     email: session.user.email ?? "",
     role: session.user.role,
+    isDemo: Boolean(session.user.isDemo),
     avatarColor: session.user.avatarColor,
   };
 }

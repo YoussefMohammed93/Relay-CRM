@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import {
   DndContext,
   DragOverlay,
+  MeasuringStrategy,
+  closestCorners,
   MouseSensor,
   TouchSensor,
   useDraggable,
@@ -21,6 +23,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -53,6 +56,7 @@ export function DealBoard({
   const router = useRouter();
   const [items, setItems] = React.useState(deals);
   const [draggingId, setDraggingId] = React.useState<string | null>(null);
+  const [dragWidth, setDragWidth] = React.useState<number | null>(null);
   const [pendingId, setPendingId] = React.useState<string | null>(null);
   const dragEndedAt = React.useRef(0);
 
@@ -103,6 +107,7 @@ export function DealBoard({
 
   function onDragStart(event: DragStartEvent) {
     setDraggingId(String(event.active.id));
+    setDragWidth(event.active.rect.current.initial?.width ?? null);
   }
 
   function onDragEnd(event: DragEndEvent) {
@@ -125,7 +130,14 @@ export function DealBoard({
   const draggingDeal = draggingId ? items.find((item) => item.id === draggingId) ?? null : null;
 
   return (
-    <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={onDragEnd}>
+    <DndContext
+      id="deals-board"
+      sensors={sensors}
+      collisionDetection={closestCorners}
+      measuring={{ droppable: { strategy: MeasuringStrategy.Always } }}
+      onDragStart={onDragStart}
+      onDragEnd={onDragEnd}
+    >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-3 lg:overflow-x-auto lg:pb-2">
         {stages.map((stage) => (
           <BoardColumn
@@ -141,9 +153,9 @@ export function DealBoard({
         ))}
       </div>
 
-      <DragOverlay dropAnimation={null}>
+      <DragOverlay dropAnimation={null} style={dragWidth ? { width: dragWidth } : undefined}>
         {draggingDeal ? (
-          <div className="glass glass-edge w-[252px] rounded-2xl px-3 py-2.5 shadow-2xl">
+          <div className="deal-card deal-card-dragging w-full rounded-2xl px-3 py-2.5 shadow-2xl">
             <p className="line-clamp-2 text-[13px] font-medium leading-snug text-relay-text-1">
               {draggingDeal.title}
             </p>
@@ -263,18 +275,9 @@ function DealCard({
       style={style}
       {...attributes}
       {...listeners}
-      role="button"
-      tabIndex={0}
       aria-label={`${deal.title}, ${deal.companyName}, ${formatMoney(deal.amount)}`}
-      onClick={() => onOpen(deal.id)}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onOpen(deal.id);
-        }
-      }}
       className={cn(
-        "glass glass-edge group/card relative rounded-2xl px-3 py-2.5 outline-none transition-opacity",
+        "deal-card group/card relative rounded-2xl px-3 py-2.5 outline-none transition-opacity",
         "focus-visible:ring-2 focus-visible:ring-relay-accent/60",
         canMove && "cursor-grab active:cursor-grabbing",
         isDragging && "opacity-30",
@@ -287,10 +290,19 @@ function DealCard({
         </p>
 
         <div
-          className="-mr-1 -mt-0.5 shrink-0"
+          className="-mr-1 -mt-0.5 flex shrink-0 items-center gap-0.5"
           onPointerDown={(event) => event.stopPropagation()}
           onKeyDown={(event) => event.stopPropagation()}
         >
+          {/* an explicit way in, so a drag and a click never share a target */}
+          <button
+            type="button"
+            aria-label={`Open ${deal.title}`}
+            onClick={() => onOpen(deal.id)}
+            className="grid size-6 cursor-pointer place-items-center rounded-lg text-relay-text-3 transition-colors hover:bg-relay-raised-hover hover:text-white sm:opacity-0 sm:group-hover/card:opacity-100 sm:focus-visible:opacity-100"
+          >
+            <ArrowSquareOut size={15} />
+          </button>
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
@@ -316,7 +328,7 @@ function DealCard({
                 <ArrowSquareOut size={15} /> Open deal
               </DropdownMenuItem>
               {canMove && otherStages.length ? (
-                <>
+                <DropdownMenuGroup>
                   <DropdownMenuSeparator className="my-1 bg-relay-hairline-soft" />
                   <DropdownMenuLabel className="px-2 py-1 text-[10.5px] uppercase tracking-[0.12em] text-relay-text-3">
                     Move to
@@ -337,7 +349,7 @@ function DealCard({
                       {stage.name}
                     </DropdownMenuItem>
                   ))}
-                </>
+                </DropdownMenuGroup>
               ) : (
                 <DropdownMenuItem
                   disabled
@@ -351,7 +363,7 @@ function DealCard({
         </div>
       </div>
 
-      <p className="mt-0.5 truncate text-[11.5px] text-relay-text-3">{deal.companyName}</p>
+      <p className="mt-0.5 truncate text-[11.5px] text-relay-text-2">{deal.companyName}</p>
 
       <div className="mt-2 flex items-center justify-between gap-2">
         <span className="text-[12.5px] font-semibold tabular-nums text-relay-text-1">

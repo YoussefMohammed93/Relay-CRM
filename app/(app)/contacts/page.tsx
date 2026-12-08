@@ -54,7 +54,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
           <ContactDialog
             owners={owners}
             companies={companies}
-            defaultOwnerId={user.id}
+            defaultOwnerId={owners.some((o) => o.id === user.id) ? user.id : owners[0]?.id}
             trigger={<Button className="h-9 px-4">New contact</Button>}
           />
         }
@@ -81,7 +81,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
               <ContactDialog
                 owners={owners}
                 companies={companies}
-                defaultOwnerId={user.id}
+                defaultOwnerId={owners.some((o) => o.id === user.id) ? user.id : owners[0]?.id}
                 trigger={<Button className="h-9 px-4">New contact</Button>}
               />
             }

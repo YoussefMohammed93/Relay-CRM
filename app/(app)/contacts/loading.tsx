@@ -15,11 +15,34 @@ export default function ContactsLoading() {
         <Skeleton className="h-9 min-w-[220px] flex-1 rounded-xl" />
         <Skeleton className="h-9 w-[140px] rounded-xl" />
         <Skeleton className="h-9 w-[150px] rounded-xl" />
-        <Skeleton className="h-9 w-[130px] rounded-xl" />
-        <Skeleton className="h-9 w-[130px] rounded-xl" />
+        <Skeleton className="h-9 w-full rounded-xl sm:w-[130px]" />
+        <Skeleton className="h-9 w-full rounded-xl sm:w-[130px]" />
       </div>
 
-      <div className="surface border border-relay-card-border overflow-hidden rounded-2xl">
+      {/* below sm the real page is a card list, so the placeholder is one too */}
+      <div className="flex flex-col gap-2 sm:hidden">
+        {Array.from({ length: 8 }).map((_, index) => (
+          <div key={index} className="surface rounded-2xl border border-relay-card-border px-4 py-3">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <Skeleton className="size-9 shrink-0 rounded-full" />
+                <div className="flex flex-col gap-1.5">
+                  <Skeleton className="h-3.5 w-32" />
+                  <Skeleton className="h-3 w-44" />
+                </div>
+              </div>
+              <Skeleton className="h-3.5 w-16 shrink-0" />
+            </div>
+            <div className="mt-2.5 flex items-center gap-2">
+              <Skeleton className="h-2.5 w-24" />
+              <Skeleton className="h-2.5 w-16" />
+              <Skeleton className="h-2.5 w-12" />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="surface hidden overflow-hidden rounded-2xl border border-relay-card-border sm:block">
         <div className="border-b border-relay-hairline px-4 py-3">
           <Skeleton className="h-3 w-full max-w-[520px]" />
         </div>

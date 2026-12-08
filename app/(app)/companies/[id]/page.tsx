@@ -29,7 +29,7 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
   if (!company) notFound();
 
   const { owners } = await companyFilterOptions();
-  const actor = { id: user.id, role: user.role };
+  const actor = { id: user.id, role: user.role, isDemo: user.isDemo };
   const archiveDenied = deniedReason(actor, "company:archive");
   const editDenied = deniedReason(actor, "company:update");
 

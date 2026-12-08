@@ -19,7 +19,28 @@ export default function CompaniesLoading() {
         <Skeleton className="h-9 w-[130px] rounded-xl" />
       </div>
 
-      <div className="surface border border-relay-card-border overflow-hidden">
+      {/* below sm the real page is a card list, so the placeholder is one too */}
+      <div className="flex flex-col gap-2 sm:hidden">
+        {Array.from({ length: 8 }).map((_, index) => (
+          <div key={index} className="surface rounded-2xl border border-relay-card-border px-4 py-3">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 flex-col gap-1.5">
+                <Skeleton className="h-3.5 w-40" />
+                <Skeleton className="h-3 w-28" />
+              </div>
+              <Skeleton className="h-3.5 w-20 shrink-0" />
+            </div>
+            <div className="mt-2.5 flex items-center gap-2">
+              <Skeleton className="size-5 shrink-0 rounded-full" />
+              <Skeleton className="h-2.5 w-28" />
+              <Skeleton className="h-2.5 w-14" />
+              <Skeleton className="h-2.5 w-16" />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="surface hidden border border-relay-card-border overflow-hidden sm:block">
         <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse text-sm">
           <thead>

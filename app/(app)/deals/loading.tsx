@@ -40,7 +40,7 @@ export default function DealsLoading() {
               <Skeleton className="h-4 w-6 rounded-full" />
             </div>
             {Array.from({ length: column === 0 ? 3 : 2 }).map((__, card) => (
-              <div key={card} className="glass rounded-2xl px-3 py-2.5">
+              <div key={card} className="deal-card rounded-2xl px-3 py-2.5">
                 <Skeleton className="h-3 w-4/5" />
                 <Skeleton className="mt-2 h-2.5 w-1/2" />
                 <div className="mt-3 flex items-center justify-between">
