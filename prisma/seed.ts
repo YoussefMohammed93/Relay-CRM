@@ -10,7 +10,7 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: normalizeDatabaseUrl(process.env.DATABASE_URL ?? "") }),
 });
 
-const SEED_VERSION = "2026-12-08.4";
+const SEED_VERSION = "2026-12-08.5";
 const PASSWORD = "relay-demo";
 const OWNER_PASSWORD = "relay-owner";
 
@@ -297,10 +297,19 @@ async function main() {
     });
   }
 
+  // A spread wide enough for every filter to have something: late, due soon,
+  // closed, owned by the admin and owned by the demo account, and one that
+  // hangs off a contact with no deal at all.
+  const tessellate = contacts.find((contact) => contact.email.endsWith("@tessellate.dev")) ?? contacts[0];
   const seedTasks = [
     { title: "Send the Helios proposal", dueAt: new Date(now + 1 * day), ownerId: admin.id, dealId: deals[0].id, priority: "HIGH" as const },
     { title: "Chase Verity legal comment", dueAt: new Date(now + 3 * day), ownerId: admin.id, dealId: deals[3].id, priority: "MEDIUM" as const },
     { title: "Book the Onyx showroom call", dueAt: new Date(now + 5 * day), ownerId: demo.id, dealId: deals[5].id, priority: "LOW" as const },
+    { title: "Send the Meridian rate card", dueAt: new Date(now - 2 * day), ownerId: admin.id, dealId: deals[6].id, priority: "HIGH" as const },
+    { title: "Answer the Kite & Co brief", dueAt: new Date(now - 6 * day), doneAt: new Date(now - 1 * day), ownerId: admin.id, dealId: deals[2].id, priority: "MEDIUM" as const },
+    { title: "Collect Pallas security answers", dueAt: new Date(now + 2 * day), ownerId: demo.id, dealId: deals[4].id, priority: "MEDIUM" as const },
+    { title: "Confirm the Tessellate intro call", dueAt: new Date(now - 1 * day), ownerId: admin.id, contactId: tessellate.id, priority: "LOW" as const },
+    { title: "Draft the Northwind moodboard", dueAt: new Date(now + 4 * day), doneAt: new Date(now - 3 * day), ownerId: demo.id, dealId: deals[1].id, priority: "LOW" as const },
   ];
   for (const task of seedTasks) {
     const existingTask = await prisma.task.findFirst({ where: { title: task.title } });

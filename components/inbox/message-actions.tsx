@@ -9,6 +9,7 @@ import { ArrowSquareOut, Check, CheckCircle, Plus } from "@phosphor-icons/react"
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Field, inputClass, popupSurface, secondaryButtonClass, selectClass } from "@/components/ui/field";
+import { DatePicker } from "@/components/ui/date-picker";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { assignMessage, createTaskFromMessage, setMessageHandled } from "@/lib/actions/email";
 
@@ -104,12 +105,12 @@ export function MessageActions({
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Due" htmlFor="task-due">
-                <input
+                <DatePicker
                   id="task-due"
-                  type="date"
+                  ariaLabel="Due date"
                   value={taskDue}
-                  onChange={(event) => setTaskDue(event.target.value)}
-                  className={inputClass}
+                  onChange={setTaskDue}
+                  placeholder="No date"
                 />
               </Field>
               <Field label="Priority" htmlFor="task-priority">
@@ -159,7 +160,7 @@ export function MessageActions({
       </Dialog>
 
       {dealId ? (
-        <Button size="sm" className={secondaryButtonClass} render={<Link href={`/deals/${dealId}`} />}>
+        <Button size="sm" nativeButton={false} className={secondaryButtonClass} render={<Link href={`/deals/${dealId}`} />}>
           <ArrowSquareOut size={14} /> {dealTitle ? "Open deal" : "Open deal"}
         </Button>
       ) : null}

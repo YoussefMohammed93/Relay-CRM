@@ -15,6 +15,7 @@ export type Action =
   | "email:handle"
   | "email:assign"
   | "task:create"
+  | "task:done"
   | "pipeline:manage"
   | "team:manage"
   | "demo:control";
@@ -55,6 +56,7 @@ export function can(actor: Actor, action: Action, resource?: Resource): boolean 
     case "activity:create":
     case "email:handle":
     case "task:create":
+    case "task:done":
       return true;
     case "deal:update":
     case "contact:update":

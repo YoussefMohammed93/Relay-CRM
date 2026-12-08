@@ -28,7 +28,7 @@ export async function setMessageHandled(id: string, handled: boolean): Promise<A
 
     await prisma.email.update({
       where: { id },
-      data: { handledAt: handled ? new Date() : null, status: handled ? "READ" : "DELIVERED", readAt: handled ? new Date() : undefined },
+      data: { handledAt: handled ? new Date() : null },
     });
     revalidateInbox(id);
     return { ok: true, id };

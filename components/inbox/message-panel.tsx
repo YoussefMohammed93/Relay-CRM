@@ -51,6 +51,7 @@ export function MessagePanel({
 
         <div className="mt-4 border-t border-relay-hairline-soft pt-4">
           <MessageActions
+            key={message.id}
             id={message.id}
             handled={message.handled}
             assigneeId={message.assigneeId}
