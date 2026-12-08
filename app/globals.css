@@ -177,9 +177,9 @@
      left, a soft bloom at the top right, falling to near-black between them.
      It sits above the page background and below every piece of chrome; `cover`
      keeps the 1.78 ratio and crops the right side instead of stretching it, and
-     it is anchored left so the glow stays where it was drawn. */
+     it is anchored left so the glow stays where it was drawn. The art is shown
+     at the strength he authored it: no brightness term on the layer. */
   --relay-backdrop: url("/app-backdrop.png");
-  --relay-backdrop-brightness: 0.9;
 }
 
 @theme inline {
@@ -298,24 +298,29 @@
     background-position: left center;
     background-repeat: no-repeat;
     background-size: cover;
-    filter: brightness(var(--relay-backdrop-brightness)) saturate(1.05);
     pointer-events: none;
   }
 
   /* The same art a second time, anchored top right, so the bloom he painted
      into that corner survives on a wide screen. `cover` on the base copy crops
      the right third away at 1440, which is exactly where the bloom lives, so
-     this copy brings that corner back; the mask fades it out well before the
-     middle, and the base copy underneath keeps the left glow untouched. */
+     this copy brings that corner back.
+
+     It is enlarged: at 1:1 the bloom is a 250px patch that sits under the header
+     bar and reads as a slightly lighter black. Magnified it becomes the soft
+     wash he asked for, and it is still his art, not a re-drawn glow. The mask
+     holds it at full strength across the corner and fades it out long before
+     the middle, so the centre stays exactly as dark as it was and the base copy
+     underneath keeps the left glow untouched. */
   .app-backdrop::after {
     content: "";
     position: absolute;
     inset: 0;
     background-image: var(--relay-backdrop);
-    background-position: right top;
+    background-position: 100% 0;
     background-repeat: no-repeat;
-    background-size: cover;
-    mask-image: radial-gradient(85% 70% at 100% 0%, #000 0%, #000 26%, transparent 72%);
+    background-size: 300% auto;
+    mask-image: radial-gradient(100% 85% at 100% 0%, #000 0%, #000 42%, transparent 88%);
   }
 
   /* Anything that should read as glass over the art, at the sidebar's recipe:
