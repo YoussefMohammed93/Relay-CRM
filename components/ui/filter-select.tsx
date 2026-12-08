@@ -1,7 +1,7 @@
 "use client";
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { popupSurface, selectTriggerClass } from "@/components/ui/field";
+import { menuSurface, selectTriggerClass } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
 export type SelectOption = { value: string; label: string };
@@ -40,7 +40,7 @@ export function FilterSelect({
       <SelectTrigger aria-label={ariaLabel} className={cn(selectTriggerClass, "w-auto min-w-[130px]", className)}>
         <SelectValue />
       </SelectTrigger>
-      <SelectContent className="border border-relay-card-border p-1" style={popupSurface}>
+      <SelectContent className="border border-relay-card-border p-1" style={menuSurface}>
         {items.map((item) => (
           <SelectItem
             key={item.value}

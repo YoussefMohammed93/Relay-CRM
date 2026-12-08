@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { popupSurface } from "@/components/ui/field";
+import { menuSurface } from "@/components/ui/field";
 import { initials } from "@/lib/format";
 
 export function UserMenu({
@@ -48,7 +48,7 @@ export function UserMenu({
         align="end"
         sideOffset={8}
         className="w-64 rounded-2xl border p-0 text-relay-text-1"
-        style={popupSurface}
+        style={menuSurface}
       >
         <div className="flex items-center gap-3 px-3 py-3">
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-relay-accent-soft text-[12px] font-semibold">

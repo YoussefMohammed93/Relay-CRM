@@ -38,6 +38,36 @@ export function PagedList({ total, page, pageSize, pageCount, firstRow, lastRow,
   // the page being fetched: the pill names it while the old rows are still on screen
   const [target, setTarget] = React.useState<number | null>(null);
   const listRef = React.useRef<HTMLDivElement>(null);
+  // where the pill sits, measured against the part of the table that is on screen
+  const [pillTop, setPillTop] = React.useState<number | null>(null);
+
+  // The pill belongs in the middle of the table, and on a phone the table is
+  // taller than the window: centring on the whole element would push the pill
+  // below the fold, so it is centred on the visible slice instead.
+  React.useLayoutEffect(() => {
+    if (!pending) {
+      setPillTop(null);
+      return;
+    }
+    const box = listRef.current;
+    if (!box) return;
+    const scroller = document.getElementById("app-scroll");
+    const place = () => {
+      const rect = box.getBoundingClientRect();
+      const viewTop = scroller ? scroller.getBoundingClientRect().top : 0;
+      const viewBottom = scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight;
+      const top = Math.max(rect.top, viewTop);
+      const bottom = Math.min(rect.bottom, viewBottom);
+      setPillTop(Math.round((top + bottom) / 2 - rect.top));
+    };
+    place();
+    window.addEventListener("resize", place);
+    scroller?.addEventListener("scroll", place, { passive: true });
+    return () => {
+      window.removeEventListener("resize", place);
+      scroller?.removeEventListener("scroll", place);
+    };
+  }, [pending]);
 
   const go = React.useCallback(
     (next: { page?: number; pageSize?: number }) => {
@@ -54,15 +84,15 @@ export function PagedList({ total, page, pageSize, pageCount, firstRow, lastRow,
       const query = search.toString();
       setTarget(nextPage);
 
-      // Land at the top of the list instead of mid-list: the rows under the
-      // cursor are about to be replaced, so the eye belongs at the top. Motion
-      // is skipped when the person asked for reduced motion.
-      const list = listRef.current;
-      if (list) {
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const top = list.getBoundingClientRect().top + window.scrollY - 16;
-        window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
-      }
+      // Back to the very top of the page, so the search bar and the filters are
+      // in view when the new page lands, not just the first row. The header bar
+      // lives inside the scroll container, so scrolling that to 0 does it.
+      // Motion is skipped when the person asked for reduced motion.
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
+      const scroller = document.getElementById("app-scroll");
+      if (scroller) scroller.scrollTo({ top: 0, behavior });
+      else window.scrollTo({ top: 0, behavior });
 
       startTransition(() => {
         router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
@@ -87,7 +117,10 @@ export function PagedList({ total, page, pageSize, pageCount, firstRow, lastRow,
         </div>
 
         {pending ? (
-          <div className="pointer-events-none absolute inset-0 z-20 flex items-start justify-center pt-20">
+          <div
+            className="pointer-events-none absolute inset-x-0 z-20 flex -translate-y-1/2 justify-center"
+            style={{ top: pillTop ?? "50%" }}
+          >
             <span
               role="status"
               aria-live="polite"
