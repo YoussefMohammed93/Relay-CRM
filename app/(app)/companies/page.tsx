@@ -79,31 +79,31 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
         )
       ) : (
         <div className="surface glass-edge overflow-hidden">
-          <div className="relative overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
+          <p className="flex items-center gap-1.5 px-3 py-2 text-[11.5px] text-relay-text-3 sm:hidden">
+            Swipe the table sideways for the rest of the columns
+            <span aria-hidden>→</span>
+          </p>
+          <div className="relative overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+          <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
-                <th className="px-4 py-3 font-medium">Company</th>
-                <th className="hidden px-4 py-3 font-medium md:table-cell">Industry</th>
-                <th className="hidden px-4 py-3 font-medium text-right sm:table-cell">Contacts</th>
+                <th className="sticky left-0 z-20 bg-[color-mix(in_oklab,var(--relay-surface)_92%,black)] px-4 py-3 font-medium shadow-[10px_0_14px_-8px_rgba(0,0,0,0.95)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-16 after:translate-x-full after:bg-gradient-to-r after:from-black/95 after:to-transparent after:content-[''] sm:after:hidden">Company</th>
+                <th className="px-4 py-3 font-medium">Industry</th>
+                <th className="px-4 py-3 font-medium text-right">Contacts</th>
                 <th className="px-4 py-3 font-medium text-right">Open pipeline</th>
-                <th className="hidden px-4 py-3 font-medium lg:table-cell">Owner</th>
-                <th className="hidden px-4 py-3 font-medium lg:table-cell">Last activity</th>
-                <th className="hidden w-10 px-2 py-3 sm:table-cell" />
+                <th className="px-4 py-3 font-medium">Owner</th>
+                <th className="px-4 py-3 font-medium">Last activity</th>
+                <th className="w-10 px-2 py-3" />
               </tr>
             </thead>
             <tbody>
               {companies.map((company) => (
                 <tr
                   key={company.id}
+                  data-clickable="true"
                   className="relative border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
                 >
-                  <td className="px-3 py-3 sm:px-4">
-                    <Link
-                      href={`/companies/${company.id}`}
-                      className="absolute inset-0 z-10"
-                      aria-label={`Open ${company.name}`}
-                    />
+                  <td className="sticky left-0 z-10 whitespace-nowrap bg-[color-mix(in_oklab,var(--relay-surface)_92%,black)] px-3 py-3 shadow-[10px_0_14px_-8px_rgba(0,0,0,0.95)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-16 after:translate-x-full after:bg-gradient-to-r after:from-black/95 after:to-transparent after:content-[''] sm:bg-transparent sm:px-4 sm:after:hidden">
                     <Link href={`/companies/${company.id}`} className="group flex flex-col">
                       <span className="font-medium text-relay-text-1 group-hover:text-white">
                         {company.name}
@@ -111,16 +111,21 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
                       <span className="text-[12px] text-relay-text-3">{company.domain ?? "No domain"}</span>
                     </Link>
                   </td>
-                  <td className="hidden px-4 py-3 text-relay-text-2 md:table-cell">
+                  <td className="px-4 py-3 text-relay-text-2">
+                    <Link
+                      href={`/companies/${company.id}`}
+                      className="absolute inset-0 z-10"
+                      aria-label={`Open ${company.name}`}
+                    />
                     {company.industry ?? "—"}
                   </td>
-                  <td className="hidden px-3 py-3 text-right tabular-nums text-relay-text-2 sm:table-cell sm:px-4">
+                  <td className="px-3 py-3 text-right tabular-nums text-relay-text-2 sm:px-4">
                     {company.contacts}
                   </td>
                   <td className="px-3 py-3 text-right tabular-nums sm:px-4 text-relay-text-1">
                     {formatMoney(company.openPipeline)}
                   </td>
-                  <td className="hidden px-4 py-3 lg:table-cell">
+                  <td className="whitespace-nowrap px-4 py-3">
                     <span className="flex items-center gap-2 text-relay-text-2">
                       <Avatar className="size-6">
                         <AvatarFallback className="text-[10px]">{initials(company.ownerName ?? "—")}</AvatarFallback>
@@ -128,10 +133,10 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
                       {company.ownerName ?? "Unassigned"}
                     </span>
                   </td>
-                  <td className="hidden px-4 py-3 text-relay-text-3 lg:table-cell">
+                  <td className="px-4 py-3 text-relay-text-3">
                     {timeAgo(company.lastActivity)}
                   </td>
-                  <td className="hidden px-2 py-3 text-right sm:table-cell">
+                  <td className="px-2 py-3 text-right">
                     <Link href={`/companies/${company.id}`} aria-label={`Open ${company.name}`}>
                       <ArrowRight size={14} className="text-relay-text-3" />
                     </Link>
@@ -142,7 +147,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
           </table>
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-relay-surface/70 to-transparent sm:hidden"
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-relay-base via-relay-base/60 to-transparent sm:hidden"
           />
           </div>
         </div>

@@ -34,6 +34,17 @@ export function LoginForm() {
       }
       // on success the action redirects, so the button stays in its pending state
     } catch (error) {
+      // A successful sign-in ends in a redirect that surfaces here as a
+      // NEXT_REDIRECT error. It is navigation, not failure: showing a message
+      // for it is the flash of red people see before the dashboard appears.
+      const digest = (error as { digest?: unknown })?.digest;
+      const name = (error as { name?: unknown })?.name;
+      const message = (error as { message?: unknown })?.message;
+      if (process.env.NODE_ENV !== "production") {
+        console.error("[login] caught", JSON.stringify({ digest, name, message }));
+      }
+      if (typeof digest === "string" && digest.startsWith("NEXT_REDIRECT")) return;
+
       console.error("[login] request failed", error);
       setServerError(
         "The sign-in request did not reach the server. Check that the dev server is still running, then try again.",

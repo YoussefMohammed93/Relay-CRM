@@ -44,10 +44,14 @@ export const secondaryButtonClass =
 
 /** One tab treatment across the app: real padding, readable label, clear active state. */
 export const tabsListClass =
-  "inline-flex h-auto w-fit items-center gap-1 rounded-xl border border-relay-hairline bg-relay-raised/50 p-1";
+  "inline-flex h-auto w-fit items-center gap-1 rounded-xl border border-relay-hairline bg-relay-raised/50 p-1.5";
 
 export const tabsTriggerClass =
-  "h-8 gap-1.5 rounded-lg px-3 text-[13px] font-medium text-relay-text-2 transition-colors data-active:bg-relay-raised-hover data-active:text-white hover:text-relay-text-1";
+  "h-10 gap-2 rounded-lg px-3.5 text-[13px] font-medium text-relay-text-2 transition-colors data-active:bg-relay-raised-hover data-active:text-white";
+
+/** The count that sits inside a tab. */
+export const tabBadgeClass =
+  "grid size-5 place-items-center rounded-full bg-white/10 text-[11px] font-medium tabular-nums text-relay-text-2";
 
 /** The trigger for the real Select component, matched to the inputs. */
 export const selectTriggerClass =

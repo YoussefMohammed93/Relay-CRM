@@ -140,6 +140,8 @@
   --relay-success: #34d399;
   --relay-warning: #f3b24b;
   --relay-danger: #ff7a6b;
+  /* the destructive action itself: deep enough to read as danger */
+  --relay-danger-strong: #b42318;
   --relay-tint: rgba(8, 16, 36, 0.36);
   /* Translucent surface for a selected item in a glass bar (mobile nav).
      Light mode gets its own value here rather than inverting this one. */
@@ -168,6 +170,7 @@
   --color-relay-success: var(--relay-success);
   --color-relay-warning: var(--relay-warning);
   --color-relay-danger: var(--relay-danger);
+  --color-relay-danger-strong: var(--relay-danger-strong);
   --color-relay-nav-active: var(--relay-nav-active);
   --color-relay-hairline: var(--relay-hairline);
   --color-relay-card-border: var(--relay-card-border);
@@ -198,6 +201,26 @@
   --border: var(--relay-hairline);
   --input: rgba(255, 255, 255, 0.12);
   --ring: var(--relay-accent);
+}
+
+@layer base {
+  /* Anything clickable shows it. The preset leaves this to the browser default. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="menuitem"],
+  [role="option"],
+  a[href],
+  summary,
+  select:not(:disabled),
+  tbody tr[data-clickable="true"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 @layer components {
@@ -248,3 +271,30 @@
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Interactive states are unlayered so they beat the preset's own focus/hover utilities
+   (`focus:bg-accent` resolves to the preset's LIGHT accent token and flashed white on click). */
+  [data-slot="dropdown-menu-item"]:hover,
+  [data-slot="dropdown-menu-item"][data-highlighted],
+  [data-slot="dropdown-menu-item"]:focus,
+  [data-slot="select-item"]:hover,
+  [data-slot="select-item"][data-highlighted],
+  [data-slot="select-item"]:focus,
+  [data-slot="tabs-trigger"]:hover,
+  [role="menuitem"]:hover,
+  [role="option"]:hover {
+    color: #ffffff;
+    background-color: var(--relay-raised-hover);
+  }
+
+  [data-slot="dropdown-menu-item"]:hover svg,
+  [data-slot="dropdown-menu-item"][data-highlighted] svg,
+  [data-slot="dropdown-menu-item"]:focus svg,
+  [data-slot="select-item"]:hover svg,
+  [data-slot="select-item"][data-highlighted] svg,
+  [data-slot="select-item"]:focus svg,
+  [data-slot="tabs-trigger"]:hover svg,
+  [role="menuitem"]:hover svg,
+  [role="option"]:hover svg {
+    color: currentColor;
+  }

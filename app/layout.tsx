@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Relay", description: "Sales CRM" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={cn("font-sans", manrope.variable, publicSansHeading.variable)}>
+    <html lang="en" className={cn("relay font-sans", manrope.variable, publicSansHeading.variable)}>
       <body>{children}</body>
     </html>
   );
