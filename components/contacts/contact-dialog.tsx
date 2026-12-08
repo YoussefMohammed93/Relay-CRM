@@ -17,7 +17,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, inputClass, popupSurface, selectClass } from "@/components/ui/field";
+import { Field, inputClass, popupSurface, secondaryButtonClass } from "@/components/ui/field";
+import { FilterSelect } from "@/components/ui/filter-select";
 import { contactInput } from "@/lib/schemas/contact";
 import { createContact, updateContact } from "@/lib/actions/contact";
 
@@ -177,41 +178,53 @@ export function ContactDialog({
             </Field>
 
             <Field label="Company" htmlFor="contact-company" error={form.formState.errors.companyId?.message}>
-              <select id="contact-company" className={`${selectClass} w-full`} {...form.register("companyId")}>
-                <option value="">No company</option>
-                {companies.map((company) => (
-                  <option key={company.id} value={company.id}>
-                    {company.name}
-                  </option>
-                ))}
-              </select>
+              <FilterSelect
+                ariaLabel="Company"
+                value={String(form.watch("companyId") ?? "")}
+                onChange={(value) => {
+                  form.setValue("companyId", (value || undefined) as FormValues["companyId"], { shouldDirty: true });
+                  form.clearErrors("companyId");
+                }}
+                className="w-full"
+                options={[
+                  { value: "", label: "No company" },
+                  ...companies.map((company) => ({ value: company.id, label: company.name })),
+                ]}
+              />
             </Field>
 
             <Field label="Source" htmlFor="contact-source" error={form.formState.errors.source?.message}>
-              <select id="contact-source" className={`${selectClass} w-full`} {...form.register("source")}>
-                <option value="">Not set</option>
-                {Object.entries(SOURCE_LABEL).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
+              <FilterSelect
+                ariaLabel="Source"
+                value={String(form.watch("source") ?? "")}
+                onChange={(value) => {
+                  form.setValue("source", (value || undefined) as FormValues["source"], { shouldDirty: true });
+                  form.clearErrors("source");
+                }}
+                className="w-full"
+                options={[
+                  { value: "", label: "Not set" },
+                  ...Object.entries(SOURCE_LABEL).map(([value, label]) => ({ value, label })),
+                ]}
+              />
             </Field>
           </div>
 
           <Field label="Owner" htmlFor="contact-owner" error={form.formState.errors.ownerId?.message}>
-            <select id="contact-owner" className={`${selectClass} w-full`} {...form.register("ownerId")}>
-              <option value="">Me</option>
-              {owners.map((owner) => (
-                <option key={owner.id} value={owner.id}>
-                  {owner.name}
-                </option>
-              ))}
-            </select>
+            <FilterSelect
+              ariaLabel="Owner"
+              value={String(form.watch("ownerId") ?? "")}
+              onChange={(value) => {
+                form.setValue("ownerId", (value || undefined) as FormValues["ownerId"], { shouldDirty: true });
+                form.clearErrors("ownerId");
+              }}
+              className="w-full"
+              options={[{ value: "", label: "Me" }, ...owners.map((owner) => ({ value: owner.id, label: owner.name }))]}
+            />
           </Field>
 
           <DialogFooter className="mt-2">
-            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={pending}>
+            <Button type="button" onClick={() => setOpen(false)} disabled={pending} className={secondaryButtonClass}>
               Cancel
             </Button>
             <Button type="submit" disabled={pending}>

@@ -82,7 +82,45 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
           />
         )
       ) : (
-        <div className="glass glass-edge overflow-hidden rounded-2xl">
+        <>
+        <div className="flex flex-col gap-2 sm:hidden">
+          {contacts.map((contact) => (
+            <Link
+              key={contact.id}
+              href={`/contacts/${contact.id}`}
+              className="surface block rounded-2xl border border-relay-card-border px-4 py-3 transition-colors active:bg-relay-raised-hover"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <Avatar className="size-9 shrink-0">
+                    <AvatarFallback className="text-[11px]">
+                      {initials(`${contact.firstName} ${contact.lastName}`)}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="min-w-0">
+                    <p className="truncate text-[14px] font-medium text-relay-text-1">
+                      {contact.firstName} {contact.lastName}
+                    </p>
+                    <p className="truncate text-[12px] text-relay-text-3">{contact.email}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 text-[13px] tabular-nums text-relay-text-1">
+                  {formatMoney(contact.openPipeline)}
+                </span>
+              </div>
+              <div className="mt-2 flex items-center gap-2 text-[11.5px] text-relay-text-3">
+                <span className="truncate">{contact.companyName ?? "No company"}</span>
+                <span aria-hidden className="text-relay-text-3/60">·</span>
+                <span className="shrink-0">
+                  {contact.openDeals} open {contact.openDeals === 1 ? "deal" : "deals"}
+                </span>
+                <span aria-hidden className="text-relay-text-3/60">·</span>
+                <span className="shrink-0">{timeAgo(contact.lastActivity)}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="surface hidden overflow-hidden rounded-2xl border border-relay-card-border sm:block">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
@@ -154,6 +192,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

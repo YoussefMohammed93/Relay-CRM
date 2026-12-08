@@ -148,8 +148,10 @@
   --relay-nav-active: rgba(255, 255, 255, 0.082);
   --relay-blur: blur(30px) saturate(135%) brightness(0.98);
   --relay-hairline: rgba(255, 255, 255, 0.14);
-  /* one card border, one card corner, used everywhere */
-  --relay-card-border: rgba(255, 255, 255, 0.11);
+  /* one card border, one card corner, used everywhere.
+     Same value as --relay-hairline on purpose: a card and the inputs inside it
+     must never read as two different weights of border. */
+  --relay-card-border: rgba(255, 255, 255, 0.14);
   --radius-card: 1.15rem;
   --relay-skeleton: rgba(255, 255, 255, 0.065);
   --relay-hairline-soft: rgba(255, 255, 255, 0.07);

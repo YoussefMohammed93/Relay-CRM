@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 
 import { selectClass } from "@/components/ui/field";
+import { FilterSelect } from "@/components/ui/filter-select";
 
 const SOURCE_LABEL: Record<string, string> = {
   INBOUND: "Inbound",
@@ -60,58 +61,47 @@ export function ContactsToolbar({
         />
       </div>
 
-      <select
-        aria-label="Filter by owner"
-        className={`${selectClass} flex-1 sm:flex-none sm:w-auto sm:min-w-[140px]`}
+      <FilterSelect
+        ariaLabel="Filter by owner"
         value={params.get("owner") ?? ""}
-        onChange={(event) => setParam("owner", event.target.value)}
-      >
-        <option value="">All owners</option>
-        {owners.map((owner) => (
-          <option key={owner.id} value={owner.id}>
-            {owner.name}
-          </option>
-        ))}
-      </select>
+        onChange={(value) => setParam("owner", value)}
+        className="flex-1 sm:flex-none sm:min-w-[150px]"
+        options={[{ value: "", label: "All owners" }, ...owners.map((owner) => ({ value: owner.id, label: owner.name }))]}
+      />
 
-      <select
-        aria-label="Filter by company"
-        className={`${selectClass} flex-1 sm:flex-none sm:w-auto sm:min-w-[150px]`}
+      <FilterSelect
+        ariaLabel="Filter by company"
         value={params.get("company") ?? ""}
-        onChange={(event) => setParam("company", event.target.value)}
-      >
-        <option value="">All companies</option>
-        {companies.map((company) => (
-          <option key={company.id} value={company.id}>
-            {company.name}
-          </option>
-        ))}
-      </select>
+        onChange={(value) => setParam("company", value)}
+        className="flex-1 sm:flex-none sm:min-w-[150px]"
+        options={[
+          { value: "", label: "All companies" },
+          ...companies.map((company) => ({ value: company.id, label: company.name })),
+        ]}
+      />
 
-      <select
-        aria-label="Filter by source"
-        className={`${selectClass} flex-1 sm:flex-none sm:w-auto sm:min-w-[130px]`}
+      <FilterSelect
+        ariaLabel="Filter by source"
         value={params.get("source") ?? ""}
-        onChange={(event) => setParam("source", event.target.value)}
-      >
-        <option value="">Any source</option>
-        {Object.entries(SOURCE_LABEL).map(([value, label]) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </select>
+        onChange={(value) => setParam("source", value)}
+        className="flex-1 sm:flex-none sm:min-w-[150px]"
+        options={[
+          { value: "", label: "Any source" },
+          ...Object.entries(SOURCE_LABEL).map(([value, label]) => ({ value, label })),
+        ]}
+      />
 
-      <select
-        aria-label="Sort"
-        className={`${selectClass} w-auto min-w-[130px]`}
+      <FilterSelect
+        ariaLabel="Sort"
         value={params.get("sort") ?? "name"}
-        onChange={(event) => setParam("sort", event.target.value === "name" ? "" : event.target.value)}
-      >
-        <option value="name">Name A-Z</option>
-        <option value="pipeline">Pipeline</option>
-        <option value="activity">Last activity</option>
-      </select>
+        onChange={(value) => setParam("sort", value === "name" ? "" : value)}
+        className="w-full sm:w-auto sm:min-w-[150px]"
+        options={[
+          { value: "name", label: "Name A-Z" },
+          { value: "pipeline", label: "Pipeline" },
+          { value: "activity", label: "Last activity" },
+        ]}
+      />
     </div>
   );
 }
