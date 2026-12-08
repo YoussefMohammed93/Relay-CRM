@@ -12,6 +12,9 @@ export type Action =
   | "company:update"
   | "company:archive"
   | "activity:create"
+  | "email:handle"
+  | "email:assign"
+  | "task:create"
   | "pipeline:manage"
   | "team:manage"
   | "demo:control";
@@ -39,6 +42,7 @@ export function can(actor: Actor, action: Action, resource?: Resource): boolean 
   switch (action) {
     case "deal:delete":
     case "deal:reassign":
+    case "email:assign":
     case "contact:archive":
     case "company:archive":
     case "pipeline:manage":
@@ -49,6 +53,8 @@ export function can(actor: Actor, action: Action, resource?: Resource): boolean 
     case "contact:create":
     case "company:create":
     case "activity:create":
+    case "email:handle":
+    case "task:create":
       return true;
     case "deal:update":
     case "contact:update":
@@ -69,6 +75,7 @@ export function deniedReason(actor: Actor, action: Action): string | null {
     case "deal:delete":
       return "Only an admin can archive or delete records.";
     case "deal:reassign":
+    case "email:assign":
       return "Only an admin can change the owner.";
     case "pipeline:manage":
       return "Only an admin can edit the pipeline.";

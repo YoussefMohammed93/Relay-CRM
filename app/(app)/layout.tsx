@@ -7,9 +7,10 @@ import { Toaster } from "@/components/ui/sonner";
 
 export const dynamic = "force-dynamic";
 
-async function unreadCount(): Promise<number> {
+async function unhandledCount(): Promise<number> {
   try {
-    return await prisma.email.count({ where: { readAt: null, direction: "INBOUND" } });
+    // the badge counts what still needs an answer, not what has been opened
+    return await prisma.email.count({ where: { handledAt: null, direction: "INBOUND" } });
   } catch {
     return 0;
   }
@@ -17,7 +18,7 @@ async function unreadCount(): Promise<number> {
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
-  const unread = await unreadCount();
+  const unread = await unhandledCount();
 
   return (
     <div className="relay h-dvh overflow-hidden bg-relay-base text-relay-text-1">

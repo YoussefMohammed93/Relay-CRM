@@ -10,7 +10,7 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: normalizeDatabaseUrl(process.env.DATABASE_URL ?? "") }),
 });
 
-const SEED_VERSION = "2026-12-08.3";
+const SEED_VERSION = "2026-12-08.4";
 const PASSWORD = "relay-demo";
 const OWNER_PASSWORD = "relay-owner";
 
@@ -263,42 +263,50 @@ async function main() {
     const contact = contacts[i % contacts.length];
     const company = companies[i % companies.length];
     const deal = deals[i % deals.length];
+    const state = {
+      fromName: `${contact.firstName} ${contact.lastName}`,
+      fromAddress: contact.email,
+      // the older half has been opened, the newer half has not
+      status: (i < 6 ? "READ" : "DELIVERED") as "READ" | "DELIVERED",
+      readAt: i < 6 ? new Date(now - i * 0.6 * day + 3600_000) : null,
+      // a couple already answered, a couple owned by the admin so "assigned to me" has content
+      handledAt: i === 1 || i === 4 ? new Date(now - i * 0.6 * day + 7200_000) : null,
+      assigneeId: i === 2 || i === 8 ? admin.id : null,
+    };
     const existing = await prisma.email.findFirst({ where: { templateKey: template.key } });
     if (existing) {
-      // keep the sender in step with the contact it belongs to
-      await prisma.email.update({
-        where: { id: existing.id },
-        data: { fromName: `${contact.firstName} ${contact.lastName}`, fromAddress: contact.email },
-      });
+      // keep the sender in step with the contact it belongs to, and the read/handled state stable
+      await prisma.email.update({ where: { id: existing.id }, data: state });
       continue;
     }
     await prisma.email.create({
       data: {
         direction: "INBOUND",
-        fromName: `${contact.firstName} ${contact.lastName}`,
-        fromAddress: contact.email,
         toAddress: "youssef@relay.dev",
         subject: template.subject,
         body: template.body,
         snippet: template.body.slice(0, 140),
         threadId: `seed-${i}`,
         sentAt: new Date(now - i * 0.6 * day),
-        status: "DELIVERED",
         templateKey: template.key,
         contactId: contact.id,
         companyId: company.id,
         dealId: deal.id,
+        ...state,
       },
     });
   }
 
-  await prisma.task.createMany({
-    data: [
-      { title: "Send the Helios proposal", dueAt: new Date(now + 1 * day), ownerId: admin.id, dealId: deals[0].id, priority: "HIGH" },
-      { title: "Chase Verity legal comment", dueAt: new Date(now + 3 * day), ownerId: admin.id, dealId: deals[3].id, priority: "MEDIUM" },
-      { title: "Book the Onyx showroom call", dueAt: new Date(now + 5 * day), ownerId: demo.id, dealId: deals[5].id, priority: "LOW" },
-    ],
-  });
+  const seedTasks = [
+    { title: "Send the Helios proposal", dueAt: new Date(now + 1 * day), ownerId: admin.id, dealId: deals[0].id, priority: "HIGH" as const },
+    { title: "Chase Verity legal comment", dueAt: new Date(now + 3 * day), ownerId: admin.id, dealId: deals[3].id, priority: "MEDIUM" as const },
+    { title: "Book the Onyx showroom call", dueAt: new Date(now + 5 * day), ownerId: demo.id, dealId: deals[5].id, priority: "LOW" as const },
+  ];
+  for (const task of seedTasks) {
+    const existingTask = await prisma.task.findFirst({ where: { title: task.title } });
+    if (existingTask) continue;
+    await prisma.task.create({ data: task });
+  }
 
   console.log(`Seeded ${SEED_VERSION}: 2 users (${demo.email} read-only), ${companies.length} companies, ${contacts.length} contacts, ${deals.length} deals, ${templates.length} emails.`);
   console.log(`Sign in as ${admin.email} / ${OWNER_PASSWORD} (admin) or ${demo.email} / ${PASSWORD} (demo)`);
