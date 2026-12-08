@@ -126,7 +126,7 @@ export async function pipelineStages() {
 }
 
 export async function dealFilterOptions() {
-  const [owners, companies] = await Promise.all([
+  const [owners, companies, contacts] = await Promise.all([
     prisma.user.findMany({
       where: { isDemo: false },
       select: { id: true, name: true, avatarColor: true },
@@ -137,8 +137,21 @@ export async function dealFilterOptions() {
       select: { id: true, name: true },
       orderBy: { name: "asc" },
     }),
+    prisma.contact.findMany({
+      where: { archivedAt: null },
+      select: { id: true, firstName: true, lastName: true, companyId: true },
+      orderBy: [{ firstName: "asc" }, { lastName: "asc" }],
+    }),
   ]);
-  return { owners, companies };
+  return {
+    owners,
+    companies,
+    contacts: contacts.map((contact) => ({
+      id: contact.id,
+      name: `${contact.firstName} ${contact.lastName}`,
+      companyId: contact.companyId,
+    })),
+  };
 }
 
 export async function getDealDetail(id: string) {
