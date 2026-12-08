@@ -1,0 +1,47 @@
+import { cn } from "@/lib/utils";
+
+export function Field({
+  label,
+  htmlFor,
+  error,
+  hint,
+  className,
+  children,
+}: {
+  label: string;
+  htmlFor?: string;
+  error?: string;
+  hint?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={cn("flex flex-col gap-1.5", className)}>
+      <label htmlFor={htmlFor} className="text-[12px] font-medium text-relay-text-2">
+        {label}
+      </label>
+      {children}
+      {error ? (
+        <p className="text-[11.5px] text-relay-danger" role="alert">
+          {error}
+        </p>
+      ) : hint ? (
+        <p className="text-[11.5px] text-relay-text-3">{hint}</p>
+      ) : null}
+    </div>
+  );
+}
+
+export const inputClass =
+  "h-9 w-full rounded-xl border border-relay-hairline bg-relay-raised px-3 text-sm text-relay-text-1 placeholder:text-relay-text-3/70 outline-none transition-colors focus:border-relay-accent/60 focus:bg-relay-raised-hover aria-[invalid=true]:border-relay-danger/60 disabled:opacity-60";
+
+export const selectClass =
+  "h-9 appearance-none rounded-xl border border-relay-hairline bg-relay-raised px-3 pr-8 text-sm text-relay-text-1 outline-none transition-colors focus:border-relay-accent/60 aria-[invalid=true]:border-relay-danger/60 disabled:opacity-60";
+
+/** Popups in this app are glass, never the preset's opaque popover. */
+export const popupSurface: React.CSSProperties = {
+  background: "rgba(9, 20, 40, 0.88)",
+  backdropFilter: "blur(28px) saturate(140%)",
+  WebkitBackdropFilter: "blur(28px) saturate(140%)",
+  borderColor: "rgba(255,255,255,0.12)",
+};

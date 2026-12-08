@@ -1,12 +1,139 @@
+import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+
+import { requireUser } from "@/lib/auth/session";
+import { companyFilterOptions, listCompanies, type CompanyFilters } from "@/lib/queries/company";
 import { PageHeader, EmptyState } from "@/components/shell/page-header";
+import { CompaniesToolbar } from "@/components/companies/companies-toolbar";
+import { CompanyDialog } from "@/components/companies/company-dialog";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { formatMoney, initials, timeAgo } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-export default function CompaniesPage() {
+type SearchParams = Promise<{
+  q?: string;
+  owner?: string;
+  industry?: string;
+  sort?: string;
+}>;
+
+export default async function CompaniesPage({ searchParams }: { searchParams: SearchParams }) {
+  const user = await requireUser();
+  const params = await searchParams;
+
+  const filters: CompanyFilters = {
+    q: params.q,
+    ownerId: params.owner,
+    industry: params.industry,
+    sort: (params.sort as CompanyFilters["sort"]) ?? "name",
+  };
+
+  const [{ owners, industries }, companies] = await Promise.all([
+    companyFilterOptions(),
+    listCompanies(filters),
+  ]);
+
+  const filtered = Boolean(params.q || params.owner || params.industry);
+
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader title="Companies" subtitle="Accounts, their contacts and their pipeline." />
-      <EmptyState title="No companies yet" body="Phase 2 adds the list, the detail page with contacts, deals and activity, and archive." />
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Companies"
+        subtitle="Accounts, their contacts and their pipeline."
+        action={
+          <CompanyDialog
+            owners={owners}
+            defaultOwnerId={user.id}
+            trigger={<Button size="sm">New company</Button>}
+          />
+        }
+      />
+
+      <CompaniesToolbar owners={owners} industries={industries} />
+
+      {companies.length === 0 ? (
+        filtered ? (
+          <EmptyState
+            title="No companies match those filters"
+            body="Clear the search or pick a different owner. Filters live in the URL, so this view is shareable as it stands."
+            action={
+              <Button variant="outline" size="sm" render={<Link href="/companies" />}>
+                Clear filters
+              </Button>
+            }
+          />
+        ) : (
+          <EmptyState
+            title="No companies yet"
+            body="Add the first account and its contacts, deals and activity will collect here."
+            action={
+              <CompanyDialog
+                owners={owners}
+                defaultOwnerId={user.id}
+                trigger={<Button size="sm">New company</Button>}
+              />
+            }
+          />
+        )
+      ) : (
+        <div className="glass glass-edge overflow-hidden rounded-2xl">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
+                <th className="px-4 py-3 font-medium">Company</th>
+                <th className="hidden px-4 py-3 font-medium md:table-cell">Industry</th>
+                <th className="px-4 py-3 font-medium text-right">Contacts</th>
+                <th className="px-4 py-3 font-medium text-right">Open pipeline</th>
+                <th className="hidden px-4 py-3 font-medium lg:table-cell">Owner</th>
+                <th className="hidden px-4 py-3 font-medium lg:table-cell">Last activity</th>
+                <th className="hidden w-10 px-2 py-3 sm:table-cell" />
+              </tr>
+            </thead>
+            <tbody>
+              {companies.map((company) => (
+                <tr
+                  key={company.id}
+                  className="border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
+                >
+                  <td className="px-3 py-3 sm:px-4">
+                    <Link href={`/companies/${company.id}`} className="group flex flex-col">
+                      <span className="font-medium text-relay-text-1 group-hover:text-white">
+                        {company.name}
+                      </span>
+                      <span className="text-[12px] text-relay-text-3">{company.domain ?? "No domain"}</span>
+                    </Link>
+                  </td>
+                  <td className="hidden px-4 py-3 text-relay-text-2 md:table-cell">
+                    {company.industry ?? "—"}
+                  </td>
+                  <td className="px-3 py-3 text-right tabular-nums sm:px-4 text-relay-text-2">{company.contacts}</td>
+                  <td className="px-3 py-3 text-right tabular-nums sm:px-4 text-relay-text-1">
+                    {formatMoney(company.openPipeline)}
+                  </td>
+                  <td className="hidden px-4 py-3 lg:table-cell">
+                    <span className="flex items-center gap-2 text-relay-text-2">
+                      <Avatar className="size-6">
+                        <AvatarFallback className="text-[10px]">{initials(company.ownerName ?? "—")}</AvatarFallback>
+                      </Avatar>
+                      {company.ownerName ?? "Unassigned"}
+                    </span>
+                  </td>
+                  <td className="hidden px-4 py-3 text-relay-text-3 lg:table-cell">
+                    {timeAgo(company.lastActivity)}
+                  </td>
+                  <td className="hidden px-2 py-3 text-right sm:table-cell">
+                    <Link href={`/companies/${company.id}`} aria-label={`Open ${company.name}`}>
+                      <ArrowRight size={14} className="text-relay-text-3" />
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }
