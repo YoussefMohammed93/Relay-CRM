@@ -25,7 +25,10 @@ export default async function InboxPage({ searchParams }: { searchParams: Search
   if (filter !== "all") search.set("filter", filter);
 
   return (
-    <div className="flex flex-col gap-5">
+    /* isolate: the message rows composite their own layers, and without this the
+       sidebar's glass samples them instead of the app backdrop, so the sidebar
+       reads duller here than on every other page. */
+    <div className="isolate flex flex-col gap-5">
       <PageHeader
         title="Inbox"
         subtitle="Inbound mail, the records it belongs to, and what still needs an answer."
