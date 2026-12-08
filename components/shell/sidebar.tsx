@@ -1,0 +1,60 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Buildings,
+  EnvelopeSimple,
+  GearSix,
+  Kanban,
+  SquaresFour,
+  UsersThree,
+} from "@phosphor-icons/react";
+import { cn } from "@/lib/utils";
+
+const NAV = [
+  { href: "/dashboard", label: "Dashboard", Icon: SquaresFour },
+  { href: "/deals", label: "Deals", Icon: Kanban },
+  { href: "/companies", label: "Companies", Icon: Buildings },
+  { href: "/contacts", label: "Contacts", Icon: UsersThree },
+  { href: "/inbox", label: "Inbox", Icon: EnvelopeSimple },
+  { href: "/settings", label: "Settings", Icon: GearSix },
+] as const;
+
+export function Sidebar({ unread = 0 }: { unread?: number }) {
+  const pathname = usePathname();
+
+  return (
+    <nav className="hidden w-[232px] shrink-0 flex-col gap-1 p-3 lg:flex">
+      <div className="px-3 py-4">
+        <span className="text-sm font-semibold tracking-tight text-relay-text-1">Relay</span>
+        <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-relay-text-3">
+          Sales workspace
+        </p>
+      </div>
+      {NAV.map(({ href, label, Icon }) => {
+        const active = pathname === href || pathname.startsWith(`${href}/`);
+        return (
+          <Link
+            key={href}
+            href={href}
+            className={cn(
+              "flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors",
+              active
+                ? "bg-relay-accent-soft text-relay-text-1"
+                : "text-relay-text-2 hover:bg-white/5 hover:text-relay-text-1",
+            )}
+          >
+            <Icon size={17} weight={active ? "fill" : "regular"} />
+            <span className="flex-1">{label}</span>
+            {href === "/inbox" && unread > 0 ? (
+              <span className="rounded-full bg-relay-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-white">
+                {unread}
+              </span>
+            ) : null}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
