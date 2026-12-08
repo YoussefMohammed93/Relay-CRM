@@ -141,6 +141,9 @@
   --relay-warning: #f3b24b;
   --relay-danger: #ff7a6b;
   --relay-tint: rgba(8, 16, 36, 0.36);
+  /* Translucent surface for a selected item in a glass bar (mobile nav).
+     Light mode gets its own value here rather than inverting this one. */
+  --relay-nav-active: rgba(255, 255, 255, 0.082);
   --relay-blur: blur(30px) saturate(135%) brightness(0.98);
   --relay-hairline: rgba(255, 255, 255, 0.14);
   --relay-rim: rgba(255, 255, 255, 0.5);
@@ -158,6 +161,7 @@
   --color-relay-success: var(--relay-success);
   --color-relay-warning: var(--relay-warning);
   --color-relay-danger: var(--relay-danger);
+  --color-relay-nav-active: var(--relay-nav-active);
 }
 
 /* The app shell scope maps the preset's semantic variables onto Relay,
