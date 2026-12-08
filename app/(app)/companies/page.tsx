@@ -114,7 +114,9 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
                   <td className="hidden px-4 py-3 text-relay-text-2 md:table-cell">
                     {company.industry ?? "—"}
                   </td>
-                  <td className="px-3 py-3 text-right tabular-nums sm:px-4 text-relay-text-2">{company.contacts}</td>
+                  <td className="hidden px-3 py-3 text-right tabular-nums text-relay-text-2 sm:table-cell sm:px-4">
+                    {company.contacts}
+                  </td>
                   <td className="px-3 py-3 text-right tabular-nums sm:px-4 text-relay-text-1">
                     {formatMoney(company.openPipeline)}
                   </td>
