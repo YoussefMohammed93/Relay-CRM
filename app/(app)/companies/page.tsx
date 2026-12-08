@@ -78,7 +78,37 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
           />
         )
       ) : (
-        <div className="surface glass-edge overflow-hidden">
+        <>
+        <div className="flex flex-col gap-2 sm:hidden">
+          {companies.map((company) => (
+            <Link
+              key={company.id}
+              href={`/companies/${company.id}`}
+              className="surface glass-edge block px-4 py-3 transition-colors active:bg-relay-raised-hover"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-[14px] font-medium text-relay-text-1">{company.name}</p>
+                  <p className="truncate text-[12px] text-relay-text-3">{company.domain ?? "No domain"}</p>
+                </div>
+                <span className="shrink-0 text-[13px] tabular-nums text-relay-text-1">
+                  {formatMoney(company.openPipeline)}
+                </span>
+              </div>
+              <div className="mt-2 flex items-center gap-2 text-[11.5px] text-relay-text-3">
+                <Avatar className="size-5 shrink-0">
+                  <AvatarFallback className="text-[9px]">{initials(company.ownerName ?? "—")}</AvatarFallback>
+                </Avatar>
+                <span className="truncate">{company.ownerName ?? "Unassigned"}</span>
+                <span aria-hidden className="text-relay-text-3/60">·</span>
+                <span className="shrink-0">{timeAgo(company.lastActivity)}</span>
+                <span aria-hidden className="text-relay-text-3/60">·</span>
+                <span className="shrink-0">{company.contacts} contacts</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="surface glass-edge hidden overflow-hidden sm:block">
           <p className="flex items-center justify-between gap-2 border-b border-relay-hairline-soft px-4 py-2 text-[10.5px] font-medium uppercase tracking-[0.12em] text-relay-text-3 sm:hidden">
             Swipe for more
             <span aria-hidden className="text-relay-text-2">→</span>
@@ -153,6 +183,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
             />
           </div>
         </div>
+        </>
       )}
     </div>
   );
