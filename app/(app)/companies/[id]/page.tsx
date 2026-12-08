@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowUpRight, EnvelopeSimple, Phone } from "@phosphor-icons/
 
 import { requireUser } from "@/lib/auth/session";
 import { deniedReason } from "@/lib/auth/can";
-import { secondaryButtonClass, tabBadgeClass, tabsListClass, tabsTriggerClass } from "@/components/ui/field";
+import { secondaryButtonClass, tabBadgeClass } from "@/components/ui/field";
 import { getCompanyDetail, companyFilterOptions } from "@/lib/queries/company";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -118,17 +118,17 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
       </header>
 
       <Tabs defaultValue="contacts">
-        <TabsList className={tabsListClass}>
-          <TabsTrigger value="contacts" className={tabsTriggerClass}>
+        <TabsList>
+          <TabsTrigger value="contacts">
             Contacts <span className={tabBadgeClass}>{company.contacts.length}</span>
           </TabsTrigger>
-          <TabsTrigger value="deals" className={tabsTriggerClass}>
+          <TabsTrigger value="deals">
             Deals <span className={tabBadgeClass}>{company.deals.length}</span>
           </TabsTrigger>
-          <TabsTrigger value="activity" className={tabsTriggerClass}>
+          <TabsTrigger value="activity">
             Activity
           </TabsTrigger>
-          <TabsTrigger value="emails" className={tabsTriggerClass}>
+          <TabsTrigger value="emails">
             Emails <span className={tabBadgeClass}>{company.emails.length}</span>
           </TabsTrigger>
         </TabsList>

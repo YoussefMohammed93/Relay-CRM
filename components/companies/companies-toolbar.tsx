@@ -77,7 +77,7 @@ export function CompaniesToolbar({
         ariaLabel="Sort"
         value={params.get("sort") ?? "name"}
         onChange={(value) => setParam("sort", value === "name" ? "" : value)}
-        className="sm:min-w-[150px]"
+        className="w-full sm:w-auto sm:min-w-[150px]"
         options={[
           { value: "name", label: "Name A-Z" },
           { value: "pipeline", label: "Pipeline" },

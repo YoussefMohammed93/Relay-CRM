@@ -78,16 +78,47 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
           />
         )
       ) : (
-        <div className="surface glass-edge overflow-hidden">
-          <p className="flex items-center gap-1.5 px-3 py-2 text-[11.5px] text-relay-text-3 sm:hidden">
-            Swipe the table sideways for the rest of the columns
-            <span aria-hidden>→</span>
+        <>
+        <div className="flex flex-col gap-2 sm:hidden">
+          {companies.map((company) => (
+            <Link
+              key={company.id}
+              href={`/companies/${company.id}`}
+              className="surface glass-edge block px-4 py-3 transition-colors active:bg-relay-raised-hover"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-[14px] font-medium text-relay-text-1">{company.name}</p>
+                  <p className="truncate text-[12px] text-relay-text-3">{company.domain ?? "No domain"}</p>
+                </div>
+                <span className="shrink-0 text-[13px] tabular-nums text-relay-text-1">
+                  {formatMoney(company.openPipeline)}
+                </span>
+              </div>
+              <div className="mt-2 flex items-center gap-2 text-[11.5px] text-relay-text-3">
+                <Avatar className="size-5 shrink-0">
+                  <AvatarFallback className="text-[9px]">{initials(company.ownerName ?? "—")}</AvatarFallback>
+                </Avatar>
+                <span className="truncate">{company.ownerName ?? "Unassigned"}</span>
+                <span aria-hidden className="text-relay-text-3/60">·</span>
+                <span className="shrink-0">{timeAgo(company.lastActivity)}</span>
+                <span aria-hidden className="text-relay-text-3/60">·</span>
+                <span className="shrink-0">{company.contacts} contacts</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="surface glass-edge hidden overflow-hidden sm:block">
+          <p className="flex items-center justify-between gap-2 border-b border-relay-hairline-soft px-4 py-2 text-[10.5px] font-medium uppercase tracking-[0.12em] text-relay-text-3 sm:hidden">
+            Swipe for more
+            <span aria-hidden className="text-relay-text-2">→</span>
           </p>
-          <div className="relative overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
-          <table className="w-full min-w-[720px] border-collapse text-sm">
+          <div className="relative">
+          <div className="overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+          <table className="w-full min-w-[720px] border-collapse text-sm [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap">
             <thead>
               <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
-                <th className="sticky left-0 z-20 bg-[color-mix(in_oklab,var(--relay-surface)_92%,black)] px-4 py-3 font-medium shadow-[10px_0_14px_-8px_rgba(0,0,0,0.95)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-16 after:translate-x-full after:bg-gradient-to-r after:from-black/95 after:to-transparent after:content-[''] sm:after:hidden">Company</th>
+                <th className="sticky left-0 z-20 bg-[#051021] px-4 py-3 font-medium shadow-[1px_0_0_0_rgba(255,255,255,0.07)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-6 after:translate-x-full after:bg-gradient-to-r after:from-[#051021] after:to-transparent after:content-[''] sm:bg-transparent sm:shadow-none sm:after:hidden">Company</th>
                 <th className="px-4 py-3 font-medium">Industry</th>
                 <th className="px-4 py-3 font-medium text-right">Contacts</th>
                 <th className="px-4 py-3 font-medium text-right">Open pipeline</th>
@@ -101,9 +132,9 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
                 <tr
                   key={company.id}
                   data-clickable="true"
-                  className="relative border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
+                  className="group/row relative border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
                 >
-                  <td className="sticky left-0 z-10 whitespace-nowrap bg-[color-mix(in_oklab,var(--relay-surface)_92%,black)] px-3 py-3 shadow-[10px_0_14px_-8px_rgba(0,0,0,0.95)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-16 after:translate-x-full after:bg-gradient-to-r after:from-black/95 after:to-transparent after:content-[''] sm:bg-transparent sm:px-4 sm:after:hidden">
+                  <td className="sticky left-0 z-10 whitespace-nowrap bg-[#051021] px-4 py-3 shadow-[1px_0_0_0_rgba(255,255,255,0.07)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-6 after:translate-x-full after:bg-gradient-to-r after:from-[#051021] after:to-transparent after:content-[''] transition-colors group-hover/row:bg-[#162131] sm:bg-transparent sm:shadow-none sm:after:hidden sm:group-hover/row:bg-transparent">
                     <Link href={`/companies/${company.id}`} className="group flex flex-col">
                       <span className="font-medium text-relay-text-1 group-hover:text-white">
                         {company.name}
@@ -145,12 +176,14 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
               ))}
             </tbody>
           </table>
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-relay-base via-relay-base/60 to-transparent sm:hidden"
-          />
+            </div>
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-relay-base via-relay-base/55 to-transparent sm:hidden"
+            />
           </div>
         </div>
+        </>
       )}
     </div>
   );

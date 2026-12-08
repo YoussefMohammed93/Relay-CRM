@@ -8,6 +8,7 @@ import { contactFormOptions, getContactDetail } from "@/lib/queries/contact";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { tabBadgeClass } from "@/components/ui/field";
 import { ContactDialog } from "@/components/contacts/contact-dialog";
 import { ContactArchiveButton } from "@/components/contacts/contact-archive";
 import { DealDialog } from "@/components/deals/deal-dialog";
@@ -180,9 +181,15 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
 
       <Tabs defaultValue="deals">
         <TabsList>
-          <TabsTrigger value="deals">Deals {contact.deals.length}</TabsTrigger>
-          <TabsTrigger value="activity">Activity {contact.activities.length}</TabsTrigger>
-          <TabsTrigger value="emails">Emails {contact.emails.length}</TabsTrigger>
+          <TabsTrigger value="deals">
+            Deals <span className={tabBadgeClass}>{contact.deals.length}</span>
+          </TabsTrigger>
+          <TabsTrigger value="activity">
+            Activity <span className={tabBadgeClass}>{contact.activities.length}</span>
+          </TabsTrigger>
+          <TabsTrigger value="emails">
+            Emails <span className={tabBadgeClass}>{contact.emails.length}</span>
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="deals" className="mt-4">

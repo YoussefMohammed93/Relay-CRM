@@ -8,12 +8,12 @@ export function PageHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
-      <div>
+    <header className="border-b border-white/10 pb-5">
+      <div className="flex items-start justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight text-relay-text-1">{title}</h1>
-        {subtitle ? <p className="mt-1 text-sm text-relay-text-3">{subtitle}</p> : null}
+        {action ? <div className="shrink-0">{action}</div> : null}
       </div>
-      {action}
+      {subtitle ? <p className="mt-1 text-sm text-relay-text-3">{subtitle}</p> : null}
     </header>
   );
 }

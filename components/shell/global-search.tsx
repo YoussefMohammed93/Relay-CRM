@@ -110,8 +110,9 @@ export function GlobalSearch() {
         placeholder="Search…"
         className="h-9 w-full rounded-xl border border-relay-hairline bg-relay-raised pl-9 pr-14 text-sm text-relay-text-1 outline-none transition-colors placeholder:text-relay-text-3/70 focus:border-relay-accent/60 focus:bg-relay-raised-hover"
       />
-      <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-relay-hairline px-1.5 py-0.5 text-[10px] text-relay-text-3 sm:block">
-        ⌘K
+      <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 items-baseline gap-[3px] rounded-md border border-relay-hairline px-1.5 py-[3px] text-relay-text-3 sm:inline-flex">
+        <span className="text-[10px] leading-none">⌘</span>
+        <span className="text-[11.5px] font-medium leading-none">K</span>
       </kbd>
 
       {showPanel ? (
