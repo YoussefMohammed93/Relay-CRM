@@ -33,9 +33,41 @@ const COMPANIES = [
   { name: "Tessellate", domain: "tessellate.dev", industry: "Software", size: "SMALL", location: "Cairo, EG" },
 ] as const;
 
-const FIRST = ["Mona", "Yara", "Omar", "Laila", "Karim", "Salma", "Tarek", "Nour", "Hana", "Ziad", "Farida", "Rami"];
-const LAST = ["Adel", "Fahmy", "Hassan", "Ibrahim", "Kamel", "Mansour", "Nabil", "Rashid", "Sabry", "Tawfik", "Wahba", "Younis"];
-const TITLES = ["Head of Ops", "Marketing Lead", "Founder", "CTO", "Finance Manager", "Design Director"];
+/**
+ * Twenty four distinct people, three per company, in company order so the
+ * seeded deals keep pointing at a contact from the same company.
+ * Each title belongs to the industry the company works in.
+ */
+const CONTACTS = [
+  { company: 0, first: "Karim", last: "Fahmy", title: "Head of Fleet Operations", source: "INBOUND" },
+  { company: 1, first: "Lena", last: "Brandt", title: "Creative Director", source: "REFERRAL" },
+  { company: 2, first: "Priya", last: "Raman", title: "Marketing Director", source: "OUTBOUND" },
+  { company: 3, first: "Amal", last: "Haddad", title: "Chief Medical Officer", source: "EVENT" },
+  { company: 4, first: "Marcus", last: "Reed", title: "VP of Data", source: "INBOUND" },
+  { company: 5, first: "Layla", last: "Al-Sabah", title: "Principal Designer", source: "REFERRAL" },
+  { company: 6, first: "Joris", last: "van Dijk", title: "Logistics Director", source: "OUTBOUND" },
+  { company: 7, first: "Hana", last: "Younis", title: "CTO", source: "INBOUND" },
+  { company: 0, first: "Omar", last: "Sabry", title: "Procurement Manager", source: "EVENT" },
+  { company: 1, first: "Jonas", last: "Keller", title: "Brand Strategist", source: "OUTBOUND" },
+  { company: 2, first: "Tom", last: "Whitfield", title: "Head of Growth", source: "INBOUND" },
+  { company: 3, first: "Rania", last: "Nasser", title: "Operations Manager", source: "REFERRAL" },
+  { company: 4, first: "Chloe", last: "Bennett", title: "Head of Analytics", source: "INBOUND" },
+  { company: 5, first: "Faisal", last: "Al-Rashid", title: "Project Lead", source: "EVENT" },
+  { company: 6, first: "Sanne", last: "de Vries", title: "Customs Manager", source: "OUTBOUND" },
+  { company: 7, first: "Yara", last: "Adel", title: "Engineering Manager", source: "REFERRAL" },
+  { company: 0, first: "Nour", last: "Wahba", title: "Dispatch Supervisor", source: "OTHER" },
+  { company: 1, first: "Mia", last: "Hoffmann", title: "Motion Designer", source: "INBOUND" },
+  { company: 2, first: "Ellie", last: "Marsh", title: "Account Manager", source: "REFERRAL" },
+  { company: 3, first: "Ziad", last: "Mansour", title: "IT Director", source: "OUTBOUND" },
+  { company: 4, first: "Daniel", last: "Ortiz", title: "Data Engineer", source: "EVENT" },
+  { company: 5, first: "Reem", last: "Al-Harbi", title: "Procurement Lead", source: "INBOUND" },
+  { company: 6, first: "Bram", last: "Jansen", title: "Fleet Planner", source: "OTHER" },
+  { company: 7, first: "Tarek", last: "Kamel", title: "Product Manager", source: "INBOUND" },
+] as const;
+
+function slug(value: string): string {
+  return value.toLowerCase().replace(/[^a-z]/g, "");
+}
 
 const DEALS = [
   { title: "Helios: fleet ops rollout", amount: 96500, stage: 4, status: "OPEN" },
@@ -84,26 +116,42 @@ async function main() {
     );
   }
 
+  // Contacts are renamed in place rather than recreated, so every deal, activity
+  // and email keeps pointing at the person it already belonged to.
+  const existingByCompany = new Map<string, string[]>();
+  for (const company of companies) {
+    const rows = await prisma.contact.findMany({
+      where: { companyId: company.id, archivedAt: null },
+      orderBy: { createdAt: "asc" },
+      select: { id: true },
+    });
+    existingByCompany.set(
+      company.id,
+      rows.map((row) => row.id),
+    );
+  }
+
   const contacts = [];
-  for (let i = 0; i < 24; i += 1) {
-    const company = companies[i % companies.length];
-    const first = FIRST[i % FIRST.length];
-    const last = LAST[(i + 3) % LAST.length];
-    const email = `${first.toLowerCase()}.${last.toLowerCase()}${i}@${company.domain}`;
+  const slotsUsed = new Map<string, number>();
+  for (let i = 0; i < CONTACTS.length; i += 1) {
+    const spec = CONTACTS[i];
+    const company = companies[spec.company];
+    const slot = slotsUsed.get(company.id) ?? 0;
+    slotsUsed.set(company.id, slot + 1);
+    const data = {
+      firstName: spec.first,
+      lastName: spec.last,
+      email: `${slug(spec.first)}.${slug(spec.last)}@${company.domain}`,
+      title: spec.title,
+      companyId: company.id,
+      ownerId: i % 3 === 0 ? rep.id : admin.id,
+      source: spec.source as "INBOUND" | "REFERRAL" | "OUTBOUND" | "EVENT" | "OTHER",
+    };
+    const existingId = existingByCompany.get(company.id)?.[slot];
     contacts.push(
-      await prisma.contact.upsert({
-        where: { email },
-        update: {},
-        create: {
-          firstName: first,
-          lastName: last,
-          email,
-          title: TITLES[i % TITLES.length],
-          companyId: company.id,
-          ownerId: i % 3 === 0 ? rep.id : admin.id,
-          source: (["INBOUND", "REFERRAL", "OUTBOUND", "EVENT", "OTHER"] as const)[i % 5],
-        },
-      }),
+      existingId
+        ? await prisma.contact.update({ where: { id: existingId }, data })
+        : await prisma.contact.create({ data }),
     );
   }
 
@@ -173,7 +221,14 @@ async function main() {
     const company = companies[i % companies.length];
     const deal = deals[i % deals.length];
     const existing = await prisma.email.findFirst({ where: { templateKey: template.key } });
-    if (existing) continue;
+    if (existing) {
+      // keep the sender in step with the contact it belongs to
+      await prisma.email.update({
+        where: { id: existing.id },
+        data: { fromName: `${contact.firstName} ${contact.lastName}`, fromAddress: contact.email },
+      });
+      continue;
+    }
     await prisma.email.create({
       data: {
         direction: "INBOUND",
