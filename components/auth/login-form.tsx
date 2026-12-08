@@ -38,11 +38,6 @@ export function LoginForm() {
       // NEXT_REDIRECT error. It is navigation, not failure: showing a message
       // for it is the flash of red people see before the dashboard appears.
       const digest = (error as { digest?: unknown })?.digest;
-      const name = (error as { name?: unknown })?.name;
-      const message = (error as { message?: unknown })?.message;
-      if (process.env.NODE_ENV !== "production") {
-        console.error("[login] caught", JSON.stringify({ digest, name, message }));
-      }
       if (typeof digest === "string" && digest.startsWith("NEXT_REDIRECT")) return;
 
       console.error("[login] request failed", error);
