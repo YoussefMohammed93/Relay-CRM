@@ -80,12 +80,12 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
       ) : (
         <div className="surface glass-edge overflow-hidden">
           <div className="relative overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse text-sm">
+          <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
                 <th className="px-4 py-3 font-medium">Company</th>
                 <th className="hidden px-4 py-3 font-medium md:table-cell">Industry</th>
-                <th className="px-4 py-3 font-medium text-right">Contacts</th>
+                <th className="hidden px-4 py-3 font-medium text-right sm:table-cell">Contacts</th>
                 <th className="px-4 py-3 font-medium text-right">Open pipeline</th>
                 <th className="hidden px-4 py-3 font-medium lg:table-cell">Owner</th>
                 <th className="hidden px-4 py-3 font-medium lg:table-cell">Last activity</th>
