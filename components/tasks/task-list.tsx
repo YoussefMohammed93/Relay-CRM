@@ -57,17 +57,34 @@ export function TaskList({ items }: { items: TaskItem[] }) {
           return (
             <div
               key={item.id}
-              className="flex flex-col gap-2 rounded-2xl border border-relay-card-border bg-[#19192e99] px-4 py-3 md:bg-[#0000a10c]"
+              className="relative flex flex-col gap-2 rounded-2xl border border-relay-card-border bg-[#19192e99] px-4 py-3 md:bg-[#0000a10c]"
             >
               <div className="flex items-start justify-between gap-3">
-                <p
-                  className={cn(
-                    "min-w-0 text-[14px] font-medium",
-                    item.doneAt ? "text-relay-text-3 line-through" : "text-relay-text-1",
-                  )}
-                >
-                  {item.title}
-                </p>
+                {href ? (
+                  <Link
+                    href={href}
+                    className="group flex min-w-0 items-center gap-1.5 text-[14px] font-medium text-relay-text-1 after:absolute after:inset-0 after:content-['']"
+                  >
+                    <span className={cn("truncate", item.doneAt ? "text-relay-text-3 line-through" : undefined)}>
+                      {item.title}
+                    </span>
+                    <ArrowUpRight
+                      size={13}
+                      weight="bold"
+                      aria-hidden
+                      className="shrink-0 text-relay-text-3 group-hover:text-white"
+                    />
+                  </Link>
+                ) : (
+                  <p
+                    className={cn(
+                      "min-w-0 text-[14px] font-medium",
+                      item.doneAt ? "text-relay-text-3 line-through" : "text-relay-text-1",
+                    )}
+                  >
+                    {item.title}
+                  </p>
+                )}
                 <span
                   className={cn(
                     "shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.06em]",
@@ -79,14 +96,7 @@ export function TaskList({ items }: { items: TaskItem[] }) {
               </div>
 
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-relay-text-3">
-                {href ? (
-                  <Link href={href} className="flex min-w-0 items-center gap-1 text-relay-text-2">
-                    <span className="truncate">{item.link?.label}</span>
-                    <ArrowUpRight size={12} className="shrink-0" />
-                  </Link>
-                ) : (
-                  <span>No record</span>
-                )}
+                <span className="truncate text-relay-text-2">{href ? item.link?.label : "No record"}</span>
                 <span aria-hidden className="text-relay-text-3/60">·</span>
                 <span className={item.overdue ? "font-medium text-relay-danger" : undefined}>
                   {item.doneAt ? `Done ${timeAgo(item.doneAt)}` : item.dueAt ? `Due ${formatDay(item.dueAt)}` : "No date"}
@@ -95,7 +105,8 @@ export function TaskList({ items }: { items: TaskItem[] }) {
                 <span className="truncate">{item.ownerName}</span>
               </div>
 
-              <div className="mt-0.5">
+              {/* the done control sits above the card link so a tap on it never opens the record */}
+              <div className="relative z-10 mt-0.5 w-fit">
                 <TaskDoneButton id={item.id} done={Boolean(item.doneAt)} />
               </div>
             </div>
