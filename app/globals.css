@@ -146,6 +146,9 @@
   --relay-nav-active: rgba(255, 255, 255, 0.082);
   --relay-blur: blur(30px) saturate(135%) brightness(0.98);
   --relay-hairline: rgba(255, 255, 255, 0.14);
+  --relay-hairline-soft: rgba(255, 255, 255, 0.07);
+  --relay-raised: rgba(255, 255, 255, 0.045);
+  --relay-raised-hover: rgba(255, 255, 255, 0.07);
   --relay-rim: rgba(255, 255, 255, 0.5);
 }
 
@@ -162,6 +165,10 @@
   --color-relay-warning: var(--relay-warning);
   --color-relay-danger: var(--relay-danger);
   --color-relay-nav-active: var(--relay-nav-active);
+  --color-relay-hairline: var(--relay-hairline);
+  --color-relay-hairline-soft: var(--relay-hairline-soft);
+  --color-relay-raised: var(--relay-raised);
+  --color-relay-raised-hover: var(--relay-raised-hover);
 }
 
 /* The app shell scope maps the preset's semantic variables onto Relay,
@@ -217,4 +224,10 @@
     mask-composite: exclude;
     pointer-events: none;
   }
+}
+
+/* One entrance animation, used by the auth panel and empty states. */
+@keyframes relay-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }

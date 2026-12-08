@@ -1,0 +1,85 @@
+"use client";
+
+import { signOut } from "next-auth/react";
+import { GearSix, SignOut } from "@phosphor-icons/react";
+
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { popupSurface } from "@/components/ui/field";
+import { initials } from "@/lib/format";
+
+export function UserMenu({
+  name,
+  email,
+  role,
+  avatarColor,
+}: {
+  name: string;
+  email: string;
+  role: string;
+  avatarColor?: string;
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <button
+            type="button"
+            aria-label="Account menu"
+            className="flex items-center gap-2 rounded-full border border-relay-hairline py-1 pl-1 pr-2.5 text-left transition-colors hover:bg-relay-raised-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-relay-accent/60"
+          >
+            <span
+              className="grid size-7 place-items-center rounded-full bg-relay-accent-soft text-[11px] font-semibold text-relay-text-1"
+              data-avatar={avatarColor ?? "slate"}
+            >
+              {initials(name)}
+            </span>
+            <span className="hidden text-[12.5px] text-relay-text-2 sm:block">{name.split(" ")[0]}</span>
+          </button>
+        }
+      />
+      <DropdownMenuContent
+        align="end"
+        sideOffset={8}
+        className="w-64 rounded-2xl border p-0 text-relay-text-1"
+        style={popupSurface}
+      >
+        <div className="flex items-center gap-3 px-3 py-3">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-relay-accent-soft text-[12px] font-semibold">
+            {initials(name)}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-[13px] font-medium text-relay-text-1">{name}</p>
+            <p className="truncate text-[11.5px] text-relay-text-3">{email}</p>
+          </div>
+          <span className="ml-auto rounded-md border border-relay-hairline px-1.5 py-0.5 text-[10px] uppercase tracking-[0.08em] text-relay-text-3">
+            {role === "ADMIN" ? "Admin" : "Rep"}
+          </span>
+        </div>
+        <DropdownMenuSeparator className="bg-relay-hairline-soft" />
+        <div className="p-1">
+          <DropdownMenuItem
+            disabled
+            className="flex cursor-not-allowed items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-3/60"
+          >
+            <GearSix size={15} /> Settings
+            <span className="ml-auto rounded-md border border-relay-hairline px-1.5 py-0.5 text-[10px] text-relay-text-3">
+              قريبًا
+            </span>
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() => signOut({ redirectTo: "/login" })}
+            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-relay-text-1"
+          >
+            <SignOut size={15} /> Sign out
+          </DropdownMenuItem>
+        </div>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
