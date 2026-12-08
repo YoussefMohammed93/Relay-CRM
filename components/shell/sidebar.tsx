@@ -25,7 +25,7 @@ export function Sidebar({ unread = 0 }: { unread?: number }) {
   const pathname = usePathname();
 
   return (
-    <nav className="glass-fill hidden h-full w-[236px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-relay-hairline p-3 lg:flex">
+    <nav id="app-sidebar" className="glass-fill hidden h-full w-[236px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-relay-hairline p-3 lg:flex">
       <div className="px-3 pb-4 pt-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

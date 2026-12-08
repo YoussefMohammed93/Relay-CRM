@@ -31,7 +31,7 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
   if (!contact) notFound();
 
   const { owners, companies, stages } = await contactFormOptions();
-  const actor = { id: user.id, role: user.role };
+  const actor = { id: user.id, role: user.role, isDemo: user.isDemo };
   const archiveDenied = deniedReason(actor, "contact:archive");
   const editDenied = deniedReason(actor, "contact:update");
   const dealDenied = deniedReason(actor, "deal:create");

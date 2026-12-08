@@ -9,8 +9,9 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL ?? "" }),
 });
 
-const SEED_VERSION = "2026-12-08.1";
+const SEED_VERSION = "2026-12-08.2";
 const PASSWORD = "relay-demo";
+const OWNER_PASSWORD = "relay-owner";
 
 const STAGES = [
   { name: "New lead", position: 0, probability: 10, isClosed: false, isWon: false },
@@ -89,14 +90,28 @@ const DEALS = [
 async function main() {
   const passwordHash = await bcrypt.hash(PASSWORD, 10);
 
-  const admin = await prisma.user.upsert({
+  // The visitor account: sees the whole workspace, changes nothing.
+  const demo = await prisma.user.upsert({
     where: { email: "youssef@relay.dev" },
-    update: {},
-    create: { name: "Youssef Mohammed", email: "youssef@relay.dev", passwordHash, role: "ADMIN", avatarColor: "blue", isDemo: false },
+    update: { isDemo: true },
+    create: { name: "Youssef Mohammed", email: "youssef@relay.dev", passwordHash, role: "ADMIN", avatarColor: "blue", isDemo: true },
+  });
+  // The real account, full access, same seeded workspace.
+  const owner = await prisma.user.upsert({
+    where: { email: "owner@relay.dev" },
+    update: { isDemo: false },
+    create: {
+      name: "Youssef Mohammed",
+      email: "owner@relay.dev",
+      passwordHash: await bcrypt.hash(OWNER_PASSWORD, 10),
+      role: "ADMIN",
+      avatarColor: "blue",
+      isDemo: false,
+    },
   });
   const rep = await prisma.user.upsert({
     where: { email: "mona@relay.dev" },
-    update: {},
+    update: { isDemo: true },
     create: { name: "Mona Adel", email: "mona@relay.dev", passwordHash, role: "REP", avatarColor: "teal", isDemo: true },
   });
 
@@ -111,7 +126,7 @@ async function main() {
       await prisma.company.upsert({
         where: { domain: company.domain },
         update: {},
-        create: { ...company, ownerId: admin.id },
+        create: { ...company, ownerId: owner.id },
       }),
     );
   }
@@ -144,7 +159,7 @@ async function main() {
       email: `${slug(spec.first)}.${slug(spec.last)}@${company.domain}`,
       title: spec.title,
       companyId: company.id,
-      ownerId: i % 3 === 0 ? rep.id : admin.id,
+      ownerId: i % 3 === 0 ? rep.id : owner.id,
       source: spec.source as "INBOUND" | "REFERRAL" | "OUTBOUND" | "EVENT" | "OTHER",
     };
     const existingId = existingByCompany.get(company.id)?.[slot];
@@ -170,7 +185,7 @@ async function main() {
         title: spec.title,
         companyId: company.id,
         contactId: contact.id,
-        ownerId: i % 4 === 0 ? rep.id : admin.id,
+        ownerId: i % 4 === 0 ? rep.id : owner.id,
         stageId: stage.id,
         amount: spec.amount,
         probability: stage.probability,
@@ -192,7 +207,7 @@ async function main() {
         dealId: deal.id,
         companyId: deal.companyId,
         contactId: deal.contactId,
-        authorId: i % 5 === 0 ? rep.id : admin.id,
+        authorId: i % 5 === 0 ? rep.id : owner.id,
         subject: i % 3 === 0 ? "Follow-up call" : null,
         body: i % 3 === 0 ? "Walked through the timeline and the next step." : "Logged from the seed.",
         occurredAt: new Date(now - i * 0.7 * day),
@@ -251,13 +266,13 @@ async function main() {
 
   await prisma.task.createMany({
     data: [
-      { title: "Send the Helios proposal", dueAt: new Date(now + 1 * day), ownerId: admin.id, dealId: deals[0].id, priority: "HIGH" },
-      { title: "Chase Verity legal comment", dueAt: new Date(now + 3 * day), ownerId: admin.id, dealId: deals[3].id, priority: "MEDIUM" },
+      { title: "Send the Helios proposal", dueAt: new Date(now + 1 * day), ownerId: owner.id, dealId: deals[0].id, priority: "HIGH" },
+      { title: "Chase Verity legal comment", dueAt: new Date(now + 3 * day), ownerId: owner.id, dealId: deals[3].id, priority: "MEDIUM" },
       { title: "Book the Onyx showroom call", dueAt: new Date(now + 5 * day), ownerId: rep.id, dealId: deals[5].id, priority: "LOW" },
     ],
   });
 
-  console.log(`Seeded ${SEED_VERSION}: 2 users, ${companies.length} companies, ${contacts.length} contacts, ${deals.length} deals, ${templates.length} emails.`);
+  console.log(`Seeded ${SEED_VERSION}: 3 users (${demo.email} read-only), ${companies.length} companies, ${contacts.length} contacts, ${deals.length} deals, ${templates.length} emails.`);
   console.log(`Sign in with youssef@relay.dev / ${PASSWORD}`);
 }
 

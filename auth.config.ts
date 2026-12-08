@@ -17,6 +17,7 @@ export const authConfig = {
         token.id = user.id as string;
         token.role = user.role;
         token.avatarColor = user.avatarColor;
+        token.isDemo = Boolean(user.isDemo);
       }
       return token;
     },
@@ -25,6 +26,7 @@ export const authConfig = {
         session.user.id = token.id as string;
         session.user.role = token.role as "ADMIN" | "REP";
         session.user.avatarColor = (token.avatarColor as string) ?? "slate";
+        session.user.isDemo = Boolean(token.isDemo);
       }
       return session;
     },

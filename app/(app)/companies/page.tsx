@@ -51,7 +51,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
         action={
           <CompanyDialog
             owners={owners}
-            defaultOwnerId={user.id}
+            defaultOwnerId={owners.some((o) => o.id === user.id) ? user.id : owners[0]?.id}
             trigger={<Button className="h-9 px-4">New company</Button>}
           />
         }
@@ -77,7 +77,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
             action={
               <CompanyDialog
                 owners={owners}
-                defaultOwnerId={user.id}
+                defaultOwnerId={owners.some((o) => o.id === user.id) ? user.id : owners[0]?.id}
                 trigger={<Button className="h-9 px-4">New company</Button>}
               />
             }

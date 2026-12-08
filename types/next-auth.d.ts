@@ -6,12 +6,14 @@ declare module "next-auth" {
       id: string;
       role: "ADMIN" | "REP";
       avatarColor: string;
+      isDemo: boolean;
     } & DefaultSession["user"];
   }
 
   interface User {
     role: "ADMIN" | "REP";
     avatarColor: string;
+    isDemo: boolean;
   }
 }
 
@@ -20,5 +22,6 @@ declare module "next-auth/jwt" {
     id?: string;
     role?: "ADMIN" | "REP";
     avatarColor?: string;
+    isDemo?: boolean;
   }
 }

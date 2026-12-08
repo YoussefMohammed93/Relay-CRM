@@ -16,7 +16,11 @@ export type Action =
   | "team:manage"
   | "demo:control";
 
-export type Actor = { id: string; role: Role };
+export type Actor = { id: string; role: Role; isDemo?: boolean };
+
+/** The one sentence a visitor sees when the demo refuses a change. */
+export const DEMO_READ_ONLY =
+  "You are signed in to the demo account, so changes are not allowed. Sign in with the admin account to make changes.";
 
 type Resource = { ownerId?: string | null };
 
@@ -27,6 +31,9 @@ type Resource = { ownerId?: string | null };
  * team or control the demo run.
  */
 export function can(actor: Actor, action: Action, resource?: Resource): boolean {
+  // Every action in this matrix mutates, so the demo workspace allows none of
+  // them whatever the account's role is.
+  if (actor.isDemo) return false;
   if (actor.role === "ADMIN") return true;
 
   switch (action) {
@@ -52,6 +59,9 @@ export function can(actor: Actor, action: Action, resource?: Resource): boolean 
 
 /** The sentence a rep sees on a control they cannot use. */
 export function deniedReason(actor: Actor, action: Action): string | null {
+  // The demo is not pre-disabled anywhere: a visitor opens every dialog and
+  // reads it, and the mutation itself refuses with DEMO_READ_ONLY on submit.
+  if (actor.isDemo) return null;
   if (can(actor, action)) return null;
   switch (action) {
     case "company:archive":
