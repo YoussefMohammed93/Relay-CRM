@@ -31,9 +31,12 @@ export function MobileNav() {
             key={href}
             href={href}
             className={cn(
-              "flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-[11px]",
-              active ? "text-relay-text-1" : "text-relay-text-3",
+              "flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-[11px] transition-colors",
+              active
+                ? "bg-relay-nav-active text-relay-text-1"
+                : "text-relay-text-3 hover:text-relay-text-2",
             )}
+            aria-current={active ? "page" : undefined}
           >
             <Icon size={19} weight={active ? "fill" : "regular"} />
             {label}
