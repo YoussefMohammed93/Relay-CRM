@@ -26,9 +26,16 @@ export function Sidebar({ unread = 0 }: { unread?: number }) {
 
   return (
     <nav className="hidden w-[236px] shrink-0 flex-col gap-1 border-r border-relay-hairline bg-relay-surface/25 p-3 backdrop-blur-xl lg:flex">
-      <div className="px-3 py-4">
-        <span className="text-sm font-semibold tracking-tight text-relay-text-1">Relay</span>
-        <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-relay-text-3">
+      <div className="px-3 pb-4 pt-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/relay-logo-on-dark.svg"
+          alt="Relay"
+          width={104}
+          height={29}
+          className="h-[29px] w-[104px]"
+        />
+        <p className="mt-2.5 text-[11px] uppercase tracking-[0.14em] text-relay-text-3">
           Sales workspace
         </p>
       </div>
