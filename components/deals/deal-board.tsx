@@ -195,7 +195,7 @@ function BoardColumn({
       ref={setNodeRef}
       aria-label={`${stage.name}, ${deals.length} ${deals.length === 1 ? "deal" : "deals"}`}
       className={cn(
-        "flex flex-col gap-2 rounded-2xl border border-relay-hairline-soft p-2 transition-colors",
+        "flex flex-col gap-2 rounded-2xl border border-relay-hairline-soft bg-[#ffffff0f] p-2 transition-colors",
         "lg:w-[268px] lg:shrink-0",
         isOver && canMove && "border-relay-accent/45 ring-1 ring-relay-accent/35",
       )}

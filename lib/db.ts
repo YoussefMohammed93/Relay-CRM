@@ -1,7 +1,8 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/lib/generated/prisma/client";
+import { normalizeDatabaseUrl } from "@/lib/db-url";
 
-const connectionString = process.env.DATABASE_URL ?? "";
+const connectionString = normalizeDatabaseUrl(process.env.DATABASE_URL ?? "");
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
