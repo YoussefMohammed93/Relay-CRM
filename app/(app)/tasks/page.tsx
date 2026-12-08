@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { requireUser } from "@/lib/auth/session";
-import { listTasks, taskCounts, type TaskFilter } from "@/lib/queries/task";
+import { listTasks, taskCounts, taskOwners, type TaskFilter } from "@/lib/queries/task";
 import { PageHeader, EmptyState } from "@/components/shell/page-header";
 import { TasksToolbar } from "@/components/tasks/tasks-toolbar";
 import { TaskList } from "@/components/tasks/task-list";
@@ -9,22 +9,26 @@ import { Button } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
 
-type SearchParams = Promise<{ q?: string; filter?: string }>;
+type SearchParams = Promise<{ q?: string; filter?: string; priority?: string; owner?: string }>;
 
 const FILTERS: TaskFilter[] = ["all", "mine", "overdue", "done"];
+const PRIORITIES = ["LOW", "MEDIUM", "HIGH"];
 
 export default async function TasksPage({ searchParams }: { searchParams: SearchParams }) {
   const user = await requireUser();
   const params = await searchParams;
 
   const filter = FILTERS.includes(params.filter as TaskFilter) ? (params.filter as TaskFilter) : "all";
+  const priority = PRIORITIES.includes(params.priority ?? "") ? params.priority : undefined;
+  const ownerId = params.owner || undefined;
 
-  const [items, counts] = await Promise.all([
-    listTasks({ q: params.q, filter, viewerId: user.id }),
+  const [items, counts, owners] = await Promise.all([
+    listTasks({ q: params.q, filter, priority, ownerId, viewerId: user.id }),
     taskCounts(user.id),
+    taskOwners(),
   ]);
 
-  const filtered = Boolean(params.q || filter !== "all");
+  const filtered = Boolean(params.q || filter !== "all" || priority || ownerId);
 
   return (
     <div className="flex flex-col gap-5">
@@ -33,7 +37,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
         subtitle="Everything the team owes a customer, what is late, and what is already closed."
       />
 
-      <TasksToolbar counts={counts} />
+      <TasksToolbar counts={counts} owners={owners} />
 
       {items.length === 0 ? (
         <EmptyState

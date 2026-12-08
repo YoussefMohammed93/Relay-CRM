@@ -8,7 +8,7 @@ import { ArrowSquareOut, Check, CheckCircle, Plus } from "@phosphor-icons/react"
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Field, inputClass, popupSurface, secondaryButtonClass, selectClass } from "@/components/ui/field";
+import { Field, inputClass, popupSurface, secondaryButtonClass } from "@/components/ui/field";
 import { DatePicker } from "@/components/ui/date-picker";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { assignMessage, createTaskFromMessage, setMessageHandled } from "@/lib/actions/email";
@@ -114,16 +114,17 @@ export function MessageActions({
                 />
               </Field>
               <Field label="Priority" htmlFor="task-priority">
-                <select
-                  id="task-priority"
+                <FilterSelect
+                  ariaLabel="Priority"
                   value={taskPriority}
-                  onChange={(event) => setTaskPriority(event.target.value)}
-                  className={selectClass}
-                >
-                  <option value="LOW">Low</option>
-                  <option value="MEDIUM">Medium</option>
-                  <option value="HIGH">High</option>
-                </select>
+                  onChange={setTaskPriority}
+                  options={[
+                    { value: "LOW", label: "Low" },
+                    { value: "MEDIUM", label: "Medium" },
+                    { value: "HIGH", label: "High" },
+                  ]}
+                  className="h-9 w-full text-[13px]"
+                />
               </Field>
             </div>
             <div className="flex justify-end gap-2">

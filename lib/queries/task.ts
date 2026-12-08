@@ -47,10 +47,12 @@ const TASK_ROW = {
 export async function listTasks(params: {
   q?: string;
   filter?: TaskFilter;
+  priority?: string;
+  ownerId?: string;
   viewerId: string;
   now?: Date;
 }): Promise<TaskItem[]> {
-  const { q, filter = "all", viewerId } = params;
+  const { q, filter = "all", priority, ownerId, viewerId } = params;
   const now = params.now ?? new Date();
 
   const where: Prisma.TaskWhereInput = {};
@@ -58,6 +60,9 @@ export async function listTasks(params: {
   else where.doneAt = null;
   if (filter === "mine") where.ownerId = viewerId;
   if (filter === "overdue") where.dueAt = { lt: now };
+  // the two narrowing filters stack on top of the tab
+  if (priority === "LOW" || priority === "MEDIUM" || priority === "HIGH") where.priority = priority;
+  if (ownerId) where.ownerId = ownerId;
 
   const term = q?.trim();
   if (term) {
@@ -120,6 +125,11 @@ export async function listTasks(params: {
       link,
     };
   });
+}
+
+/** Everyone a task can be filtered by. */
+export async function taskOwners(): Promise<{ id: string; name: string }[]> {
+  return prisma.user.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } });
 }
 
 /** The four numbers the filter pills show, in one round trip. */

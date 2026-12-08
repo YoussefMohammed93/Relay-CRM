@@ -14,7 +14,7 @@ import {
   UsersThree,
 } from "@phosphor-icons/react";
 
-import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { popupSurface } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
@@ -97,27 +97,24 @@ export function MobileNav() {
             {MORE.map(({ href, label, Icon }) => {
               const active = isActive(pathname, href);
               return (
-                <SheetClose
+                <Link
                   key={href}
-                  render={
-                    <Link
-                      href={href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors",
-                        active
-                          ? "bg-relay-nav-active text-relay-text-1"
-                          : "text-relay-text-2 hover:bg-relay-raised-hover hover:text-white",
-                      )}
-                    />
-                  }
+                  href={href}
+                  onClick={() => setMoreOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors",
+                    active
+                      ? "bg-relay-nav-active text-relay-text-1"
+                      : "text-relay-text-2 hover:bg-relay-raised-hover hover:text-white",
+                  )}
                 >
                   <Icon size={18} weight={active ? "fill" : "regular"} />
                   <span className="flex-1">{label}</span>
                   {active ? (
                     <span className="text-[11px] uppercase tracking-[0.08em] text-relay-text-3">Current</span>
                   ) : null}
-                </SheetClose>
+                </Link>
               );
             })}
           </div>
