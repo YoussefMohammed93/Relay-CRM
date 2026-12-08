@@ -19,7 +19,7 @@ export default function ContactsLoading() {
         <Skeleton className="h-9 w-[130px] rounded-xl" />
       </div>
 
-      <div className="glass glass-edge overflow-hidden rounded-2xl">
+      <div className="glass border border-relay-card-border overflow-hidden rounded-2xl">
         <div className="border-b border-relay-hairline px-4 py-3">
           <Skeleton className="h-3 w-full max-w-[520px]" />
         </div>

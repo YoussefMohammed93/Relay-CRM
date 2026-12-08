@@ -28,7 +28,7 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="glass glass-edge rounded-3xl px-8 py-14 text-center">
+    <div className="glass border border-relay-card-border rounded-3xl px-8 py-14 text-center">
       <p className="text-sm font-medium text-relay-text-1">{title}</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-relay-text-3">{body}</p>
       {action ? <div className="mt-5 flex justify-center">{action}</div> : null}

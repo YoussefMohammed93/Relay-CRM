@@ -54,7 +54,7 @@ export default async function DashboardPage() {
 
 function Kpi({ label, value, caption }: { label: string; value: string; caption: string }) {
   return (
-    <div className="glass glass-edge rounded-3xl p-5">
+    <div className="glass border border-relay-card-border rounded-3xl p-5">
       <p className="text-[11px] uppercase tracking-[0.14em] text-relay-text-3">{label}</p>
       <p className="mt-2 text-2xl font-semibold tabular-nums text-relay-text-1">{value}</p>
       <p className="mt-1 text-xs text-relay-text-3">{caption}</p>

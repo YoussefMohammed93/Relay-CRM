@@ -19,7 +19,7 @@ export default function CompaniesLoading() {
         <Skeleton className="h-9 w-[130px] rounded-xl" />
       </div>
 
-      <div className="surface glass-edge overflow-hidden">
+      <div className="surface border border-relay-card-border overflow-hidden">
         <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse text-sm">
           <thead>
