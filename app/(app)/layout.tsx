@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
+import { DashboardBackdrop } from "@/components/shell/dashboard-backdrop";
 import { Sidebar } from "@/components/shell/sidebar";
 import { MobileNav } from "@/components/shell/mobile-nav";
 import { Topbar } from "@/components/shell/topbar";
@@ -29,7 +30,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             "radial-gradient(900px 520px at 18% -8%, rgba(76,141,255,0.16), transparent 62%), radial-gradient(720px 460px at 92% 8%, rgba(47,107,255,0.12), transparent 60%)",
         }}
       />
-      <div className="relative mx-auto flex min-h-dvh w-full max-w-[1800px]">
+      <DashboardBackdrop />
+      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[1800px]">
         <Sidebar unread={unread} />
         <div className="flex min-w-0 flex-1 flex-col gap-4 px-3 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-3 lg:px-6 lg:pb-8">
           <Topbar name={user.name} role={user.role} email={user.email} avatarColor={user.avatarColor} />
