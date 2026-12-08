@@ -1,0 +1,45 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Buildings,
+  EnvelopeSimple,
+  Kanban,
+  SquaresFour,
+  UsersThree,
+} from "@phosphor-icons/react";
+import { cn } from "@/lib/utils";
+
+const NAV = [
+  { href: "/dashboard", label: "Home", Icon: SquaresFour },
+  { href: "/deals", label: "Deals", Icon: Kanban },
+  { href: "/companies", label: "Companies", Icon: Buildings },
+  { href: "/contacts", label: "Contacts", Icon: UsersThree },
+  { href: "/inbox", label: "Inbox", Icon: EnvelopeSimple },
+] as const;
+
+export function MobileNav() {
+  const pathname = usePathname();
+
+  return (
+    <nav className="glass glass-edge fixed inset-x-3 bottom-3 z-40 flex items-center justify-between rounded-2xl px-2 py-2 lg:hidden">
+      {NAV.map(({ href, label, Icon }) => {
+        const active = pathname === href || pathname.startsWith(`${href}/`);
+        return (
+          <Link
+            key={href}
+            href={href}
+            className={cn(
+              "flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-[11px]",
+              active ? "text-relay-text-1" : "text-relay-text-3",
+            )}
+          >
+            <Icon size={19} weight={active ? "fill" : "regular"} />
+            {label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}

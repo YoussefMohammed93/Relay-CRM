@@ -1,0 +1,308 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  REP
+}
+
+enum CompanySize {
+  SOLO
+  SMALL
+  MID
+  LARGE
+}
+
+enum Source {
+  INBOUND
+  REFERRAL
+  OUTBOUND
+  EVENT
+  OTHER
+}
+
+enum DealStatus {
+  OPEN
+  WON
+  LOST
+}
+
+enum LostReason {
+  PRICE
+  TIMING
+  COMPETITOR
+  NO_BUDGET
+  OTHER
+}
+
+enum ActivityType {
+  NOTE
+  CALL
+  MEETING
+  EMAIL
+  STAGE_CHANGE
+  TASK
+  SYSTEM
+}
+
+enum Direction {
+  INBOUND
+  OUTBOUND
+}
+
+enum EmailStatus {
+  QUEUED
+  DELIVERED
+  READ
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String?
+  role         Role     @default(REP)
+  avatarColor  String   @default("slate")
+  isDemo       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  accounts   Account[]
+  sessions   Session[]
+  companies  Company[]
+  contacts   Contact[]
+  deals      Deal[]
+  tasks      Task[]
+  activities Activity[]
+  demoRuns   DemoRun[]
+}
+
+model Account {
+  id                String  @id @default(uuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Company {
+  id         String       @id @default(uuid())
+  name       String
+  domain     String?      @unique
+  industry   String?
+  size       CompanySize?
+  location   String?
+  ownerId    String?
+  archivedAt DateTime?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  owner      User?        @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  contacts   Contact[]
+  deals      Deal[]
+  activities Activity[]
+  emails     Email[]
+
+  @@index([name])
+  @@index([ownerId])
+}
+
+model Contact {
+  id         String    @id @default(uuid())
+  firstName  String
+  lastName   String
+  email      String    @unique
+  phone      String?
+  title      String?
+  companyId  String?
+  ownerId    String
+  source     Source    @default(OTHER)
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  company    Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  owner      User      @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  deals      Deal[]
+  activities Activity[]
+  emails     Email[]
+
+  @@index([companyId])
+  @@index([ownerId])
+}
+
+model PipelineStage {
+  id          String   @id @default(uuid())
+  name        String
+  position    Int      @unique
+  probability Int
+  isClosed    Boolean  @default(false)
+  isWon       Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  deals Deal[]
+}
+
+model Deal {
+  id             String      @id @default(uuid())
+  title          String
+  companyId      String
+  contactId      String?
+  ownerId        String
+  stageId        String
+  amount         Decimal     @db.Decimal(12, 2)
+  currency       String      @default("USD") @db.Char(3)
+  probability    Int
+  closeDate      DateTime?   @db.Date
+  status         DealStatus  @default(OPEN)
+  lostReason     LostReason?
+  lastActivityAt DateTime    @default(now())
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  company    Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  contact    Contact?      @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  owner      User          @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  stage      PipelineStage @relation(fields: [stageId], references: [id], onDelete: Restrict)
+  activities Activity[]
+  tasks      Task[]
+  emails     Email[]
+
+  @@index([status])
+  @@index([ownerId])
+  @@index([companyId])
+  @@index([contactId])
+  @@index([lastActivityAt])
+  @@index([status, lastActivityAt])
+}
+
+model Activity {
+  id         String       @id @default(uuid())
+  type       ActivityType
+  dealId     String?
+  contactId  String?
+  companyId  String?
+  authorId   String?
+  subject    String?
+  body       String?
+  metadata   Json?
+  occurredAt DateTime     @default(now())
+  createdAt  DateTime     @default(now())
+
+  deal    Deal?    @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  company Company? @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  author  User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([dealId, occurredAt])
+  @@index([contactId, occurredAt])
+  @@index([companyId, occurredAt])
+  @@index([occurredAt])
+}
+
+model Email {
+  id            String      @id @default(uuid())
+  demoRunId     String?
+  stepIndex     Int?
+  direction     Direction
+  fromName      String
+  fromAddress   String
+  toAddress     String
+  subject       String
+  body          String
+  snippet       String
+  threadId      String
+  sentAt        DateTime
+  readAt        DateTime?
+  status        EmailStatus @default(QUEUED)
+  templateKey   String
+  contactId     String?
+  companyId     String?
+  dealId        String?
+  effectSummary String?
+  createdAt     DateTime    @default(now())
+
+  demoRun DemoRun? @relation(fields: [demoRunId], references: [id], onDelete: Cascade)
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  company Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  deal    Deal?    @relation(fields: [dealId], references: [id], onDelete: SetNull)
+
+  @@unique([demoRunId, stepIndex])
+  @@index([sentAt])
+  @@index([dealId])
+}
+
+model DemoRun {
+  id              String   @id @default(uuid())
+  startedBy       String?
+  startedAt       DateTime @default(now())
+  cursor          Int      @default(0)
+  nextFireAt      DateTime
+  intervalSeconds Int      @default(15)
+  paused          Boolean  @default(false)
+  seedVersion     String
+  createdAt       DateTime @default(now())
+
+  starter User?   @relation(fields: [startedBy], references: [id], onDelete: SetNull)
+  emails  Email[]
+
+  @@index([nextFireAt])
+}
+
+model Task {
+  id        String    @id @default(uuid())
+  title     String
+  dueAt     DateTime?
+  doneAt    DateTime?
+  dealId    String?
+  contactId String?
+  ownerId   String
+  priority  Priority  @default(MEDIUM)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  deal  Deal? @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  owner User  @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+
+  @@index([ownerId, doneAt, dueAt])
+  @@index([dealId])
+}
