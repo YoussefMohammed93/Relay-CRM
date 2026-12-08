@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Buildings,
+  CheckSquare,
   EnvelopeSimple,
   GearSix,
   Kanban,
@@ -18,6 +19,7 @@ const NAV = [
   { href: "/companies", label: "Companies", Icon: Buildings },
   { href: "/contacts", label: "Contacts", Icon: UsersThree },
   { href: "/inbox", label: "Inbox", Icon: EnvelopeSimple },
+  { href: "/tasks", label: "Tasks", Icon: CheckSquare },
   { href: "/settings", label: "Settings", Icon: GearSix },
 ] as const;
 
@@ -45,8 +47,9 @@ export function Sidebar({ unread = 0 }: { unread?: number }) {
           <Link
             key={href}
             href={href}
+            aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors",
+              "flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors outline-none focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-relay-accent/60",
               active
                 ? "bg-relay-accent-soft text-relay-text-1"
                 : "text-relay-text-2 hover:bg-white/5 hover:text-relay-text-1",

@@ -29,10 +29,10 @@ export function InboxList({
               href={`/inbox/${item.id}${search ? `?${search}` : ""}`}
               aria-current={selected ? "true" : undefined}
               className={cn(
-                "block rounded-2xl border px-3.5 py-3 transition-colors",
+                "block rounded-2xl border bg-[#19192e99] px-3.5 py-3 transition-colors md:bg-[#0000a10c]",
                 selected
-                  ? "border-relay-accent/45 bg-relay-raised-hover"
-                  : "border-relay-card-border bg-relay-raised/40 hover:border-relay-card-border hover:bg-relay-raised-hover",
+                  ? "border-relay-accent/45"
+                  : "border-relay-card-border hover:border-relay-accent/30",
               )}
             >
               <div className="flex items-start gap-3">
