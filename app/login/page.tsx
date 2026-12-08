@@ -8,6 +8,12 @@ export default async function LoginPage() {
   const session = await auth();
   if (session?.user) redirect("/dashboard");
 
+  // If the environment is incomplete, say which piece is missing instead of
+  // letting every sign-in attempt fail with a server error.
+  const missing: string[] = [];
+  if (!process.env.AUTH_SECRET) missing.push("AUTH_SECRET");
+  if (!process.env.DATABASE_URL) missing.push("DATABASE_URL");
+
   return (
     <main className="relay relative grid min-h-dvh place-items-center overflow-hidden bg-relay-base px-4 py-10 text-relay-text-1">
       {/* The background is a generated image, softened by a blurred copy of itself at low
@@ -17,13 +23,13 @@ export default async function LoginPage() {
         <img
           src="/login-bg.jpg"
           alt=""
-          className="absolute inset-0 size-full object-cover"
+          className="absolute inset-0 size-full object-cover object-[78%_72%] sm:object-center"
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/login-bg.jpg"
           alt=""
-          className="absolute inset-0 size-full scale-105 object-cover opacity-[0.38]"
+          className="absolute inset-0 size-full scale-105 object-cover object-[78%_72%] opacity-[0.38] sm:object-center"
           style={{ filter: "blur(26px) saturate(120%)" }}
         />
         <div
@@ -50,6 +56,15 @@ export default async function LoginPage() {
           <p className="mt-1 text-[13px] leading-relaxed text-relay-text-3">
             Companies, contacts and pipeline in one place.
           </p>
+          {missing.length > 0 ? (
+            <p
+              role="alert"
+              className="mt-4 rounded-xl border border-relay-danger/40 bg-relay-danger/15 px-3 py-2.5 text-[12.5px] leading-relaxed text-relay-danger"
+            >
+              This server is missing {missing.join(" and ")}. Add {missing.length > 1 ? "them" : "it"} to
+              .env.local and restart the dev server before signing in.
+            </p>
+          ) : null}
           <div className="mt-6">
             <LoginForm />
           </div>

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, EnvelopeSimple, Phone } from "@phosphor-icons/
 
 import { requireUser } from "@/lib/auth/session";
 import { deniedReason } from "@/lib/auth/can";
+import { secondaryButtonClass, tabsListClass, tabsTriggerClass } from "@/components/ui/field";
 import { getCompanyDetail, companyFilterOptions } from "@/lib/queries/company";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -41,7 +42,7 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
         <ArrowLeft size={13} /> Companies
       </Link>
 
-      <header className="glass glass-edge rounded-2xl px-5 py-5">
+      <header className="surface glass-edge px-5 py-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <h1 className="text-2xl font-semibold tracking-tight text-relay-text-1">{company.name}</h1>
@@ -86,7 +87,12 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
                 ownerId: company.ownerId ?? "",
               }}
               trigger={
-                <Button variant="outline" size="sm" disabled={Boolean(editDenied)} title={editDenied ?? undefined}>
+                <Button
+                  variant="outline"
+                  className={`h-9 px-4 ${secondaryButtonClass}`}
+                  disabled={Boolean(editDenied)}
+                  title={editDenied ?? undefined}
+                >
                   Edit
                 </Button>
               }
@@ -112,20 +118,28 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
       </header>
 
       <Tabs defaultValue="contacts">
-        <TabsList>
-          <TabsTrigger value="contacts">Contacts {company.contacts.length}</TabsTrigger>
-          <TabsTrigger value="deals">Deals {company.deals.length}</TabsTrigger>
-          <TabsTrigger value="activity">Activity</TabsTrigger>
-          <TabsTrigger value="emails">Emails {company.emails.length}</TabsTrigger>
+        <TabsList className={tabsListClass}>
+          <TabsTrigger value="contacts" className={tabsTriggerClass}>
+            Contacts <span className="tabular-nums text-relay-text-3">{company.contacts.length}</span>
+          </TabsTrigger>
+          <TabsTrigger value="deals" className={tabsTriggerClass}>
+            Deals <span className="tabular-nums text-relay-text-3">{company.deals.length}</span>
+          </TabsTrigger>
+          <TabsTrigger value="activity" className={tabsTriggerClass}>
+            Activity
+          </TabsTrigger>
+          <TabsTrigger value="emails" className={tabsTriggerClass}>
+            Emails <span className="tabular-nums text-relay-text-3">{company.emails.length}</span>
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="contacts" className="mt-4">
           {company.contacts.length === 0 ? (
-            <p className="glass glass-edge rounded-2xl px-5 py-8 text-center text-sm text-relay-text-3">
+            <p className="surface glass-edge px-5 py-8 text-center text-sm text-relay-text-3">
               No contacts yet.
             </p>
           ) : (
-            <ul className="glass glass-edge divide-y divide-relay-hairline-soft rounded-2xl">
+            <ul className="surface glass-edge divide-y divide-relay-hairline-soft">
               {company.contacts.map((contact) => (
                 <li key={contact.id} className="flex items-center gap-3 px-4 py-3">
                   <Avatar className="size-8">
@@ -164,11 +178,11 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
 
         <TabsContent value="deals" className="mt-4">
           {company.deals.length === 0 ? (
-            <p className="glass glass-edge rounded-2xl px-5 py-8 text-center text-sm text-relay-text-3">
+            <p className="surface glass-edge px-5 py-8 text-center text-sm text-relay-text-3">
               No deals for this company yet.
             </p>
           ) : (
-            <div className="glass glass-edge overflow-hidden rounded-2xl">
+            <div className="surface glass-edge overflow-hidden">
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
@@ -203,11 +217,11 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
 
         <TabsContent value="activity" className="mt-4">
           {company.activities.length === 0 ? (
-            <p className="glass glass-edge rounded-2xl px-5 py-8 text-center text-sm text-relay-text-3">
+            <p className="surface glass-edge px-5 py-8 text-center text-sm text-relay-text-3">
               Nothing logged against this company yet.
             </p>
           ) : (
-            <ol className="glass glass-edge rounded-2xl px-5 py-4">
+            <ol className="surface glass-edge px-5 py-4">
               {company.activities.map((activity, index) => (
                 <li key={activity.id} className="relative flex gap-3 pb-4 last:pb-0">
                   {index < company.activities.length - 1 ? (
@@ -236,11 +250,11 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
 
         <TabsContent value="emails" className="mt-4">
           {company.emails.length === 0 ? (
-            <p className="glass glass-edge rounded-2xl px-5 py-8 text-center text-sm text-relay-text-3">
+            <p className="surface glass-edge px-5 py-8 text-center text-sm text-relay-text-3">
               No email matched this domain yet.
             </p>
           ) : (
-            <ul className="glass glass-edge divide-y divide-relay-hairline-soft rounded-2xl">
+            <ul className="surface glass-edge divide-y divide-relay-hairline-soft">
               {company.emails.map((email) => (
                 <li key={email.id} className="px-4 py-3">
                   <div className="flex items-baseline justify-between gap-3">

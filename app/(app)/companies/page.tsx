@@ -46,7 +46,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
           <CompanyDialog
             owners={owners}
             defaultOwnerId={user.id}
-            trigger={<Button size="sm">New company</Button>}
+            trigger={<Button className="h-9 px-4">New company</Button>}
           />
         }
       />
@@ -72,14 +72,15 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
               <CompanyDialog
                 owners={owners}
                 defaultOwnerId={user.id}
-                trigger={<Button size="sm">New company</Button>}
+                trigger={<Button className="h-9 px-4">New company</Button>}
               />
             }
           />
         )
       ) : (
-        <div className="glass glass-edge overflow-hidden rounded-2xl">
-          <table className="w-full border-collapse text-sm">
+        <div className="surface glass-edge overflow-hidden">
+          <div className="relative overflow-x-auto">
+          <table className="w-full min-w-[560px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
                 <th className="px-4 py-3 font-medium">Company</th>
@@ -95,9 +96,14 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
               {companies.map((company) => (
                 <tr
                   key={company.id}
-                  className="border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
+                  className="relative border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
                 >
                   <td className="px-3 py-3 sm:px-4">
+                    <Link
+                      href={`/companies/${company.id}`}
+                      className="absolute inset-0 z-10"
+                      aria-label={`Open ${company.name}`}
+                    />
                     <Link href={`/companies/${company.id}`} className="group flex flex-col">
                       <span className="font-medium text-relay-text-1 group-hover:text-white">
                         {company.name}
@@ -132,6 +138,11 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
               ))}
             </tbody>
           </table>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-relay-surface/70 to-transparent sm:hidden"
+          />
+          </div>
         </div>
       )}
     </div>

@@ -17,7 +17,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, inputClass, popupSurface, selectClass } from "@/components/ui/field";
+import { Field, inputClass, popupSurface, secondaryButtonClass, selectClass } from "@/components/ui/field";
 import { companyInput } from "@/lib/schemas/company";
 import { createCompany, updateCompany } from "@/lib/actions/company";
 
@@ -186,7 +186,13 @@ export function CompanyDialog({
           </Field>
 
           <DialogFooter className="mt-2">
-            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={pending}>
+            <Button
+              type="button"
+              variant="outline"
+              className={secondaryButtonClass}
+              onClick={() => setOpen(false)}
+              disabled={pending}
+            >
               Cancel
             </Button>
             <Button type="submit" disabled={pending}>

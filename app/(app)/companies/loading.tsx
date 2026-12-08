@@ -1,5 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
+/** Mirrors the real companies page: same header, same four controls, same columns. */
 export default function CompaniesLoading() {
   return (
     <div className="flex flex-col gap-5">
@@ -8,36 +9,63 @@ export default function CompaniesLoading() {
           <Skeleton className="h-7 w-40" />
           <Skeleton className="h-4 w-64" />
         </div>
-        <Skeleton className="h-8 w-28 rounded-xl" />
+        <Skeleton className="h-9 w-[124px] rounded-xl" />
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Skeleton className="h-9 flex-1 min-w-[220px] rounded-xl" />
+      <div className="flex flex-wrap items-center gap-2">
+        <Skeleton className="h-9 w-full rounded-xl sm:min-w-[220px] sm:flex-1" />
         <Skeleton className="h-9 w-[140px] rounded-xl" />
         <Skeleton className="h-9 w-[140px] rounded-xl" />
         <Skeleton className="h-9 w-[130px] rounded-xl" />
       </div>
 
-      <div className="glass glass-edge overflow-hidden rounded-2xl">
-        <div className="border-b border-relay-hairline px-4 py-3">
-          <Skeleton className="h-3 w-full max-w-[520px]" />
-        </div>
-        {Array.from({ length: 8 }).map((_, index) => (
-          <div
-            key={index}
-            className="flex items-center gap-4 border-b border-relay-hairline-soft px-4 py-4 last:border-0"
-          >
-            <div className="flex flex-1 flex-col gap-2">
-              <Skeleton className="h-4 w-40" />
-              <Skeleton className="h-3 w-28" />
-            </div>
-            <Skeleton className="hidden h-4 w-24 md:block" />
-            <Skeleton className="h-4 w-10" />
-            <Skeleton className="h-4 w-20" />
-            <Skeleton className="hidden h-6 w-28 lg:block" />
-            <Skeleton className="hidden h-4 w-16 lg:block" />
-          </div>
-        ))}
+      <div className="surface glass-edge overflow-hidden">
+        <table className="w-full border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
+              <th className="px-4 py-3 font-medium">Company</th>
+              <th className="hidden px-4 py-3 font-medium md:table-cell">Industry</th>
+              <th className="px-4 py-3 text-right font-medium">Contacts</th>
+              <th className="px-4 py-3 text-right font-medium">Open pipeline</th>
+              <th className="hidden px-4 py-3 font-medium lg:table-cell">Owner</th>
+              <th className="hidden px-4 py-3 font-medium lg:table-cell">Last activity</th>
+              <th className="hidden w-10 px-2 py-3 sm:table-cell" />
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: 8 }).map((_, index) => (
+              <tr key={index} className="border-b border-relay-hairline-soft last:border-0">
+                <td className="px-3 py-3 sm:px-4">
+                  <div className="flex flex-col gap-1.5">
+                    <Skeleton className="h-4 w-36" />
+                    <Skeleton className="h-3 w-28" />
+                  </div>
+                </td>
+                <td className="hidden px-4 py-3 md:table-cell">
+                  <Skeleton className="h-4 w-20" />
+                </td>
+                <td className="px-3 py-3 sm:px-4">
+                  <Skeleton className="ml-auto h-4 w-6" />
+                </td>
+                <td className="px-3 py-3 sm:px-4">
+                  <Skeleton className="ml-auto h-4 w-20" />
+                </td>
+                <td className="hidden px-4 py-3 lg:table-cell">
+                  <div className="flex items-center gap-2">
+                    <Skeleton className="size-6 rounded-full" />
+                    <Skeleton className="h-4 w-24" />
+                  </div>
+                </td>
+                <td className="hidden px-4 py-3 lg:table-cell">
+                  <Skeleton className="h-4 w-16" />
+                </td>
+                <td className="hidden px-2 py-3 sm:table-cell">
+                  <Skeleton className="ml-auto size-3.5" />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

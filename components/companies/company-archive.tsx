@@ -6,15 +6,15 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { popupSurface } from "@/components/ui/field";
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { popupSurface, secondaryButtonClass } from "@/components/ui/field";
 import { archiveCompany } from "@/lib/actions/company";
 
 export function CompanyArchiveButton({
@@ -47,12 +47,12 @@ export function CompanyArchiveButton({
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger
         render={
           <Button
-            variant="ghost"
-            size="sm"
+            variant="outline"
+            className="h-9 px-4 text-relay-text-2 hover:border-relay-danger/40 hover:text-relay-danger"
             disabled={Boolean(disabledReason)}
             title={disabledReason ?? undefined}
           >
@@ -60,28 +60,32 @@ export function CompanyArchiveButton({
           </Button>
         }
       />
-      <DialogContent className="border text-relay-text-1" style={popupSurface}>
-        <DialogHeader>
-          <DialogTitle>Archive {name}?</DialogTitle>
-          <DialogDescription>
+      <AlertDialogContent className="border" style={popupSurface}>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Archive {name}?</AlertDialogTitle>
+          <AlertDialogDescription>
             The company leaves every list. Its contacts and deals stay in the workspace, and an
             admin can restore it later.
-          </DialogDescription>
-        </DialogHeader>
+          </AlertDialogDescription>
+        </AlertDialogHeader>
         {error ? (
           <p role="alert" className="rounded-xl border border-relay-danger/30 bg-relay-danger/10 px-3 py-2 text-[12.5px] text-relay-danger">
             {error}
           </p>
         ) : null}
-        <DialogFooter>
-          <Button variant="ghost" onClick={() => setOpen(false)} disabled={pending}>
+        <AlertDialogFooter>
+          <Button variant="outline" className={secondaryButtonClass} onClick={() => setOpen(false)} disabled={pending}>
             Cancel
           </Button>
-          <Button variant="destructive" onClick={onArchive} disabled={pending}>
+          <Button
+            className="bg-relay-danger text-white hover:bg-relay-danger/90"
+            onClick={onArchive}
+            disabled={pending}
+          >
             {pending ? "Archiving…" : "Archive company"}
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

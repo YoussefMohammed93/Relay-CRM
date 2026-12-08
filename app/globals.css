@@ -146,6 +146,10 @@
   --relay-nav-active: rgba(255, 255, 255, 0.082);
   --relay-blur: blur(30px) saturate(135%) brightness(0.98);
   --relay-hairline: rgba(255, 255, 255, 0.14);
+  /* one card border, one card corner, used everywhere */
+  --relay-card-border: rgba(255, 255, 255, 0.11);
+  --radius-card: 1.15rem;
+  --relay-skeleton: rgba(255, 255, 255, 0.065);
   --relay-hairline-soft: rgba(255, 255, 255, 0.07);
   --relay-raised: rgba(255, 255, 255, 0.045);
   --relay-raised-hover: rgba(255, 255, 255, 0.07);
@@ -166,6 +170,8 @@
   --color-relay-danger: var(--relay-danger);
   --color-relay-nav-active: var(--relay-nav-active);
   --color-relay-hairline: var(--relay-hairline);
+  --color-relay-card-border: var(--relay-card-border);
+  --color-relay-skeleton: var(--relay-skeleton);
   --color-relay-hairline-soft: var(--relay-hairline-soft);
   --color-relay-raised: var(--relay-raised);
   --color-relay-raised-hover: var(--relay-raised-hover);
@@ -195,6 +201,17 @@
 }
 
 @layer components {
+  /* The one surface: card, panel, table wrapper, dialog. */
+  .surface {
+    position: relative;
+    background: var(--relay-tint);
+    backdrop-filter: var(--relay-blur);
+    -webkit-backdrop-filter: var(--relay-blur);
+    border: 1px solid var(--relay-card-border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 30px 70px -34px rgba(0, 3, 12, 0.9);
+  }
+
   .glass {
     position: relative;
     background: var(--relay-tint);
