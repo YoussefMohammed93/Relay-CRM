@@ -146,6 +146,11 @@
   /* Translucent surface for a selected item in a glass bar (mobile nav).
      Light mode gets its own value here rather than inverting this one. */
   --relay-nav-active: rgba(255, 255, 255, 0.082);
+  /* Declared without a hand-written -webkit- twin on purpose: the CSS minifier
+     collapses the pair down to the -webkit- property only, which Chrome no
+     longer honours, so every surface silently lost its frost. Written once,
+     the minifier adds the prefix back for Safari and keeps the standard
+     property for Chrome and Firefox. */
   --relay-blur: blur(30px) saturate(135%) brightness(0.98);
   --relay-hairline: rgba(255, 255, 255, 0.14);
   /* one card border, one card corner, used everywhere.
@@ -244,7 +249,6 @@
     position: relative;
     background: var(--relay-tint);
     backdrop-filter: var(--relay-blur);
-    -webkit-backdrop-filter: var(--relay-blur);
     border: 1px solid var(--relay-card-border);
     border-radius: var(--radius-card);
     box-shadow: 0 30px 70px -34px rgba(0, 3, 12, 0.9);
@@ -254,7 +258,6 @@
     position: relative;
     background: var(--relay-tint);
     backdrop-filter: var(--relay-blur);
-    -webkit-backdrop-filter: var(--relay-blur);
     border: 1px solid var(--relay-hairline);
     box-shadow: 0 30px 70px -34px rgba(0, 3, 12, 0.9);
   }
@@ -280,13 +283,14 @@
     pointer-events: none;
   }
 
-  /* The dashboard backdrop: above the page background, below the content.
-     It lives inside the dashboard's own stacking context, so it never covers
-     the sidebar, the topbar or the mobile nav. */
+  /* The dashboard backdrop: the full page, above the page background and below
+     every piece of chrome. The layout renders it for the dashboard route only,
+     and the app shell sits in a higher stacking context (z-10), so the sidebar
+     and the topbar read as glass over the art while the mobile nav stays on top. */
   .dashboard-backdrop {
-    position: absolute;
+    position: fixed;
     inset: 0;
-    border-radius: var(--radius-card);
+    z-index: 0;
     background-image: var(--relay-dashboard-backdrop);
     background-position: left center;
     background-repeat: no-repeat;
@@ -302,7 +306,6 @@
     position: relative;
     background: rgba(8, 16, 36, var(--relay-dashboard-card-alpha));
     backdrop-filter: var(--relay-blur);
-    -webkit-backdrop-filter: var(--relay-blur);
     border: 1px solid var(--relay-card-border);
     box-shadow: 0 30px 70px -34px rgba(0, 3, 12, 0.9);
   }

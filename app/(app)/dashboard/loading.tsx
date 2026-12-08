@@ -3,11 +3,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 /** Mirrors the dashboard: the header rule, then the four KPI cards in the same grid. */
 export default function DashboardLoading() {
   return (
-    <div className="relative isolate flex min-h-[calc(100dvh-12.5rem)] lg:min-h-[calc(100dvh-7rem)] flex-col gap-6">
-      <div aria-hidden className="dashboard-backdrop -z-10" />
-
-      <div className="relative flex flex-col gap-6">
-        <div className="flex items-end justify-between gap-4 border-b border-relay-hairline pb-5">
+    <div className="flex flex-col gap-6">
+      <div className="flex items-end justify-between gap-4 border-b border-relay-hairline pb-5">
           <div className="flex flex-col gap-2">
             <Skeleton className="h-7 w-40" />
             <Skeleton className="h-4 w-64" />
@@ -23,7 +20,6 @@ export default function DashboardLoading() {
             </div>
           ))}
         </div>
-      </div>
     </div>
   );
 }
