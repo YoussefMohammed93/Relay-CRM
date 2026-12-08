@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/auth/session";
 
 // /contacts/[id] arrives in checkpoint 2 and /deals/[id] in checkpoint 3.
 // Until then the search must not hand back links that 404.
-const CONTACTS_ROUTES_LIVE = false;
+const CONTACTS_ROUTES_LIVE = true;
 const DEALS_ROUTES_LIVE = false;
 
 export type SearchHit = {
