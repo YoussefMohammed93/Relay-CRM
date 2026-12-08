@@ -37,6 +37,7 @@ export function PagedList({ total, page, pageSize, pageCount, firstRow, lastRow,
   const [pending, startTransition] = React.useTransition();
   // the page being fetched: the pill names it while the old rows are still on screen
   const [target, setTarget] = React.useState<number | null>(null);
+  const listRef = React.useRef<HTMLDivElement>(null);
 
   const go = React.useCallback(
     (next: { page?: number; pageSize?: number }) => {
@@ -52,6 +53,17 @@ export function PagedList({ total, page, pageSize, pageCount, firstRow, lastRow,
 
       const query = search.toString();
       setTarget(nextPage);
+
+      // Land at the top of the list instead of mid-list: the rows under the
+      // cursor are about to be replaced, so the eye belongs at the top. Motion
+      // is skipped when the person asked for reduced motion.
+      const list = listRef.current;
+      if (list) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const top = list.getBoundingClientRect().top + window.scrollY - 16;
+        window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+      }
+
       startTransition(() => {
         router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
       });
@@ -63,7 +75,7 @@ export function PagedList({ total, page, pageSize, pageCount, firstRow, lastRow,
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative">
+      <div ref={listRef} className="relative scroll-mt-4">
         <div
           aria-busy={pending}
           className={cn(

@@ -32,13 +32,8 @@ export default async function DashboardPage() {
   const numbers = await loadNumbers();
 
   return (
-    <div className="relative isolate flex min-h-[calc(100dvh-12.5rem)] lg:min-h-[calc(100dvh-7rem)] flex-col gap-6">
-      {/* The backdrop sits behind everything on this page and in front of the
-          page background. It is `none` until the art token is set. */}
-      <div aria-hidden className="dashboard-backdrop -z-10" />
-
-      <div className="relative flex flex-col gap-6">
-        <PageHeader title="Dashboard" subtitle="Pipeline, wins and what needs attention." />
+    <div className="flex flex-col gap-6">
+      <PageHeader title="Dashboard" subtitle="Pipeline, wins and what needs attention." />
 
         {!numbers || numbers.total === 0 ? (
           <EmptyState
@@ -53,7 +48,6 @@ export default async function DashboardPage() {
             <Kpi label="Win rate" value={`${Math.round((numbers.wonCount / Math.max(numbers.total, 1)) * 100)}%`} caption="Won of all deals" />
           </div>
         )}
-      </div>
     </div>
   );
 }
