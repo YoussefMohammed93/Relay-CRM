@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowUpRight, EnvelopeSimple, Phone } from "@phosphor-icons/
 
 import { requireUser } from "@/lib/auth/session";
 import { deniedReason } from "@/lib/auth/can";
-import { secondaryButtonClass, tabsListClass, tabsTriggerClass } from "@/components/ui/field";
+import { secondaryButtonClass, tabBadgeClass, tabsListClass, tabsTriggerClass } from "@/components/ui/field";
 import { getCompanyDetail, companyFilterOptions } from "@/lib/queries/company";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -120,16 +120,16 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
       <Tabs defaultValue="contacts">
         <TabsList className={tabsListClass}>
           <TabsTrigger value="contacts" className={tabsTriggerClass}>
-            Contacts <span className="tabular-nums text-relay-text-3">{company.contacts.length}</span>
+            Contacts <span className={tabBadgeClass}>{company.contacts.length}</span>
           </TabsTrigger>
           <TabsTrigger value="deals" className={tabsTriggerClass}>
-            Deals <span className="tabular-nums text-relay-text-3">{company.deals.length}</span>
+            Deals <span className={tabBadgeClass}>{company.deals.length}</span>
           </TabsTrigger>
           <TabsTrigger value="activity" className={tabsTriggerClass}>
             Activity
           </TabsTrigger>
           <TabsTrigger value="emails" className={tabsTriggerClass}>
-            Emails <span className="tabular-nums text-relay-text-3">{company.emails.length}</span>
+            Emails <span className={tabBadgeClass}>{company.emails.length}</span>
           </TabsTrigger>
         </TabsList>
 

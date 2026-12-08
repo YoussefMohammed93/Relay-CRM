@@ -32,7 +32,7 @@ export function UserMenu({
           <button
             type="button"
             aria-label="Account menu"
-            className="flex items-center gap-2 rounded-full border border-relay-hairline p-1 text-left sm:py-1 sm:pl-1 sm:pr-2.5 transition-colors hover:bg-relay-raised-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-relay-accent/60"
+            className="flex cursor-pointer items-center gap-2 rounded-full border border-relay-hairline p-1 text-left transition-colors hover:border-relay-hairline hover:bg-relay-raised-hover hover:text-white md:py-1 md:pl-1 md:pr-2.5 transition-colors hover:bg-relay-raised-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-relay-accent/60"
           >
             <span
               className="grid size-7 place-items-center rounded-full bg-relay-accent-soft text-[11px] font-semibold text-relay-text-1"
@@ -40,7 +40,7 @@ export function UserMenu({
             >
               {initials(name)}
             </span>
-            <span className="hidden text-[12.5px] text-relay-text-2 sm:block">{name.split(" ")[0]}</span>
+            <span className="hidden max-w-[180px] truncate text-[12.5px] text-relay-text-2 md:block">{name}</span>
           </button>
         }
       />

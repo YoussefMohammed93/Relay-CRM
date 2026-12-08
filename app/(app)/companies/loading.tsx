@@ -20,11 +20,12 @@ export default function CompaniesLoading() {
       </div>
 
       <div className="surface glass-edge overflow-hidden">
-        <table className="w-full border-collapse text-sm">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[720px] border-collapse text-sm">
           <thead>
             <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
               <th className="px-4 py-3 font-medium">Company</th>
-              <th className="hidden px-4 py-3 font-medium md:table-cell">Industry</th>
+              <th className="px-4 py-3 font-medium">Industry</th>
               <th className="px-4 py-3 text-right font-medium">Contacts</th>
               <th className="px-4 py-3 text-right font-medium">Open pipeline</th>
               <th className="hidden px-4 py-3 font-medium lg:table-cell">Owner</th>
@@ -41,7 +42,7 @@ export default function CompaniesLoading() {
                     <Skeleton className="h-3 w-28" />
                   </div>
                 </td>
-                <td className="hidden px-4 py-3 md:table-cell">
+                <td className="px-4 py-3">
                   <Skeleton className="h-4 w-20" />
                 </td>
                 <td className="px-3 py-3 sm:px-4">
@@ -66,6 +67,7 @@ export default function CompaniesLoading() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );
