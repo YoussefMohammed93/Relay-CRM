@@ -45,7 +45,7 @@ export function CompaniesToolbar({
       <div className="relative w-full sm:min-w-[220px] sm:flex-1">
         <MagnifyingGlass
           size={15}
-          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-relay-text-3"
+          className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-relay-text-3"
         />
         <input
           value={query}

@@ -172,13 +172,12 @@
   --relay-rim: rgba(255, 255, 255, 0.5);
 
   /* --- App backdrop -------------------------------------------------------
-     The art he approved, used as the file itself, on every page of the app
-     except the login screen (which keeps its own). Blue mist entering from the
-     left, a soft bloom at the top right, falling to near-black between them.
-     It sits above the page background and below every piece of chrome; `cover`
-     keeps the 1.78 ratio and crops the right side instead of stretching it, and
-     it is anchored left so the glow stays where it was drawn. The art is shown
-     at the strength he authored it: no brightness term on the layer. */
+     One art file, on every page of the app except the login screen (which
+     keeps its own). Deep navy field, soft blue mist in the lower left and the
+     same glow in the upper right, quiet in the middle so text reads over it.
+     It sits above the page background and below every piece of chrome. `cover`
+     keeps the aspect and crops instead of stretching, anchored centre so both
+     glows survive the crop; no brightness term, the art is shown as drawn. */
   --relay-backdrop: url("/app-backdrop.png");
 }
 
@@ -295,32 +294,19 @@
     inset: 0;
     z-index: 0;
     background-image: var(--relay-backdrop);
-    background-position: left center;
+    background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     pointer-events: none;
   }
 
-  /* The same art a second time, anchored top right, so the bloom he painted
-     into that corner survives on a wide screen. `cover` on the base copy crops
-     the right third away at 1440, which is exactly where the bloom lives, so
-     this copy brings that corner back.
-
-     It is enlarged: at 1:1 the bloom is a 250px patch that sits under the header
-     bar and reads as a slightly lighter black. Magnified it becomes the soft
-     wash he asked for, and it is still his art, not a re-drawn glow. The mask
-     holds it at full strength across the corner and fades it out long before
-     the middle, so the centre stays exactly as dark as it was and the base copy
-     underneath keeps the left glow untouched. */
-  .app-backdrop::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: var(--relay-backdrop);
-    background-position: 100% 0;
-    background-repeat: no-repeat;
-    background-size: 300% auto;
-    mask-image: radial-gradient(100% 85% at 100% 0%, #000 0%, #000 42%, transparent 88%);
+  /* A phone keeps only the middle quarter of a 16:9 art under `cover`, which
+     crops both glows out and leaves a flat field. Anchoring the crop to the
+     left keeps the mist in view on the single-column layouts. */
+  @media (max-width: 1023px) {
+    .app-backdrop {
+      background-position: left center;
+    }
   }
 
   /* Anything that should read as glass over the art, at the sidebar's recipe:
