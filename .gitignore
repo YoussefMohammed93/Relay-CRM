@@ -7,3 +7,17 @@ out
 .DS_Store
 next-env.d.ts
 /prisma/*.db
+
+# generated Prisma client (postinstall runs prisma generate)
+lib/generated/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Next.js writes this into the project root when the dev server starts;
+# it is tooling output, not project documentation.
+AGENTS.md
+
+# local test artifacts
+test-results/
+playwright-report/
