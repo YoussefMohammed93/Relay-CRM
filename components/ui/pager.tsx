@@ -109,8 +109,9 @@ export function PagedList({ total, page, pageSize, pageCount, firstRow, lastRow,
         <div
           aria-busy={pending}
           className={cn(
-            "transition-opacity duration-150",
-            pending && "pointer-events-none opacity-40 select-none",
+            // The table keeps its own surface while the next page loads: only
+            // the spinner appears, nothing dims or goes see-through.
+            pending && "pointer-events-none select-none",
           )}
         >
           {children}
