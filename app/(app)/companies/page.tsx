@@ -87,7 +87,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-relay-hairline text-left text-[11px] uppercase tracking-[0.12em] text-relay-text-3">
-                <th className="sticky left-0 z-20 bg-[color-mix(in_oklab,var(--relay-surface)_92%,black)] px-4 py-3 font-medium sm:bg-transparent">Company</th>
+                <th className="sticky left-0 z-20 bg-[color-mix(in_oklab,var(--relay-surface)_92%,black)] px-4 py-3 font-medium shadow-[10px_0_14px_-8px_rgba(0,0,0,0.95)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-16 after:translate-x-full after:bg-gradient-to-r after:from-black/95 after:to-transparent after:content-[''] sm:after:hidden">Company</th>
                 <th className="px-4 py-3 font-medium">Industry</th>
                 <th className="px-4 py-3 font-medium text-right">Contacts</th>
                 <th className="px-4 py-3 font-medium text-right">Open pipeline</th>
@@ -103,7 +103,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
                   data-clickable="true"
                   className="relative border-b border-relay-hairline-soft transition-colors last:border-0 hover:bg-relay-raised-hover"
                 >
-                  <td className="sticky left-0 z-10 bg-[color-mix(in_oklab,var(--relay-surface)_92%,black)] px-3 py-3 sm:bg-transparent sm:px-4">
+                  <td className="sticky left-0 z-10 whitespace-nowrap bg-[color-mix(in_oklab,var(--relay-surface)_92%,black)] px-3 py-3 shadow-[10px_0_14px_-8px_rgba(0,0,0,0.95)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-16 after:translate-x-full after:bg-gradient-to-r after:from-black/95 after:to-transparent after:content-[''] sm:bg-transparent sm:px-4 sm:after:hidden">
                     <Link href={`/companies/${company.id}`} className="group flex flex-col">
                       <span className="font-medium text-relay-text-1 group-hover:text-white">
                         {company.name}
@@ -125,7 +125,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
                   <td className="px-3 py-3 text-right tabular-nums sm:px-4 text-relay-text-1">
                     {formatMoney(company.openPipeline)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="whitespace-nowrap px-4 py-3">
                     <span className="flex items-center gap-2 text-relay-text-2">
                       <Avatar className="size-6">
                         <AvatarFallback className="text-[10px]">{initials(company.ownerName ?? "—")}</AvatarFallback>
