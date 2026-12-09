@@ -10,6 +10,7 @@ import { CompaniesToolbar } from "@/components/companies/companies-toolbar";
 import { CompanyDialog } from "@/components/companies/company-dialog";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { getCurrency } from "@/lib/workspace";
 import { formatMoney, initials, timeAgo } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +25,7 @@ type SearchParams = Promise<{
 }>;
 
 export default async function CompaniesPage({ searchParams }: { searchParams: SearchParams }) {
+  const currency = await getCurrency();
   const user = await requireUser();
   const params = await searchParams;
   const request = readPageRequest(params);
@@ -106,7 +108,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
                   <p className="truncate text-[12px] text-relay-text-3">{company.domain ?? "No domain"}</p>
                 </div>
                 <span className="shrink-0 text-[13px] tabular-nums text-relay-text-1">
-                  {formatMoney(company.openPipeline)}
+                  {formatMoney(company.openPipeline, currency)}
                 </span>
               </div>
               <div className="mt-2 flex items-center gap-2 text-[11.5px] text-relay-text-3">
@@ -168,7 +170,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Se
                     {company.contacts}
                   </td>
                   <td className="px-3 py-3 text-right tabular-nums sm:px-4 text-relay-text-1">
-                    {formatMoney(company.openPipeline)}
+                    {formatMoney(company.openPipeline, currency)}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3">
                     <span className="flex items-center gap-2 text-relay-text-2">

@@ -10,6 +10,7 @@ import { ContactsToolbar } from "@/components/contacts/contacts-toolbar";
 import { ContactDialog } from "@/components/contacts/contact-dialog";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { getCurrency } from "@/lib/workspace";
 import { formatMoney, initials, timeAgo } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +26,7 @@ type SearchParams = Promise<{
 }>;
 
 export default async function ContactsPage({ searchParams }: { searchParams: SearchParams }) {
+  const currency = await getCurrency();
   const user = await requireUser();
   const params = await searchParams;
   const request = readPageRequest(params);
@@ -119,7 +121,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
                   </div>
                 </div>
                 <span className="shrink-0 text-[13px] tabular-nums text-relay-text-1">
-                  {formatMoney(contact.openPipeline)}
+                  {formatMoney(contact.openPipeline, currency)}
                 </span>
               </div>
               <div className="mt-2 flex items-center gap-2 text-[11.5px] text-relay-text-3">
@@ -181,7 +183,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
                     {contact.openDeals}
                   </td>
                   <td className="px-3 py-3 text-right tabular-nums text-relay-text-1 sm:px-4">
-                    {formatMoney(contact.openPipeline)}
+                    {formatMoney(contact.openPipeline, currency)}
                   </td>
                   <td className="hidden px-4 py-3 lg:table-cell">
                     <span className="flex items-center gap-2 text-relay-text-2">

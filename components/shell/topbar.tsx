@@ -19,7 +19,9 @@ export function Topbar({
       {/* the sidebar is hidden below lg, so the mark rides in the header on phones */}
       <Link href="/dashboard" aria-label="Relay home" className="shrink-0 lg:hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/relay-mark.svg" alt="" width={26} height={26} className="size-[26px]" />
+        <img src="/relay-mark.svg" alt="" width={26} height={26} className="hidden size-[26px] dark:block" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/relay-mark-on-light.svg" alt="" width={26} height={26} className="size-[26px] dark:hidden" />
       </Link>
       <div className="min-w-0 flex-1 lg:contents">
         <GlobalSearch />

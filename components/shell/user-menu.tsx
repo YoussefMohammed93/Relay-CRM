@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { menuSurface } from "@/components/ui/field";
+import { ThemeChoice } from "@/components/ui/theme-choice";
 import { initials } from "@/lib/format";
 
 export function UserMenu({
@@ -61,6 +62,12 @@ export function UserMenu({
           <span className="ml-auto rounded-md border border-relay-hairline px-1.5 py-0.5 text-[10px] uppercase tracking-[0.08em] text-relay-text-3">
             {role === "ADMIN" ? "Admin" : "Rep"}
           </span>
+        </div>
+        <DropdownMenuSeparator className="bg-relay-hairline-soft" />
+        {/* the same three choices as Settings > Appearance, one click from any page */}
+        <div className="px-3 pb-1 pt-2">
+          <p className="mb-1.5 text-[10.5px] uppercase tracking-[0.1em] text-relay-text-3">Theme</p>
+          <ThemeChoice compact />
         </div>
         <DropdownMenuSeparator className="bg-relay-hairline-soft" />
         <div className="p-1">

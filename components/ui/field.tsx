@@ -33,21 +33,26 @@ export function Field({
 }
 
 export const inputClass =
-  "h-9 w-full rounded-xl border border-relay-hairline bg-relay-raised px-3 text-sm text-relay-text-1 placeholder:text-relay-text-3/70 outline-none transition-colors focus:border-relay-accent/60 focus:bg-relay-raised-hover aria-[invalid=true]:border-relay-danger/60 disabled:opacity-60";
+  "h-9 w-full rounded-xl border border-relay-hairline bg-relay-field-bg px-3 text-sm text-relay-text-1 placeholder:text-relay-text-3/70 outline-none transition-colors focus:border-relay-accent/60 focus:bg-relay-field-bg-hover aria-[invalid=true]:border-relay-danger/60 disabled:opacity-60";
 
 export const selectClass =
-  "glass-fill h-9 appearance-none rounded-xl border border-relay-hairline px-3 pr-8 text-sm text-relay-text-1 outline-none transition-colors focus:border-relay-accent/60 aria-[invalid=true]:border-relay-danger/60 disabled:opacity-60";
+  "h-9 appearance-none rounded-xl border border-relay-hairline bg-relay-field-bg px-3 pr-8 text-sm text-relay-text-1 outline-none transition-colors focus:border-relay-accent/60 aria-[invalid=true]:border-relay-danger/60 disabled:opacity-60";
 
 /** A secondary button: outlined, readable, never a black slab that flips to white. */
 export const secondaryButtonClass =
   "border-relay-hairline bg-relay-raised text-relay-text-1 hover:border-relay-hairline hover:bg-relay-raised-hover hover:text-relay-text-1";
+
+/** The one destructive action: a solid red plate with white type in both
+ *  themes, so the confirm button never reads as black-on-red in light mode. */
+export const dangerButtonClass =
+  "border-transparent bg-relay-danger-strong text-white hover:bg-relay-danger-strong/90 hover:text-white focus-visible:ring-relay-danger/40";
 
 /** One tab treatment across the app: real padding, readable label, clear active state. */
 export const tabsListClass =
   "inline-flex h-auto w-fit items-center gap-1 rounded-2xl border border-relay-hairline bg-relay-raised/50 p-2";
 
 export const tabsTriggerClass =
-  "h-10 gap-2 rounded-xl px-4 text-[13px] font-medium text-relay-text-2 transition-colors data-active:bg-relay-raised-hover data-active:text-relay-text-1";
+  "h-10 gap-2 rounded-xl px-4 text-[13px] font-medium text-relay-text-2 transition-colors data-active:bg-relay-tab-active-bg data-active:text-relay-text-1";
 
 /** The count that sits inside a tab. */
 export const tabBadgeClass =
@@ -55,7 +60,7 @@ export const tabBadgeClass =
 
 /** The trigger for the real Select component, matched to the inputs. */
 export const selectTriggerClass =
-  "glass-fill h-9 w-full justify-between rounded-xl border border-relay-hairline px-3 text-sm text-relay-text-1 hover:border-relay-card-border focus-visible:border-relay-accent/60 focus-visible:ring-0";
+  "h-9 w-full justify-between rounded-xl border border-relay-hairline bg-relay-field-bg px-3 text-sm text-relay-text-1 hover:border-relay-card-border focus-visible:border-relay-accent/60 focus-visible:ring-0";
 
 /** Menus and selects float over the page, so they take the app's glass recipe
  *  rather than a solid slab. */

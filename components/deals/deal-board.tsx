@@ -48,10 +48,12 @@ export function DealBoard({
   stages,
   deals,
   canMove,
+  currency,
 }: {
   stages: PipelineStage[];
   deals: DealCardData[];
   canMove: boolean;
+  currency: string;
 }) {
   const router = useRouter();
   const [items, setItems] = React.useState(deals);
@@ -142,6 +144,7 @@ export function DealBoard({
         {stages.map((stage) => (
           <BoardColumn
             key={stage.id}
+            currency={currency}
             stage={stage}
             stages={stages}
             deals={items.filter((item) => item.stageId === stage.id)}
@@ -161,7 +164,7 @@ export function DealBoard({
             </p>
             <p className="mt-0.5 truncate text-[11.5px] text-relay-text-3">{draggingDeal.companyName}</p>
             <p className="mt-2 text-[12.5px] font-semibold tabular-nums text-relay-text-1">
-              {formatMoney(draggingDeal.amount)}
+              {formatMoney(draggingDeal.amount, currency)}
             </p>
           </div>
         ) : null}
@@ -175,6 +178,7 @@ function BoardColumn({
   stages,
   deals,
   canMove,
+  currency,
   pendingId,
   onOpen,
   onMove,
@@ -183,6 +187,7 @@ function BoardColumn({
   stages: PipelineStage[];
   deals: DealCardData[];
   canMove: boolean;
+  currency: string;
   pendingId: string | null;
   onOpen: (id: string) => void;
   onMove: (dealId: string, stageId: string) => void;
@@ -195,7 +200,7 @@ function BoardColumn({
       ref={setNodeRef}
       aria-label={`${stage.name}, ${deals.length} ${deals.length === 1 ? "deal" : "deals"}`}
       className={cn(
-        "flex flex-col gap-2 rounded-2xl border border-relay-hairline-soft bg-[#19192e99] md:bg-[#0000a10c] p-2 transition-colors",
+        "flex flex-col gap-2 rounded-2xl border border-relay-hairline-soft bg-relay-card-fill md:bg-relay-card-fill-md p-2 transition-colors",
         "lg:w-[268px] lg:shrink-0",
         isOver && canMove && "border-relay-accent/45 ring-1 ring-relay-accent/35",
       )}
@@ -213,7 +218,7 @@ function BoardColumn({
             <span className="truncate">{stage.name}</span>
           </p>
           <p className="mt-1 text-[11px] tabular-nums text-relay-text-3">
-            {formatMoney(total)} · {stage.probability}%
+            {formatMoney(total, currency)} · {stage.probability}%
           </p>
         </div>
         <span className="shrink-0 rounded-full border border-relay-hairline px-1.5 py-0.5 text-[10.5px] font-medium tabular-nums text-relay-text-2">
@@ -225,6 +230,7 @@ function BoardColumn({
         {deals.map((deal) => (
           <DealCard
             key={deal.id}
+                currency={currency}
             deal={deal}
             stages={stages}
             canMove={canMove}
@@ -247,6 +253,7 @@ function DealCard({
   deal,
   stages,
   canMove,
+  currency,
   pending,
   onOpen,
   onMove,
@@ -254,6 +261,7 @@ function DealCard({
   deal: DealCardData;
   stages: PipelineStage[];
   canMove: boolean;
+  currency: string;
   pending: boolean;
   onOpen: (id: string) => void;
   onMove: (dealId: string, stageId: string) => void;
@@ -275,7 +283,7 @@ function DealCard({
       style={style}
       {...attributes}
       {...listeners}
-      aria-label={`${deal.title}, ${deal.companyName}, ${formatMoney(deal.amount)}`}
+      aria-label={`${deal.title}, ${deal.companyName}, ${formatMoney(deal.amount, currency)}`}
       className={cn(
         "deal-card group/card relative rounded-2xl px-3 py-2.5 outline-none transition-opacity",
         "focus-visible:ring-2 focus-visible:ring-relay-accent/60",
@@ -285,7 +293,7 @@ function DealCard({
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <p className="line-clamp-2 text-[13px] font-medium leading-snug text-relay-text-1 group-hover/card:text-white">
+        <p className="line-clamp-2 text-[13px] font-medium leading-snug text-relay-text-1 group-hover/card:text-relay-hover-text">
           {deal.title}
         </p>
 
@@ -299,7 +307,7 @@ function DealCard({
             type="button"
             aria-label={`Open ${deal.title}`}
             onClick={() => onOpen(deal.id)}
-            className="grid size-6 cursor-pointer place-items-center rounded-lg text-relay-text-3 transition-colors hover:bg-relay-raised-hover hover:text-white sm:opacity-0 sm:group-hover/card:opacity-100 sm:focus-visible:opacity-100"
+            className="grid size-6 cursor-pointer place-items-center rounded-lg text-relay-text-3 transition-colors hover:bg-relay-raised-hover hover:text-relay-hover-text sm:opacity-0 sm:group-hover/card:opacity-100 sm:focus-visible:opacity-100"
           >
             <ArrowSquareOut size={15} />
           </button>
@@ -309,7 +317,7 @@ function DealCard({
                 <button
                   type="button"
                   aria-label={`Actions for ${deal.title}`}
-                  className="grid size-6 cursor-pointer place-items-center rounded-lg text-relay-text-3 transition-colors hover:bg-relay-raised-hover hover:text-white sm:opacity-0 sm:group-hover/card:opacity-100 sm:focus-visible:opacity-100"
+                  className="grid size-6 cursor-pointer place-items-center rounded-lg text-relay-text-3 transition-colors hover:bg-relay-raised-hover hover:text-relay-hover-text sm:opacity-0 sm:group-hover/card:opacity-100 sm:focus-visible:opacity-100"
                 >
                   <DotsThree size={16} weight="bold" />
                 </button>
@@ -323,7 +331,7 @@ function DealCard({
             >
               <DropdownMenuItem
                 onClick={() => onOpen(deal.id)}
-                className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-white"
+                className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-relay-hover-text"
               >
                 <ArrowSquareOut size={15} /> Open deal
               </DropdownMenuItem>
@@ -337,7 +345,7 @@ function DealCard({
                     <DropdownMenuItem
                       key={stage.id}
                       onClick={() => onMove(deal.id, stage.id)}
-                      className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-white"
+                      className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-relay-hover-text"
                     >
                       <span
                         aria-hidden
@@ -367,7 +375,7 @@ function DealCard({
 
       <div className="mt-2 flex items-center justify-between gap-2">
         <span className="text-[12.5px] font-semibold tabular-nums text-relay-text-1">
-          {formatMoney(deal.amount)}
+          {formatMoney(deal.amount, currency)}
         </span>
         <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-relay-text-3">
           <span className="truncate">

@@ -6,6 +6,9 @@
 import bcrypt from "bcryptjs";
 import type { PrismaClient } from "@/lib/generated/prisma/client";
 
+/** Everything the seed needs, so it can run on the client or inside a transaction. */
+export type SeedClient = Omit<PrismaClient, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">;
+
 const SEED_VERSION = "2026-12-08.5";
 const PASSWORD = "relay-demo";
 const OWNER_PASSWORD = "relay-owner";
@@ -84,7 +87,7 @@ const DEALS = [
   { title: "Verity: intranet refresh", amount: 48000, stage: 6, status: "LOST" },
 ] as const;
 
-export async function seedDatabase(prisma: PrismaClient) {
+export async function seedDatabase(prisma: SeedClient) {
   const passwordHash = await bcrypt.hash(PASSWORD, 10);
   const ownerHash = await bcrypt.hash(OWNER_PASSWORD, 10);
 

@@ -30,7 +30,9 @@ export default async function LoginPage() {
       <div className="relative w-full max-w-[400px] animate-[relay-rise_.5s_cubic-bezier(.22,1,.36,1)_both]">
         <div className="mb-6 flex items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/relay-mark.svg" alt="" width={28} height={28} className="size-7" />
+          <img src="/relay-mark.svg" alt="" width={28} height={28} className="hidden size-7 dark:block" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/relay-mark-on-light.svg" alt="" width={28} height={28} className="size-7 dark:hidden" />
           <div>
             <p className="text-sm font-semibold tracking-tight text-relay-text-1">Relay</p>
             <p className="text-[11px] uppercase tracking-[0.14em] text-relay-text-3">Sales workspace</p>

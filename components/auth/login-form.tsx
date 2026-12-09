@@ -119,7 +119,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="mt-1 flex h-10 items-center justify-center gap-2 rounded-xl bg-relay-accent-strong text-sm font-medium text-relay-text-1 transition-[opacity,transform] duration-200 hover:opacity-90 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-70"
+        className="mt-1 flex h-10 items-center justify-center gap-2 rounded-xl bg-relay-accent-strong text-sm font-medium text-white transition-[opacity,transform] duration-200 hover:opacity-90 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-70"
       >
         {pending ? (
           <>

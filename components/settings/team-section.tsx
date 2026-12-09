@@ -4,6 +4,8 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
+import { ShieldCheck } from "@phosphor-icons/react";
+
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { SettingsSection } from "@/components/settings/section";
@@ -80,6 +82,13 @@ export function TeamSection({
           </li>
         ))}
       </ul>
+      <p className="flex items-start gap-2 rounded-xl border border-relay-hairline-soft bg-relay-raised px-3 py-2 text-[11.5px] leading-relaxed text-relay-text-2">
+        <ShieldCheck size={14} className="mt-0.5 shrink-0 text-relay-text-3" />
+        <span>
+          The workspace always keeps at least one admin. The last admin cannot be made a member, and
+          nobody can demote themselves, so there is never a team with no one able to manage it.
+        </span>
+      </p>
       {!canManage ? (
         <p className="text-[11.5px] text-relay-text-3">Only an admin can change a role.</p>
       ) : null}

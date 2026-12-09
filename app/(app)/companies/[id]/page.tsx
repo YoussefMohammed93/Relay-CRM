@@ -11,6 +11,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CompanyDialog } from "@/components/companies/company-dialog";
 import { CompanyArchiveButton } from "@/components/companies/company-archive";
+import { getCurrency } from "@/lib/workspace";
 import { formatMoney, formatDate, initials, timeAgo } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +24,7 @@ const SIZE_LABEL: Record<string, string> = {
 };
 
 export default async function CompanyDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const currency = await getCurrency();
   const { id } = await params;
   const user = await requireUser();
   const company = await getCompanyDetail(id);
@@ -103,8 +105,8 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
 
         <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-relay-hairline pt-4 sm:grid-cols-4">
           {[
-            { label: "Open pipeline", value: formatMoney(company.stats.openPipeline), sub: `${company.stats.openCount} open` },
-            { label: "Won to date", value: formatMoney(company.stats.won), sub: `${company.stats.wonCount} closed` },
+            { label: "Open pipeline", value: formatMoney(company.stats.openPipeline, currency), sub: `${company.stats.openCount} open` },
+            { label: "Won to date", value: formatMoney(company.stats.won, currency), sub: `${company.stats.wonCount} closed` },
             { label: "Contacts", value: String(company.contacts.length), sub: "active" },
             { label: "Deals", value: String(company.deals.length), sub: "all time" },
           ].map((stat) => (
@@ -199,7 +201,7 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
                       <td className="px-4 py-2.5 text-relay-text-1">{deal.title}</td>
                       <td className="px-4 py-2.5 text-relay-text-2">{deal.stage.name}</td>
                       <td className="px-4 py-2.5 text-right tabular-nums text-relay-text-1">
-                        {formatMoney(Number(deal.amount))}
+                        {formatMoney(Number(deal.amount), currency)}
                       </td>
                       <td className="hidden px-4 py-2.5 text-relay-text-3 md:table-cell">
                         {formatDate(deal.closeDate)}

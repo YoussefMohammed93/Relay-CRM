@@ -14,6 +14,7 @@ import { DealsToolbar } from "@/components/deals/deals-toolbar";
 import { DealBoard } from "@/components/deals/deal-board";
 import { DealDialog } from "@/components/deals/deal-dialog";
 import { Button } from "@/components/ui/button";
+import { getCurrency } from "@/lib/workspace";
 import { formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +31,7 @@ type SearchParams = Promise<{
 const SORTS: DealSort[] = ["activity", "amount", "close", "name"];
 
 export default async function DealsPage({ searchParams }: { searchParams: SearchParams }) {
+  const currency = await getCurrency();
   const user = await requireUser();
   const params = await searchParams;
 
@@ -64,6 +66,7 @@ export default async function DealsPage({ searchParams }: { searchParams: Search
 
   const newDeal = (
     <DealDialog
+      currency={currency}
       companies={companies}
       contacts={contacts}
       stages={stages}
@@ -86,16 +89,16 @@ export default async function DealsPage({ searchParams }: { searchParams: Search
       />
 
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4">
-        <Stat label="Open pipeline" value={formatMoney(openValue)} caption={`${open.length} open ${open.length === 1 ? "deal" : "deals"}`} />
+        <Stat label="Open pipeline" value={formatMoney(openValue, currency)} caption={`${open.length} open ${open.length === 1 ? "deal" : "deals"}`} />
         <Stat
           label="Weighted"
-          value={formatMoney(weighted)}
+          value={formatMoney(weighted, currency)}
           caption="Amount × stage probability"
         />
-        <Stat label="Won" value={formatMoney(wonValue)} caption={`${won.length} won · ${lost.length} lost`} />
+        <Stat label="Won" value={formatMoney(wonValue, currency)} caption={`${won.length} won · ${lost.length} lost`} />
         <Stat
           label="Average deal"
-          value={formatMoney(average)}
+          value={formatMoney(average, currency)}
           caption={`Across ${deals.length} deals`}
         />
       </div>
@@ -121,7 +124,7 @@ export default async function DealsPage({ searchParams }: { searchParams: Search
           />
         )
       ) : (
-        <DealBoard stages={stages} deals={deals} canMove={canMove} />
+        <DealBoard stages={stages} deals={deals} canMove={canMove} currency={currency} />
       )}
     </div>
   );

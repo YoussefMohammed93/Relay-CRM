@@ -14,7 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { popupSurface } from "@/components/ui/field";
+import { dangerButtonClass, popupSurface } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import { archiveContact } from "@/lib/actions/contact";
 
@@ -84,7 +84,7 @@ export function ContactArchiveButton({
           <Button variant="ghost" onClick={() => setOpen(false)} disabled={pending}>
             Cancel
           </Button>
-          <Button variant="destructive" onClick={onArchive} disabled={pending}>
+          <Button className={dangerButtonClass} onClick={onArchive} disabled={pending}>
             {pending ? "Archiving…" : "Archive contact"}
           </Button>
         </DialogFooter>

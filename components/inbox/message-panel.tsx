@@ -21,11 +21,13 @@ export function MessagePanel({
   activity,
   assignees,
   canAssign,
+  currency,
 }: {
   message: InboxMessage;
   activity: MessageActivity[];
   assignees: { id: string; name: string }[];
   canAssign: boolean;
+  currency: string;
 }) {
   return (
     <div className="flex flex-col gap-4">
@@ -108,7 +110,7 @@ export function MessagePanel({
               <span className="block truncate text-[13px] text-relay-text-1">{message.deal.title}</span>
             </span>
             <span className="ml-auto shrink-0 text-[12.5px] tabular-nums text-relay-text-2">
-              {formatMoney(message.deal.amount)}
+              {formatMoney(message.deal.amount, currency)}
             </span>
           </Link>
         ) : null}
