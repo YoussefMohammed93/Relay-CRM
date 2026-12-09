@@ -7,6 +7,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { PermissionError, requireCan } from "@/lib/auth/guard";
 import { requireUser } from "@/lib/auth/session";
+import { assertDemoWorkspace } from "@/lib/demo-workspace";
 import { seedDatabase } from "@/lib/seed";
 import { fieldErrors, type ActionResult } from "@/lib/schemas/common";
 
@@ -263,6 +264,11 @@ export async function resetDemoData(): Promise<ActionResult> {
     // own account, so this checks the role and skips the read-only guard.
     const viewer = await requireUser();
     if (viewer.role !== "ADMIN") throw new PermissionError("Only an admin can reset the demo data.");
+    // This empties every company, contact, deal, task, activity and email in the
+    // database, so it runs only where the database is the demo workspace, and
+    // only while the deployment has not turned the control off. Both checks
+    // throw a readable message instead of quietly doing nothing.
+    await assertDemoWorkspace();
     // The wipe and the seed are one transaction. Seeding the demo takes a while
     // over a remote database, and a request that is abandoned halfway must not
     // leave the workspace half empty: it either lands whole or not at all.

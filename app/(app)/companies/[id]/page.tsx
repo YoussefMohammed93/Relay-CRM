@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, EnvelopeSimple, Phone } from "@phosphor-icons/react/dist/ssr";
@@ -13,6 +14,12 @@ import { CompanyDialog } from "@/components/companies/company-dialog";
 import { CompanyArchiveButton } from "@/components/companies/company-archive";
 import { getCurrency } from "@/lib/workspace";
 import { formatMoney, formatDate, initials, timeAgo } from "@/lib/format";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Company",
+  description: "One company: its contacts, deals and activity.",
+});
 
 export const dynamic = "force-dynamic";
 

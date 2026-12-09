@@ -9,9 +9,46 @@ import type { PrismaClient } from "@/lib/generated/prisma/client";
 /** Everything the seed needs, so it can run on the client or inside a transaction. */
 export type SeedClient = Omit<PrismaClient, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">;
 
-const SEED_VERSION = "2026-12-08.5";
-const PASSWORD = "relay-demo";
+const SEED_VERSION = "2026-12-09.1";
+
+/** The demo account: the one set of credentials this project publishes. */
+export const DEMO_EMAIL = "ibrahim@relay.dev";
+export const DEMO_PASSWORD = "relay-demo";
+
+/**
+ * The owner account, so the app can be run on a laptop with an admin of your
+ * own. Its password is written down in this file, which is exactly why it must
+ * never be created on a deployment anyone can reach: see seedPlan() below.
+ */
+export const OWNER_EMAIL = "youssef@relay.dev";
 const OWNER_PASSWORD = "relay-owner";
+
+export type SeedTarget = "local" | "production";
+
+/**
+ * Where this seed is running. On production the seed creates the demo account
+ * and nothing else, because the owner password above is in the repository.
+ * SEED_TARGET overrides the guess (a local production build still counts as
+ * local until you say otherwise), and SEED_OWNER_PASSWORD creates the owner
+ * account on production with a password that is not in the repository.
+ */
+export function seedTarget(): SeedTarget {
+  const explicit = process.env.SEED_TARGET?.trim().toLowerCase();
+  if (explicit === "local" || explicit === "production") return explicit;
+  if (process.env.VERCEL_ENV?.trim() === "production") return "production";
+  if (process.env.NODE_ENV === "production") return "production";
+  return "local";
+}
+
+export type SeedOptions = { target?: SeedTarget; ownerPassword?: string };
+
+/** What a seed run is allowed to create, decided before it touches the database. */
+export function seedPlan(options?: SeedOptions) {
+  const target = options?.target ?? seedTarget();
+  const ownerPassword = options?.ownerPassword ?? process.env.SEED_OWNER_PASSWORD?.trim() ?? "";
+  const createsOwner = target === "local" || ownerPassword.length >= 8;
+  return { target, ownerPassword, createsOwner };
+}
 
 const STAGES = [
   { name: "New lead", position: 0, probability: 10, isClosed: false, isWon: false },
@@ -87,9 +124,9 @@ const DEALS = [
   { title: "Verity: intranet refresh", amount: 48000, stage: 6, status: "LOST" },
 ] as const;
 
-export async function seedDatabase(prisma: SeedClient) {
-  const passwordHash = await bcrypt.hash(PASSWORD, 10);
-  const ownerHash = await bcrypt.hash(OWNER_PASSWORD, 10);
+export async function seedDatabase(prisma: SeedClient, options?: SeedOptions) {
+  const plan = seedPlan(options);
+  const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
 
   // Mona Adel becomes Ibrahim Adel, renamed in place so every deal, contact and
   // activity that already pointed at her keeps pointing at her.
@@ -101,34 +138,53 @@ export async function seedDatabase(prisma: SeedClient) {
     });
   }
 
-  // The admin: reads and writes everything.
-  const admin = await prisma.user.upsert({
-    where: { email: "youssef@relay.dev" },
-    update: { name: "Youssef Mohammed", role: "ADMIN", isDemo: false, passwordHash: ownerHash },
-    create: {
-      name: "Youssef Mohammed",
-      email: "youssef@relay.dev",
-      passwordHash: ownerHash,
-      role: "ADMIN",
-      avatarColor: "blue",
-      isDemo: false,
-    },
-  });
+  // The admin: reads and writes everything. On production this row is not
+  // created and an existing one is not touched, so a password that leaked from
+  // the repository never becomes the password of a live admin.
+  const owner = plan.createsOwner
+    ? await prisma.user.upsert({
+        where: { email: OWNER_EMAIL },
+        update: {
+          name: "Youssef Mohammed",
+          role: "ADMIN",
+          isDemo: false,
+          passwordHash: await bcrypt.hash(plan.ownerPassword || OWNER_PASSWORD, 10),
+        },
+        create: {
+          name: "Youssef Mohammed",
+          email: OWNER_EMAIL,
+          passwordHash: await bcrypt.hash(plan.ownerPassword || OWNER_PASSWORD, 10),
+          role: "ADMIN",
+          avatarColor: "blue",
+          isDemo: false,
+        },
+      })
+    : null;
 
   // The demo: the same workspace, the same role, so not one control goes
   // missing for a visitor. Only the guard in the mutation path tells them apart.
   const demo = await prisma.user.upsert({
-    where: { email: "ibrahim@relay.dev" },
+    where: { email: DEMO_EMAIL },
     update: { name: "Ibrahim Adel", role: "ADMIN", isDemo: true },
     create: {
       name: "Ibrahim Adel",
-      email: "ibrahim@relay.dev",
+      email: DEMO_EMAIL,
       passwordHash,
       role: "ADMIN",
       avatarColor: "teal",
       isDemo: true,
     },
   });
+
+  // On production the owner account is not created. If the database already has
+  // one (a local seed, or a deployment that set SEED_OWNER_PASSWORD) the seeded
+  // records keep belonging to it, so the workspace looks the same either way.
+  // Without one, the demo account owns them, so every owner filter and every
+  // "assigned to me" still has something to show.
+  const existingOwner = plan.createsOwner
+    ? null
+    : await prisma.user.findUnique({ where: { email: OWNER_EMAIL }, select: { id: true } });
+  const admin = owner ?? existingOwner ?? demo;
 
   // The extra full-access account from the previous round folds back into the
   // admin row, so the owner dropdown has one Youssef Mohammed and nothing else.
@@ -316,6 +372,14 @@ export async function seedDatabase(prisma: SeedClient) {
     await prisma.task.create({ data: task });
   }
 
-  console.log(`Seeded ${SEED_VERSION}: 2 users (${demo.email} read-only), ${companies.length} companies, ${contacts.length} contacts, ${deals.length} deals, ${templates.length} emails.`);
-  console.log(`Sign in as ${admin.email} / ${OWNER_PASSWORD} (admin) or ${demo.email} / ${PASSWORD} (demo)`);
+  const users = owner ? 2 : 1;
+  console.log(
+    `Seeded ${SEED_VERSION} as a ${plan.target} seed: ${users} user${users === 1 ? "" : "s"} (${demo.email} read-only), ${companies.length} companies, ${contacts.length} contacts, ${deals.length} deals, ${templates.length} emails.`,
+  );
+  if (owner) {
+    console.log(`Sign in as ${owner.email} / ${plan.ownerPassword || OWNER_PASSWORD} (admin) or ${demo.email} / ${DEMO_PASSWORD} (demo)`);
+  } else {
+    console.log(`Owner account skipped: this is a production seed, so ${OWNER_EMAIL} was not created.`);
+    console.log(`Sign in as ${demo.email} / ${DEMO_PASSWORD} (demo, read-only)`);
+  }
 }

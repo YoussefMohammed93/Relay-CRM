@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -30,6 +31,12 @@ import { secondaryButtonClass } from "@/components/ui/field";
 import { getCurrency } from "@/lib/workspace";
 import { formatDate, formatMoney, initials, timeAgo } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Deal",
+  description: "One deal: its stage, value, contacts, activity and the tasks that move it forward.",
+});
 
 export const dynamic = "force-dynamic";
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth/session";
 import { getWorkspace, listStages, listTeam } from "@/lib/queries/settings";
 import { PageHeader } from "@/components/shell/page-header";
@@ -6,6 +7,13 @@ import { AppearanceSection } from "@/components/settings/appearance-section";
 import { DataSection } from "@/components/settings/data-section";
 import { TeamSection } from "@/components/settings/team-section";
 import { WorkspaceSection } from "@/components/settings/workspace-section";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Settings",
+  description: "Workspace name and currency, the pipeline stages, the team and the appearance.",
+  path: "/settings",
+});
 
 export const dynamic = "force-dynamic";
 

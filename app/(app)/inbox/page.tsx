@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth/session";
 import { assignableUsers, inboxCounts, listInbox, type InboxFilter } from "@/lib/queries/email";
 import { PageHeader, EmptyState } from "@/components/shell/page-header";
 import { InboxToolbar } from "@/components/inbox/inbox-toolbar";
 import { InboxList } from "@/components/inbox/inbox-list";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Inbox",
+  description: "Inbound messages, ready to answer or to hand to the deal they belong to.",
+  path: "/inbox",
+});
 
 export const dynamic = "force-dynamic";
 

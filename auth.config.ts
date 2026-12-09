@@ -1,6 +1,19 @@
 import type { NextAuthConfig } from "next-auth";
 
-const PUBLIC_PREFIXES = ["/login"];
+/**
+ * What an anonymous request may reach. The sign-in screen, and the metadata
+ * surface: robots.txt, the sitemap, the web manifest and the social card are
+ * fetched by crawlers and link previews that have no session, so a redirect to
+ * the sign-in page would leave the site with no robots file at all.
+ */
+const PUBLIC_PREFIXES = [
+  "/login",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/manifest.webmanifest",
+  "/opengraph-image",
+  "/twitter-image",
+];
 
 export const authConfig = {
   pages: { signIn: "/login" },

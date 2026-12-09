@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { requireUser } from "@/lib/auth/session";
@@ -7,6 +8,13 @@ import { TasksToolbar } from "@/components/tasks/tasks-toolbar";
 import { TaskList } from "@/components/tasks/task-list";
 import { TaskDialog } from "@/components/tasks/task-dialog";
 import { Button } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Tasks",
+  description: "What is due, what is late and what has been done, across every deal and contact.",
+  path: "/tasks",
+});
 
 export const dynamic = "force-dynamic";
 

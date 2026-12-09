@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import { Sidebar } from "@/components/shell/sidebar";
@@ -6,6 +8,13 @@ import { Topbar } from "@/components/shell/topbar";
 import { Toaster } from "@/components/ui/sonner";
 
 export const dynamic = "force-dynamic";
+
+/**
+ * Nothing behind the sign-in belongs in a search index: it is one person's
+ * pipeline. Each page repeats this through pageMetadata(), so a page that
+ * forgets to is still covered by this layout.
+ */
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 async function unhandledCount(): Promise<number> {
   try {
