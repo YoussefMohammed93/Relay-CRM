@@ -131,14 +131,21 @@ export function LoginForm() {
         )}
       </button>
 
-      <button
-        type="button"
-        onClick={useDemo}
-        disabled={pending}
-        className="text-[12px] text-relay-text-3 transition-colors hover:text-relay-text-1 disabled:opacity-60"
-      >
-        Use the demo account
-      </button>
+      <div className="flex flex-col items-center gap-1">
+        <button
+          type="button"
+          onClick={useDemo}
+          disabled={pending}
+          className="text-[12px] text-relay-text-3 transition-colors hover:text-relay-text-1 disabled:opacity-60"
+        >
+          Use the demo account
+        </button>
+        {/* The demo is meant to be walked into, so the credentials are written
+            down rather than hidden behind the button. */}
+        <p className="text-[11px] tracking-tight text-relay-text-3">
+          ibrahim@relay.dev · relay-demo
+        </p>
+      </div>
     </form>
   );
 }

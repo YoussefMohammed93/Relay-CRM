@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { requireUser } from "@/lib/auth/session";
@@ -17,6 +18,13 @@ import { Button } from "@/components/ui/button";
 import { getCurrency } from "@/lib/workspace";
 import { formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Deals",
+  description: "Every deal by stage, with its value, owner and close date, in a board you can drag between stages.",
+  path: "/deals",
+});
 
 export const dynamic = "force-dynamic";
 

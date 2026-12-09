@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, EnvelopeSimple, Fire, Trophy } from "@phosphor-icons/react/dist/ssr";
 
@@ -6,6 +7,13 @@ import { ClosedTrend, StageBars, WinRateRing } from "@/components/dashboard/char
 import { loadDashboard } from "@/lib/queries/dashboard";
 import { getCurrency } from "@/lib/workspace";
 import { formatDay, formatMoney, timeAgo } from "@/lib/format";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Dashboard",
+  description: "The pipeline at a glance: open deals, the month's wins, tasks that are due and the deals that need a next step.",
+  path: "/dashboard",
+});
 
 export const dynamic = "force-dynamic";
 

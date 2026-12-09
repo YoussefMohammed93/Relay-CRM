@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { LoginForm } from "@/components/auth/login-form";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Sign in",
+  description: "Sign in to Relay, a sales workspace for companies, contacts, deals and pipeline. A demo account is open to anyone.",
+  path: "/login",
+  index: true,
+});
 
 export const dynamic = "force-dynamic";
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
@@ -12,6 +13,13 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { getCurrency } from "@/lib/workspace";
 import { formatMoney, initials, timeAgo } from "@/lib/format";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Companies",
+  description: "The accounts in the workspace, with their owner, size and open pipeline.",
+  path: "/companies",
+});
 
 export const dynamic = "force-dynamic";
 

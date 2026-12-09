@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaretLeft } from "@phosphor-icons/react/dist/ssr";
@@ -15,6 +16,12 @@ import {
 import { InboxToolbar } from "@/components/inbox/inbox-toolbar";
 import { InboxList } from "@/components/inbox/inbox-list";
 import { MessagePanel } from "@/components/inbox/message-panel";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Message",
+  description: "One message, with the contact, company and deal it belongs to.",
+});
 
 export const dynamic = "force-dynamic";
 
