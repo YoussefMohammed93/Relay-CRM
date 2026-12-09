@@ -19,12 +19,12 @@ function toISO(date: Date) {
 
 const CALENDAR_STYLE = {
   ...popupSurface,
-  "--rdp-accent-color": "#5b8dff",
+  "--rdp-accent-color": "var(--relay-accent)",
   "--rdp-accent-background-color": "rgba(91,141,255,0.18)",
   "--rdp-day-height": "34px",
   "--rdp-day-width": "34px",
   "--rdp-day_button-border-radius": "10px",
-  "--rdp-today-color": "#9db8ff",
+  "--rdp-today-color": "var(--relay-accent)",
   "--rdp-outside-opacity": "0.35",
   "--rdp-nav-height": "2rem",
   "--rdp-months-gap": "0",
@@ -90,7 +90,7 @@ export function DatePicker({
                   onChange("");
                   setOpen(false);
                 }}
-                className="cursor-pointer rounded-lg px-2 py-1 text-[11.5px] text-relay-text-2 transition-colors hover:bg-relay-raised-hover hover:text-white"
+                className="cursor-pointer rounded-lg px-2 py-1 text-[11.5px] text-relay-text-2 transition-colors hover:bg-relay-raised-hover hover:text-relay-text-1"
               >
                 Clear
               </button>

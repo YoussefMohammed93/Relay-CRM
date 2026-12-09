@@ -14,6 +14,8 @@ export type Action =
   | "activity:create"
   | "email:handle"
   | "email:assign"
+  | "profile:update"
+  | "workspace:manage"
   | "task:create"
   | "task:done"
   | "pipeline:manage"
@@ -48,6 +50,7 @@ export function can(actor: Actor, action: Action, resource?: Resource): boolean 
     case "company:archive":
     case "pipeline:manage":
     case "team:manage":
+    case "workspace:manage":
     case "demo:control":
       return false;
     case "deal:create":
@@ -55,6 +58,7 @@ export function can(actor: Actor, action: Action, resource?: Resource): boolean 
     case "company:create":
     case "activity:create":
     case "email:handle":
+    case "profile:update":
     case "task:create":
     case "task:done":
       return true;
@@ -81,6 +85,8 @@ export function deniedReason(actor: Actor, action: Action): string | null {
       return "Only an admin can change the owner.";
     case "pipeline:manage":
       return "Only an admin can edit the pipeline.";
+    case "workspace:manage":
+      return "Only an admin can change the workspace.";
     case "team:manage":
       return "Only an admin can manage the team.";
     case "demo:control":

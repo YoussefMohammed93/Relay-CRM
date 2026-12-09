@@ -52,13 +52,13 @@ export function Sidebar({ unread = 0 }: { unread?: number }) {
               "flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors outline-none focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-relay-accent/60",
               active
                 ? "bg-relay-accent-soft text-relay-text-1"
-                : "text-relay-text-2 hover:bg-white/5 hover:text-relay-text-1",
+                : "text-relay-text-2 hover:bg-relay-raised hover:text-relay-text-1",
             )}
           >
             <Icon size={17} weight={active ? "fill" : "regular"} />
             <span className="flex-1">{label}</span>
             {href === "/inbox" && unread > 0 ? (
-              <span className="rounded-full bg-relay-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-white">
+              <span className="rounded-full bg-relay-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-relay-text-1">
                 {unread}
               </span>
             ) : null}

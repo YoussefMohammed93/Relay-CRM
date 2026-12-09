@@ -68,12 +68,12 @@ export function InboxToolbar({ counts }: { counts: InboxCounts }) {
               className={cn(
                 "flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-xl px-3 text-[12.5px] font-medium transition-colors",
                 isActive
-                  ? "bg-relay-raised-hover text-white"
-                  : "text-relay-text-2 hover:bg-relay-raised hover:text-white",
+                  ? "bg-relay-raised-hover text-relay-text-1"
+                  : "text-relay-text-2 hover:bg-relay-raised hover:text-relay-text-1",
               )}
             >
               {filter.label}
-              <span className="grid size-[18px] place-items-center rounded-full bg-white/10 text-[10.5px] tabular-nums text-relay-text-2">
+              <span className="grid size-[18px] place-items-center rounded-full bg-relay-raised-hover text-[10.5px] tabular-nums text-relay-text-2">
                 {counts[filter.countKey]}
               </span>
             </button>

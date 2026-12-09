@@ -66,7 +66,7 @@ export default async function MessagePage({
       <div className="flex min-w-0 flex-col gap-3">
         <Link
           href={`/inbox${search.toString() ? `?${search.toString()}` : ""}`}
-          className="inline-flex w-fit items-center gap-1.5 rounded-xl px-1 py-1 text-[12.5px] font-medium text-relay-text-2 transition-colors hover:text-white lg:hidden"
+          className="inline-flex w-fit items-center gap-1.5 rounded-xl px-1 py-1 text-[12.5px] font-medium text-relay-text-2 transition-colors hover:text-relay-text-1 lg:hidden"
         >
           <CaretLeft size={14} /> Inbox
         </Link>

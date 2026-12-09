@@ -2,10 +2,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { EditTaskButton } from "@/components/tasks/task-dialog";
 import { TaskDoneButton } from "@/components/tasks/task-done-button";
 import { cn } from "@/lib/utils";
 import { formatDay, initials, timeAgo } from "@/lib/format";
-import type { TaskItem } from "@/lib/queries/task";
+import type { DealOption, TaskItem } from "@/lib/queries/task";
 
 const PRIORITY_TONE: Record<string, string> = {
   HIGH: "border-relay-danger/35 bg-relay-danger/10 text-relay-danger",
@@ -48,7 +49,25 @@ function Linked({ item }: { item: TaskItem }) {
  * Clicking a row opens the deal or company it belongs to; the done control
  * sits above the row link so it stays its own target.
  */
-export function TaskList({ items }: { items: TaskItem[] }) {
+export function TaskList({
+  items,
+  owners,
+  deals,
+  viewerId,
+}: {
+  items: TaskItem[];
+  owners: { id: string; name: string }[];
+  deals: DealOption[];
+  viewerId: string;
+}) {
+  const draftFor = (item: TaskItem) => ({
+    id: item.id,
+    title: item.title,
+    dueAt: item.dueAt ? new Date(item.dueAt).toISOString() : null,
+    priority: item.priority,
+    ownerId: item.ownerId,
+    dealId: item.link?.kind === "deal" ? item.link.id : null,
+  });
   return (
     <>
       <div className="flex flex-col gap-2 md:hidden">
@@ -57,7 +76,7 @@ export function TaskList({ items }: { items: TaskItem[] }) {
           return (
             <div
               key={item.id}
-              className="relative flex flex-col gap-2 rounded-2xl border border-relay-card-border bg-[#19192e99] px-4 py-3 md:bg-[#0000a10c]"
+              className="relative flex flex-col gap-2 rounded-2xl border border-relay-card-border bg-relay-card-fill px-4 py-3 md:bg-relay-card-fill-md"
             >
               <div className="flex items-start justify-between gap-3">
                 {href ? (
@@ -72,7 +91,7 @@ export function TaskList({ items }: { items: TaskItem[] }) {
                       size={13}
                       weight="bold"
                       aria-hidden
-                      className="shrink-0 text-relay-text-3 group-hover:text-white"
+                      className="shrink-0 text-relay-text-3 group-hover:text-relay-text-1"
                     />
                   </Link>
                 ) : (
@@ -105,9 +124,16 @@ export function TaskList({ items }: { items: TaskItem[] }) {
                 <span className="truncate">{item.ownerName}</span>
               </div>
 
-              {/* the done control sits above the card link so a tap on it never opens the record */}
-              <div className="relative z-10 mt-0.5 w-fit">
+              {/* the controls sit above the card link so a tap on them never opens the record */}
+              <div className="relative z-10 mt-0.5 flex w-fit items-center gap-1.5">
                 <TaskDoneButton id={item.id} done={Boolean(item.doneAt)} />
+                <EditTaskButton
+                  task={draftFor(item)}
+                  owners={owners}
+                  deals={deals}
+                  viewerId={viewerId}
+                  title={item.title}
+                />
               </div>
             </div>
           );
@@ -142,7 +168,7 @@ export function TaskList({ items }: { items: TaskItem[] }) {
                       >
                         <span
                           className={cn(
-                            "truncate font-medium group-hover:text-white",
+                            "truncate font-medium group-hover:text-relay-text-1",
                             item.doneAt ? "text-relay-text-3 line-through" : "text-relay-text-1",
                           )}
                         >
@@ -185,7 +211,16 @@ export function TaskList({ items }: { items: TaskItem[] }) {
                     </span>
                   </td>
                   <td className="relative z-10 px-4 py-3 text-right">
-                    <TaskDoneButton id={item.id} done={Boolean(item.doneAt)} />
+                    <div className="flex items-center justify-end gap-1.5">
+                      <EditTaskButton
+                        task={draftFor(item)}
+                        owners={owners}
+                        deals={deals}
+                        viewerId={viewerId}
+                        title={item.title}
+                      />
+                      <TaskDoneButton id={item.id} done={Boolean(item.doneAt)} />
+                    </div>
                   </td>
                 </tr>
               );

@@ -6,7 +6,7 @@ export default function DealDetailLoading() {
     <div className="flex flex-col gap-5">
       <Skeleton className="h-3.5 w-20" />
 
-      <div className="border-b border-white/10 pb-5">
+      <div className="border-b border-relay-hairline pb-5">
         <Skeleton className="h-7 w-72 max-w-full" />
         <Skeleton className="mt-2.5 h-3.5 w-56 max-w-full" />
       </div>

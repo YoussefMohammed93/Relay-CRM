@@ -40,18 +40,18 @@ export const selectClass =
 
 /** A secondary button: outlined, readable, never a black slab that flips to white. */
 export const secondaryButtonClass =
-  "border-relay-hairline bg-relay-raised text-relay-text-1 hover:border-relay-hairline hover:bg-relay-raised-hover hover:text-white";
+  "border-relay-hairline bg-relay-raised text-relay-text-1 hover:border-relay-hairline hover:bg-relay-raised-hover hover:text-relay-text-1";
 
 /** One tab treatment across the app: real padding, readable label, clear active state. */
 export const tabsListClass =
   "inline-flex h-auto w-fit items-center gap-1 rounded-2xl border border-relay-hairline bg-relay-raised/50 p-2";
 
 export const tabsTriggerClass =
-  "h-10 gap-2 rounded-xl px-4 text-[13px] font-medium text-relay-text-2 transition-colors data-active:bg-relay-raised-hover data-active:text-white";
+  "h-10 gap-2 rounded-xl px-4 text-[13px] font-medium text-relay-text-2 transition-colors data-active:bg-relay-raised-hover data-active:text-relay-text-1";
 
 /** The count that sits inside a tab. */
 export const tabBadgeClass =
-  "grid size-[18px] place-items-center rounded-full bg-white/10 text-[10.5px] font-medium tabular-nums text-relay-text-2 sm:size-5 sm:text-[11px]";
+  "grid size-[18px] place-items-center rounded-full bg-relay-raised-hover text-[10.5px] font-medium tabular-nums text-relay-text-2 sm:size-5 sm:text-[11px]";
 
 /** The trigger for the real Select component, matched to the inputs. */
 export const selectTriggerClass =
@@ -69,8 +69,8 @@ export const menuSurface: React.CSSProperties = {
 /** Dialogs stay the deepest surface in the app: a form you are filling in needs
  *  to be readable, so it is glass with a heavy tint rather than clear glass. */
 export const popupSurface: React.CSSProperties = {
-  background: "rgba(9, 20, 40, 0.94)",
+  background: "var(--relay-popup-surface)",
   backdropFilter: "blur(28px) saturate(140%)",
   WebkitBackdropFilter: "blur(28px) saturate(140%)",
-  borderColor: "rgba(255,255,255,0.12)",
+  borderColor: "var(--relay-popup-border)",
 };

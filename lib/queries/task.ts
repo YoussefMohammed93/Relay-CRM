@@ -127,6 +127,19 @@ export async function listTasks(params: {
   });
 }
 
+export type DealOption = { id: string; label: string };
+
+/** The records a task can hang off, newest activity first. */
+export async function taskDealOptions(): Promise<DealOption[]> {
+  const deals = await prisma.deal.findMany({
+    where: { status: "OPEN" },
+    orderBy: { lastActivityAt: "desc" },
+    take: 60,
+    select: { id: true, title: true, company: { select: { name: true } } },
+  });
+  return deals.map((deal) => ({ id: deal.id, label: `${deal.title} · ${deal.company.name}` }));
+}
+
 /** Everyone a task can be filtered by. */
 export async function taskOwners(): Promise<{ id: string; name: string }[]> {
   return prisma.user.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } });

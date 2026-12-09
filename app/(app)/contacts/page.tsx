@@ -161,7 +161,7 @@ export default async function ContactsPage({ searchParams }: { searchParams: Sea
                         </AvatarFallback>
                       </Avatar>
                       <span className="flex min-w-0 flex-col">
-                        <span className="truncate font-medium text-relay-text-1 group-hover:text-white">
+                        <span className="truncate font-medium text-relay-text-1 group-hover:text-relay-text-1">
                           {contact.firstName} {contact.lastName}
                         </span>
                         <span className="truncate text-[12px] text-relay-text-3">{contact.email}</span>

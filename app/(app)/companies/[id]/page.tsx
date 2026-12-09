@@ -225,7 +225,7 @@ export default async function CompanyDetailPage({ params }: { params: Promise<{ 
               {company.activities.map((activity, index) => (
                 <li key={activity.id} className="relative flex gap-3 pb-4 last:pb-0">
                   {index < company.activities.length - 1 ? (
-                    <span aria-hidden className="absolute left-[5px] top-3 h-full w-px bg-white/10" />
+                    <span aria-hidden className="absolute left-[5px] top-3 h-full w-px bg-relay-raised-hover" />
                   ) : null}
                   <span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-relay-accent-soft ring-1 ring-relay-accent/60" />
                   <div className="min-w-0 flex-1">

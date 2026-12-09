@@ -32,7 +32,7 @@ export function UserMenu({
           <button
             type="button"
             aria-label="Account menu"
-            className="flex cursor-pointer items-center gap-2 rounded-full border border-relay-hairline p-1 text-left transition-colors hover:border-relay-hairline hover:bg-relay-raised-hover hover:text-white md:py-1 md:pl-1 md:pr-2.5 transition-colors hover:bg-relay-raised-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-relay-accent/60"
+            className="flex cursor-pointer items-center gap-2 rounded-full border border-relay-hairline p-1 text-left transition-colors hover:border-relay-hairline hover:bg-relay-raised-hover hover:text-relay-text-1 md:py-1 md:pl-1 md:pr-2.5 transition-colors hover:bg-relay-raised-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-relay-accent/60"
           >
             <span
               className="grid size-7 place-items-center rounded-full bg-relay-accent-soft text-[11px] font-semibold text-relay-text-1"
@@ -66,13 +66,13 @@ export function UserMenu({
         <div className="p-1">
           <DropdownMenuItem
             render={<Link href="/settings" />}
-            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-white [&_svg]:text-current"
+            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-relay-text-1 [&_svg]:text-current"
           >
             <GearSix size={15} /> Settings
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() => signOut({ redirectTo: "/login" })}
-            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-white [&_svg]:text-current"
+            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-[13px] text-relay-text-2 data-[highlighted]:bg-relay-raised-hover data-[highlighted]:text-relay-text-1 [&_svg]:text-current"
           >
             <SignOut size={15} /> Sign out
           </DropdownMenuItem>

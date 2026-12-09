@@ -126,7 +126,7 @@ export function PagedList({ total, page, pageSize, pageCount, firstRow, lastRow,
               role="status"
               aria-live="polite"
               className="flex items-center gap-2 rounded-full border border-relay-card-border px-3.5 py-2 text-[12.5px] font-medium text-relay-text-1 shadow-[0_18px_40px_-20px_rgba(0,3,12,0.9)]"
-              style={{ background: "rgba(9, 20, 40, 0.94)", backdropFilter: "blur(18px)" }}
+              style={{ background: "var(--relay-popup-surface)", backdropFilter: "var(--relay-blur)" }}
             >
               <SpinnerGap size={15} className="animate-spin text-relay-accent" />
               Loading page {target ?? page}…
@@ -190,8 +190,8 @@ export function PagedList({ total, page, pageSize, pageCount, firstRow, lastRow,
                     className={cn(
                       "h-8 min-w-8 rounded-xl border px-2 text-[12.5px] font-medium tabular-nums transition-colors disabled:opacity-60",
                       entry === page
-                        ? "border-relay-accent/45 bg-relay-accent-soft text-white"
-                        : "border-transparent text-relay-text-2 hover:border-relay-card-border hover:bg-relay-raised-hover hover:text-white",
+                        ? "border-relay-accent/45 bg-relay-accent-soft text-relay-text-1"
+                        : "border-transparent text-relay-text-2 hover:border-relay-card-border hover:bg-relay-raised-hover hover:text-relay-text-1",
                     )}
                   >
                     {entry}
@@ -231,7 +231,7 @@ function PageButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-8 place-items-center rounded-xl border border-relay-card-border text-relay-text-2 transition-colors hover:bg-relay-raised-hover hover:text-white disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-relay-text-2"
+      className="grid size-8 place-items-center rounded-xl border border-relay-card-border text-relay-text-2 transition-colors hover:bg-relay-raised-hover hover:text-relay-text-1 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-relay-text-2"
     >
       {children}
     </button>

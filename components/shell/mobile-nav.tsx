@@ -106,7 +106,7 @@ export function MobileNav() {
                     "flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors",
                     active
                       ? "bg-relay-nav-active text-relay-text-1"
-                      : "text-relay-text-2 hover:bg-relay-raised-hover hover:text-white",
+                      : "text-relay-text-2 hover:bg-relay-raised-hover hover:text-relay-text-1",
                   )}
                 >
                   <Icon size={18} weight={active ? "fill" : "regular"} />

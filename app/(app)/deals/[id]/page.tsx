@@ -79,7 +79,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
     <div className="flex flex-col gap-5">
       <Link
         href="/deals"
-        className="inline-flex w-fit items-center gap-1.5 text-[12.5px] text-relay-text-3 transition-colors hover:text-white"
+        className="inline-flex w-fit items-center gap-1.5 text-[12.5px] text-relay-text-3 transition-colors hover:text-relay-text-1"
       >
         <ArrowLeft size={14} /> All deals
       </Link>
@@ -243,7 +243,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
           <Panel title="Details">
             <dl className="flex flex-col gap-3 text-[13px]">
               <Row label="Company">
-                <Link href={`/companies/${deal.companyId}`} className="text-relay-text-1 hover:text-white hover:underline">
+                <Link href={`/companies/${deal.companyId}`} className="text-relay-text-1 hover:text-relay-text-1 hover:underline">
                   {deal.companyName}
                 </Link>
                 {deal.companyIndustry ? (
@@ -252,7 +252,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
               </Row>
               <Row label="Contact">
                 {deal.contactId ? (
-                  <Link href={`/contacts/${deal.contactId}`} className="text-relay-text-1 hover:text-white hover:underline">
+                  <Link href={`/contacts/${deal.contactId}`} className="text-relay-text-1 hover:text-relay-text-1 hover:underline">
                     {deal.contactName}
                   </Link>
                 ) : (
@@ -311,7 +311,7 @@ function Empty({ children }: { children: React.ReactNode }) {
 
 function StatusPill({ status }: { status: DealDetail["status"] }) {
   const tone = {
-    OPEN: "border-relay-accent/40 bg-relay-accent-soft text-white",
+    OPEN: "border-relay-accent/40 bg-relay-accent-soft text-relay-text-1",
     WON: "border-relay-success/35 bg-relay-success/10 text-relay-success",
     LOST: "border-relay-danger/35 bg-relay-danger/10 text-relay-danger",
   }[status];

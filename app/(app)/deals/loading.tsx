@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function DealsLoading() {
   return (
     <div className="flex flex-col gap-5">
-      <div className="border-b border-white/10 pb-5">
+      <div className="border-b border-relay-hairline pb-5">
         <Skeleton className="h-7 w-28" />
         <Skeleton className="mt-2.5 h-3.5 w-72 max-w-full" />
       </div>
