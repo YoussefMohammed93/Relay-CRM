@@ -27,6 +27,13 @@ function resolveSiteUrl(): string {
 export const SITE_TITLE = `${SITE_NAME} · Sales workspace`;
 
 /**
+ * The card a shared link shows. The files sit next to the root layout, so the
+ * site's own pages get them from the file convention; a page that declares its
+ * own Open Graph block replaces that block, so it names the image here too.
+ */
+const SOCIAL_IMAGE = { url: "/opengraph-image.png", width: 1200, height: 630, alt: `${SITE_NAME}, a sales workspace` };
+
+/**
  * Metadata for one page: its title (the root layout adds " · Relay"), the
  * canonical URL, and robots. Everything behind the sign-in is private, so the
  * default is noindex; only the sign-in page asks to be indexed.
@@ -50,8 +57,14 @@ export function pageMetadata(options: {
       title: sharedTitle,
       description: options.description,
       ...(options.path ? { url: options.path } : {}),
+      images: [SOCIAL_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: sharedTitle, description: options.description },
+    twitter: {
+      card: "summary_large_image",
+      title: sharedTitle,
+      description: options.description,
+      images: ["/twitter-image.png"],
+    },
     robots: index ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
