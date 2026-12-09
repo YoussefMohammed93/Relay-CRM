@@ -246,9 +246,9 @@
   --relay-danger-strong: #b42318;
 
   --relay-glass-alpha: 0.66;
-  --relay-tint: rgba(255, 255, 255, 0.66);
+  --relay-tint: rgba(255, 255, 255, 0.25);
   --relay-nav-active: rgba(12, 32, 64, 0.08);
-  --relay-blur: blur(24px) saturate(115%);
+  --relay-blur: blur(5px) saturate(130%);
 
   --relay-hairline: rgba(12, 32, 64, 0.14);
   --relay-card-border: rgba(12, 32, 64, 0.12);
@@ -262,7 +262,7 @@
   --relay-scroll-track-tint: rgba(12, 32, 64, 0.04);
 
   --relay-backdrop: url("/app-backdrop-light.png");
-  --relay-card-fill: rgba(255, 255, 255, 0.72);
+  --relay-card-fill: rgba(255, 255, 255, 0.32);
   --relay-card-fill-md: rgba(12, 32, 64, 0.035);
   --relay-sticky: #eef3fb;
   --relay-sticky-hover: #e3ebf8;
@@ -271,10 +271,10 @@
   --relay-hover-text: var(--relay-text-1);
   --relay-nav-active-bg: var(--relay-accent-strong);
   --relay-nav-active-text: #ffffff;
-  --relay-field-bg: #ffffff;
+  --relay-field-bg: #0c204009;
   --relay-field-bg-hover: #ffffff;
-  --relay-tab-active-bg: #ffffff;
-  --relay-deal-card: rgba(255, 255, 255, 0.86);
+  --relay-tab-active-bg: #ffffff69;
+  --relay-deal-card: rgba(255, 255, 255, 0.36);
   --relay-deal-card-dragging: rgba(255, 255, 255, 0.98);
   --relay-edge-a: rgba(255, 255, 255, 0.95);
   --relay-edge-b: rgba(12, 32, 64, 0.12);

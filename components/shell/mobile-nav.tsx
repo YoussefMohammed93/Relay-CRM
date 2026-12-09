@@ -112,7 +112,7 @@ export function MobileNav() {
                   <Icon size={18} weight={active ? "fill" : "regular"} />
                   <span className="flex-1">{label}</span>
                   {active ? (
-                    <span className="text-[11px] uppercase tracking-[0.08em] text-relay-text-3">Current</span>
+                    <span className="text-[11px] uppercase tracking-[0.08em] text-white">Current</span>
                   ) : null}
                 </Link>
               );
