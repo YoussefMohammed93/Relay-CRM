@@ -19,26 +19,12 @@ export default async function LoginPage() {
       {/* The background is a generated image, softened by a blurred copy of itself at low
           opacity so the panel sits in light rather than on a flat scrim. */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/login-bg.jpg"
-          alt=""
-          className="absolute inset-0 size-full object-cover object-[78%_72%] sm:object-center"
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/login-bg.jpg"
-          alt=""
-          className="absolute inset-0 size-full scale-105 object-cover object-[78%_72%] opacity-[0.38] sm:object-center"
+        <div className="login-art absolute inset-0" />
+        <div
+          className="login-art absolute inset-0 scale-105 opacity-[0.38]"
           style={{ filter: "blur(26px) saturate(120%)" }}
         />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(4,16,31,0.34) 0%, rgba(4,16,31,0.18) 45%, rgba(4,16,31,0.42) 100%)",
-          }}
-        />
+        <div className="login-veil absolute inset-0" />
       </div>
 
       <div className="relative w-full max-w-[400px] animate-[relay-rise_.5s_cubic-bezier(.22,1,.36,1)_both]">

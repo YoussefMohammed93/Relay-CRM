@@ -8,7 +8,7 @@ export function PageHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <header className="border-b border-white/10 pb-5">
+    <header className="border-b border-relay-hairline pb-5">
       <div className="flex items-start justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight text-relay-text-1">{title}</h1>
         {action ? <div className="shrink-0">{action}</div> : null}

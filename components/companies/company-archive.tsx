@@ -78,7 +78,7 @@ export function CompanyArchiveButton({
             Cancel
           </Button>
           <Button
-            className="bg-relay-danger-strong text-white hover:bg-relay-danger-strong/90"
+            className="bg-relay-danger-strong text-relay-text-1 hover:bg-relay-danger-strong/90"
             onClick={onArchive}
             disabled={pending}
           >

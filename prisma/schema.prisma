@@ -124,6 +124,14 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
+/// One row for the workspace itself: the name and currency every page reads.
+model Workspace {
+  id          String   @id @default("workspace")
+  companyName String   @default("Relay")
+  currency    String   @default("USD") @db.Char(3)
+  updatedAt   DateTime @updatedAt
+}
+
 model Company {
   id         String       @id @default(uuid())
   name       String

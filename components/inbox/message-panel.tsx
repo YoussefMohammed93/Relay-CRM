@@ -41,7 +41,7 @@ export function MessagePanel({
           <span className="shrink-0 text-[11.5px] tabular-nums text-relay-text-3">{timeAgo(message.sentAt)}</span>
         </div>
 
-        <h2 className="mt-4 text-[17px] font-semibold leading-snug text-white">{message.subject}</h2>
+        <h2 className="mt-4 text-[17px] font-semibold leading-snug text-relay-text-1">{message.subject}</h2>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-relay-text-3">
           <span>to {message.toAddress}</span>

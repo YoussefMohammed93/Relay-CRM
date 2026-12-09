@@ -185,6 +185,68 @@
      keeps the aspect and crops instead of stretching, anchored centre so both
      glows survive the crop; no brightness term, the art is shown as drawn. */
   --relay-backdrop: url("/app-backdrop.png");
+
+  /* Card fills he pinned: the phone card and the same card from md up. */
+  --relay-card-fill: #19192e99;
+  --relay-card-fill-md: #0000a10c;
+  /* The opaque column that pins the first table column while it scrolls. */
+  --relay-sticky: #051021;
+  --relay-sticky-hover: #162131;
+  /* Dialogs sit deepest, so they get a heavier tint than the menus. */
+  --relay-popup-surface: rgba(9, 20, 40, 0.94);
+  --relay-popup-border: rgba(255, 255, 255, 0.12);
+  /* The sign-in screen has its own art and its own veil, both swapped by theme. */
+  --relay-login-art: url("/login-bg.jpg");
+  --relay-login-veil: linear-gradient(180deg, rgba(4, 16, 31, 0.34) 0%, rgba(4, 16, 31, 0.18) 45%, rgba(4, 16, 31, 0.42) 100%);
+  color-scheme: dark;
+}
+
+/* --- Light theme ---------------------------------------------------------
+   The dark values above are the default. `.light` swaps the same set, so every
+   surface, hairline, text colour and the backdrop follow the switch without a
+   single component knowing which theme is on. The light art plays the same
+   role as the dark one: soft blue mist low left, a bloom upper right, quiet in
+   the middle so text reads over it. */
+.light {
+  --relay-base: #e9eff9;
+  --relay-surface: #ffffff;
+  --relay-text-1: #081a33;
+  --relay-text-2: #2a4160;
+  --relay-text-3: #566d8d;
+  --relay-accent: #2f6bff;
+  --relay-accent-strong: #1b4fd1;
+  --relay-accent-soft: rgba(47, 107, 255, 0.14);
+  --relay-success: #067647;
+  --relay-warning: #b54708;
+  --relay-danger: #d92d20;
+  --relay-danger-strong: #b42318;
+
+  --relay-glass-alpha: 0.66;
+  --relay-tint: rgba(255, 255, 255, 0.66);
+  --relay-nav-active: rgba(12, 32, 64, 0.08);
+  --relay-blur: blur(24px) saturate(115%);
+
+  --relay-hairline: rgba(12, 32, 64, 0.14);
+  --relay-card-border: rgba(12, 32, 64, 0.12);
+  --relay-skeleton: rgba(12, 32, 64, 0.07);
+  --relay-hairline-soft: rgba(12, 32, 64, 0.09);
+  --relay-raised: rgba(12, 32, 64, 0.05);
+  --relay-raised-hover: rgba(12, 32, 64, 0.09);
+  --relay-rim: rgba(255, 255, 255, 0.92);
+
+  --relay-scroll-thumb: rgba(12, 32, 64, 0.22);
+  --relay-scroll-track-tint: rgba(12, 32, 64, 0.04);
+
+  --relay-backdrop: url("/app-backdrop-light.png");
+  --relay-card-fill: rgba(255, 255, 255, 0.72);
+  --relay-card-fill-md: rgba(12, 32, 64, 0.035);
+  --relay-sticky: #eef3fb;
+  --relay-sticky-hover: #e3ebf8;
+  --relay-popup-surface: rgba(255, 255, 255, 0.96);
+  --relay-popup-border: rgba(12, 32, 64, 0.14);
+  --relay-login-art: url("/app-backdrop-light.png");
+  --relay-login-veil: linear-gradient(180deg, rgba(233, 239, 249, 0.42) 0%, rgba(255, 255, 255, 0.12) 45%, rgba(233, 239, 249, 0.5) 100%);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -207,6 +269,10 @@
   --color-relay-hairline-soft: var(--relay-hairline-soft);
   --color-relay-raised: var(--relay-raised);
   --color-relay-raised-hover: var(--relay-raised-hover);
+  --color-relay-card-fill: var(--relay-card-fill);
+  --color-relay-card-fill-md: var(--relay-card-fill-md);
+  --color-relay-sticky: var(--relay-sticky);
+  --color-relay-sticky-hover: var(--relay-sticky-hover);
 }
 
 /* The app shell scope maps the preset's semantic variables onto Relay,
@@ -220,15 +286,15 @@
   --popover-foreground: var(--relay-text-1);
   --primary: var(--relay-accent-strong);
   --primary-foreground: #ffffff;
-  --secondary: rgba(255, 255, 255, 0.06);
+  --secondary: var(--relay-raised);
   --secondary-foreground: var(--relay-text-2);
-  --muted: rgba(255, 255, 255, 0.04);
+  --muted: var(--relay-raised);
   --muted-foreground: var(--relay-text-3);
   --accent: var(--relay-accent-soft);
   --accent-foreground: var(--relay-text-1);
   --destructive: var(--relay-danger);
   --border: var(--relay-hairline);
-  --input: rgba(255, 255, 255, 0.12);
+  --input: var(--relay-hairline);
   --ring: var(--relay-accent);
 }
 
@@ -254,6 +320,10 @@
 
 @layer components {
   /* The one surface: card, panel, table wrapper, dialog. */
+  .light .glass,
+  .light .surface {
+    box-shadow: 0 26px 60px -34px rgba(12, 32, 64, 0.28);
+  }
   .surface {
     position: relative;
     background: var(--relay-tint);
@@ -295,6 +365,22 @@
   /* The app backdrop: above the page background, below every piece of chrome.
      The shell sits in a higher stacking context (z-10), so the sidebar, the
      header bar and the mobile nav all stay on top of it. */
+  /* Sign-in art: the same two layers as before, now theme-aware. */
+  .login-art {
+    background-image: var(--relay-login-art);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 78% 72%;
+  }
+  @media (min-width: 640px) {
+    .login-art {
+      background-position: center;
+    }
+  }
+  .login-veil {
+    background: var(--relay-login-veil);
+  }
+
   .app-backdrop {
     position: fixed;
     inset: 0;
@@ -310,7 +396,23 @@
      crops both glows out and leaves a flat field. Anchoring the crop to the
      left keeps the mist in view on the single-column layouts. */
   @media (max-width: 1023px) {
-    .app-backdrop {
+    /* Sign-in art: the same two layers as before, now theme-aware. */
+  .login-art {
+    background-image: var(--relay-login-art);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 78% 72%;
+  }
+  @media (min-width: 640px) {
+    .login-art {
+      background-position: center;
+    }
+  }
+  .login-veil {
+    background: var(--relay-login-veil);
+  }
+
+  .app-backdrop {
       background-position: left center;
     }
   }

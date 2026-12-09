@@ -45,7 +45,7 @@ export function FilterSelect({
           <SelectItem
             key={item.value}
             value={item.value}
-            className="text-[13px] text-relay-text-2 focus:bg-relay-raised-hover focus:text-white data-highlighted:bg-relay-raised-hover data-highlighted:text-white"
+            className="text-[13px] text-relay-text-2 focus:bg-relay-raised-hover focus:text-relay-text-1 data-highlighted:bg-relay-raised-hover data-highlighted:text-relay-text-1"
           >
             {item.label}
           </SelectItem>

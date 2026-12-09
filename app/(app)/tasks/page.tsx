@@ -1,10 +1,11 @@
 import Link from "next/link";
 
 import { requireUser } from "@/lib/auth/session";
-import { listTasks, taskCounts, taskOwners, type TaskFilter } from "@/lib/queries/task";
+import { listTasks, taskCounts, taskDealOptions, taskOwners, type TaskFilter } from "@/lib/queries/task";
 import { PageHeader, EmptyState } from "@/components/shell/page-header";
 import { TasksToolbar } from "@/components/tasks/tasks-toolbar";
 import { TaskList } from "@/components/tasks/task-list";
+import { TaskDialog } from "@/components/tasks/task-dialog";
 import { Button } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
@@ -22,10 +23,11 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
   const priority = PRIORITIES.includes(params.priority ?? "") ? params.priority : undefined;
   const ownerId = params.owner || undefined;
 
-  const [items, counts, owners] = await Promise.all([
+  const [items, counts, owners, deals] = await Promise.all([
     listTasks({ q: params.q, filter, priority, ownerId, viewerId: user.id }),
     taskCounts(user.id),
     taskOwners(),
+    taskDealOptions(),
   ]);
 
   const filtered = Boolean(params.q || filter !== "all" || priority || ownerId);
@@ -35,6 +37,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
       <PageHeader
         title="Tasks"
         subtitle="Everything the team owes a customer, what is late, and what is already closed."
+        action={<TaskDialog mode="create" owners={owners} deals={deals} viewerId={user.id} />}
       />
 
       <TasksToolbar counts={counts} owners={owners} />
@@ -56,7 +59,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
           }
         />
       ) : (
-        <TaskList items={items} />
+        <TaskList items={items} owners={owners} deals={deals} viewerId={user.id} />
       )}
     </div>
   );
