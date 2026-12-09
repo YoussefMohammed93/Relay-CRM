@@ -29,13 +29,22 @@ export function Sidebar({ unread = 0 }: { unread?: number }) {
   return (
     <nav id="app-sidebar" className="glass-fill hidden h-full w-[236px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-relay-hairline p-3 lg:flex">
       <div className="px-3 pb-4 pt-3">
+        {/* the wordmark is drawn white for the dark field and navy for the light one */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/relay-logo-on-dark.svg"
           alt="Relay"
           width={104}
           height={29}
-          className="h-[29px] w-[104px]"
+          className="hidden h-[29px] w-[104px] dark:block"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/relay-logo-on-light.svg"
+          alt="Relay"
+          width={104}
+          height={29}
+          className="h-[29px] w-[104px] dark:hidden"
         />
         <p className="mt-2.5 text-[11px] uppercase tracking-[0.14em] text-relay-text-3">
           Sales workspace
@@ -51,14 +60,14 @@ export function Sidebar({ unread = 0 }: { unread?: number }) {
             className={cn(
               "flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors outline-none focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-relay-accent/60",
               active
-                ? "bg-relay-accent-soft text-relay-text-1"
+                ? "bg-relay-nav-active-bg text-relay-nav-active-text"
                 : "text-relay-text-2 hover:bg-relay-raised hover:text-relay-text-1",
             )}
           >
             <Icon size={17} weight={active ? "fill" : "regular"} />
             <span className="flex-1">{label}</span>
             {href === "/inbox" && unread > 0 ? (
-              <span className="rounded-full bg-relay-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-relay-text-1">
+              <span className="rounded-full bg-relay-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-white">
                 {unread}
               </span>
             ) : null}

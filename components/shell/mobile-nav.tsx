@@ -49,7 +49,7 @@ export function MobileNav() {
   const slotClass = (active: boolean) =>
     cn(
       "flex flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-[11px] transition-colors outline-none focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-relay-accent/60",
-      active ? "bg-relay-nav-active text-relay-text-1" : "text-relay-text-3 hover:text-relay-text-2",
+      active ? "bg-relay-nav-active-bg text-relay-nav-active-text" : "text-relay-text-3 hover:text-relay-text-2",
     );
 
   return (
@@ -105,7 +105,7 @@ export function MobileNav() {
                   className={cn(
                     "flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors",
                     active
-                      ? "bg-relay-nav-active text-relay-text-1"
+                      ? "bg-relay-nav-active-bg text-relay-nav-active-text"
                       : "text-relay-text-2 hover:bg-relay-raised-hover hover:text-relay-text-1",
                   )}
                 >

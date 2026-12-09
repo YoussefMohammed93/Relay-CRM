@@ -27,6 +27,7 @@ import { DealDelete } from "@/components/deals/deal-delete";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { secondaryButtonClass } from "@/components/ui/field";
+import { getCurrency } from "@/lib/workspace";
 import { formatDate, formatMoney, initials, timeAgo } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -59,6 +60,7 @@ const PRIORITY_TONE: Record<string, string> = {
 };
 
 export default async function DealDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const currency = await getCurrency();
   const user = await requireUser();
   const { id } = await params;
 
@@ -86,10 +88,11 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
 
       <PageHeader
         title={deal.title}
-        subtitle={`${deal.companyName}${deal.contactName ? ` · ${deal.contactName}` : ""} · ${formatMoney(deal.amount)}`}
+        subtitle={`${deal.companyName}${deal.contactName ? ` · ${deal.contactName}` : ""} · ${formatMoney(deal.amount, currency)}`}
         action={
           <div className="flex items-center gap-2">
             <DealDialog
+              currency={currency}
               companies={companies}
               contacts={contacts}
               stages={stages}
@@ -137,7 +140,7 @@ export default async function DealDetailPage({ params }: { params: Promise<{ id:
               <div className="text-right">
                 <p className="text-[10.5px] uppercase tracking-[0.14em] text-relay-text-3">Amount</p>
                 <p className="mt-1.5 text-xl font-semibold tabular-nums text-relay-text-1">
-                  {formatMoney(deal.amount)}
+                  {formatMoney(deal.amount, currency)}
                 </p>
               </div>
             </div>

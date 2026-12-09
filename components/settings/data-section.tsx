@@ -54,6 +54,12 @@ export function DataSection() {
               This deletes every company, contact, deal, activity, task and message in the workspace and lays the
               seeded set down again. It cannot be undone.
             </p>
+            {pending ? (
+              <p className="mt-3 flex items-center gap-2 text-[12px] text-relay-text-3">
+                <span className="size-3 animate-spin rounded-full border-2 border-relay-hairline border-t-relay-accent" />
+                Laying the seeded workspace back down. This takes a few seconds.
+              </p>
+            ) : null}
             <div className="mt-4 flex justify-end gap-2">
               <Button type="button" onClick={() => setOpen(false)} disabled={pending} className={secondaryButtonClass}>
                 Cancel

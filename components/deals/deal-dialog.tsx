@@ -18,6 +18,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Field, inputClass, popupSurface, secondaryButtonClass } from "@/components/ui/field";
+import { DealAmountField, DealCloseDateField, DealNameField } from "@/components/deals/deal-fields";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { dealInput } from "@/lib/schemas/deal";
 import { createDeal, updateDeal } from "@/lib/actions/deal";
@@ -49,6 +50,7 @@ export function DealDialog({
   defaults,
   defaultStageId,
   defaultOwnerId,
+  currency = "USD",
 }: {
   trigger: React.ReactElement;
   companies: { id: string; name: string }[];
@@ -59,6 +61,7 @@ export function DealDialog({
   defaults?: DealDefaults;
   defaultStageId?: string;
   defaultOwnerId?: string;
+  currency?: string;
 }) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
@@ -140,15 +143,11 @@ export function DealDialog({
               </p>
             ) : null}
 
-            <Field label="Deal name" htmlFor="deal-title" error={form.formState.errors.title?.message}>
-              <input
-                id="deal-title"
-                className={`${inputClass} w-full`}
-                placeholder="Helios fleet tracking renewal"
-                aria-invalid={Boolean(form.formState.errors.title)}
-                {...form.register("title")}
-              />
-            </Field>
+            <DealNameField
+              id="deal-title"
+              error={form.formState.errors.title?.message}
+              {...form.register("title")}
+            />
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Company" htmlFor="deal-company" error={form.formState.errors.companyId?.message}>
@@ -183,30 +182,18 @@ export function DealDialog({
                 />
               </Field>
 
-              <Field label="Amount (USD)" htmlFor="deal-amount" error={form.formState.errors.amount?.message}>
-                <input
-                  id="deal-amount"
-                  inputMode="decimal"
-                  className={`${inputClass} w-full tabular-nums`}
-                  placeholder="24,000"
-                  aria-invalid={Boolean(form.formState.errors.amount)}
-                  {...form.register("amount")}
-                />
-              </Field>
+              <DealAmountField
+                id="deal-amount"
+                currency={currency}
+                error={form.formState.errors.amount?.message}
+                {...form.register("amount")}
+              />
 
-              <Field
-                label="Close date"
-                htmlFor="deal-close"
+              <DealCloseDateField
+                value={String(form.watch("closeDate") ?? "")}
+                onChange={(value) => form.setValue("closeDate", value as FormValues["closeDate"], { shouldDirty: true })}
                 error={form.formState.errors.closeDate?.message}
-                hint="Optional"
-              >
-                <input
-                  id="deal-close"
-                  type="date"
-                  className={`${inputClass} w-full [color-scheme:dark]`}
-                  {...form.register("closeDate")}
-                />
-              </Field>
+              />
 
               <Field
                 label="Stage"

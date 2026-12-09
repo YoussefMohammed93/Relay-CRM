@@ -14,7 +14,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { popupSurface, secondaryButtonClass } from "@/components/ui/field";
+import { dangerButtonClass, popupSurface, secondaryButtonClass } from "@/components/ui/field";
 import { archiveCompany } from "@/lib/actions/company";
 
 export function CompanyArchiveButton({
@@ -78,7 +78,7 @@ export function CompanyArchiveButton({
             Cancel
           </Button>
           <Button
-            className="bg-relay-danger-strong text-relay-text-1 hover:bg-relay-danger-strong/90"
+            className={dangerButtonClass}
             onClick={onArchive}
             disabled={pending}
           >

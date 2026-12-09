@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CaretLeft } from "@phosphor-icons/react/dist/ssr";
 
 import { requireUser } from "@/lib/auth/session";
+import { getCurrency } from "@/lib/workspace";
 import {
   assignableUsers,
   getMessage,
@@ -27,6 +28,7 @@ export default async function MessagePage({
   params: Params;
   searchParams: SearchParams;
 }) {
+  const currency = await getCurrency();
   const user = await requireUser();
   const { id } = await params;
   const query = await searchParams;
@@ -70,7 +72,7 @@ export default async function MessagePage({
         >
           <CaretLeft size={14} /> Inbox
         </Link>
-        <MessagePanel message={message} activity={activity} assignees={assignees} canAssign={canAssign} />
+        <MessagePanel message={message} activity={activity} assignees={assignees} canAssign={canAssign} currency={currency} />
       </div>
     </div>
   );

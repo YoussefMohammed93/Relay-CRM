@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/db";
 import { PermissionError, requireCan } from "@/lib/auth/guard";
+import { requireUser } from "@/lib/auth/session";
 import { seedDatabase } from "@/lib/seed";
 import { fieldErrors, type ActionResult } from "@/lib/schemas/common";
 
@@ -256,17 +257,28 @@ export async function moveStage(id: string, direction: "up" | "down"): Promise<A
 /** Wipe the seeded records and lay them down again, exactly as a fresh install. */
 export async function resetDemoData(): Promise<ActionResult> {
   try {
-    await requireCan("demo:control");
-    await prisma.$transaction([
-      prisma.activity.deleteMany({}),
-      prisma.task.deleteMany({}),
-      prisma.email.deleteMany({}),
-      prisma.deal.deleteMany({}),
-      prisma.contact.deleteMany({}),
-      prisma.company.deleteMany({}),
-      prisma.pipelineStage.deleteMany({}),
-    ]);
-    await seedDatabase(prisma);
+    // The one action the demo account may take. Every other write stays
+    // refused for it, but a visitor who has clicked through the workspace
+    // needs a way to put the seeded set back, and an admin needs it on their
+    // own account, so this checks the role and skips the read-only guard.
+    const viewer = await requireUser();
+    if (viewer.role !== "ADMIN") throw new PermissionError("Only an admin can reset the demo data.");
+    // The wipe and the seed are one transaction. Seeding the demo takes a while
+    // over a remote database, and a request that is abandoned halfway must not
+    // leave the workspace half empty: it either lands whole or not at all.
+    await prisma.$transaction(
+      async (tx) => {
+        await tx.activity.deleteMany({});
+        await tx.task.deleteMany({});
+        await tx.email.deleteMany({});
+        await tx.deal.deleteMany({});
+        await tx.contact.deleteMany({});
+        await tx.company.deleteMany({});
+        await tx.pipelineStage.deleteMany({});
+        await seedDatabase(tx);
+      },
+      { timeout: 180_000, maxWait: 15_000 },
+    );
     revalidatePath("/", "layout");
     return { ok: true };
   } catch (error) {

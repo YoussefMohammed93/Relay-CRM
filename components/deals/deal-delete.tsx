@@ -15,7 +15,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { popupSurface, secondaryButtonClass } from "@/components/ui/field";
+import { dangerButtonClass, popupSurface, secondaryButtonClass } from "@/components/ui/field";
 import { deleteDeal } from "@/lib/actions/deal";
 
 export function DealDelete({ dealId, title }: { dealId: string; title: string }) {
@@ -57,7 +57,7 @@ export function DealDelete({ dealId, title }: { dealId: string; title: string })
           <AlertDialogClose render={<Button variant="outline" className={`${secondaryButtonClass} h-9 px-4`} />}>
             Keep it
           </AlertDialogClose>
-          <Button variant="destructive" className="h-9 px-4" onClick={remove} disabled={pending}>
+          <Button className={`h-9 px-4 ${dangerButtonClass}`} onClick={remove} disabled={pending}>
             {pending ? "Deleting…" : "Delete deal"}
           </Button>
         </AlertDialogFooter>

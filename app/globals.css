@@ -171,6 +171,30 @@
   --relay-raised-hover: rgba(255, 255, 255, 0.07);
   --relay-rim: rgba(255, 255, 255, 0.5);
 
+  /* Component-level tokens. Each one names a job rather than a colour, so the
+     light block below can restate it without a single component knowing which
+     theme is on. */
+  /* Hovered label inside a menu, a select, a tab or a dropdown item. */
+  --relay-hover-text: #ffffff;
+  /* The current page in the sidebar: a tinted pill with the label on top. */
+  --relay-nav-active-bg: var(--relay-accent-soft);
+  --relay-nav-active-text: var(--relay-text-1);
+  /* Fields read as a solid sheet rather than clear glass, so typing is easy. */
+  --relay-field-bg: rgba(255, 255, 255, 0.045);
+  --relay-field-bg-hover: rgba(255, 255, 255, 0.07);
+  /* The selected tab. */
+  --relay-tab-active-bg: rgba(255, 255, 255, 0.07);
+  /* A deal card on the board, and the same card while it is dragged. */
+  --relay-deal-card: rgba(12, 24, 48, 0.62);
+  --relay-deal-card-dragging: rgba(12, 24, 48, 0.94);
+  /* The lit rim along the top edge of a glass panel. */
+  --relay-edge-a: rgba(255, 255, 255, 0.5);
+  --relay-edge-b: rgba(255, 255, 255, 0.18);
+  --relay-edge-c: rgba(255, 255, 255, 0.06);
+  /* Used when the browser cannot frost glass: an opaque sheet of the same hue,
+     so the surface still reads as a panel instead of vanishing into the art. */
+  --relay-fallback-tint: rgba(8, 16, 36, 0.92);
+
   /* Scrollbars: one thin glass thumb, no behaviour change. Hover and drag keep
      the same colour on purpose, so the bar never flickers under the pointer. */
   --relay-scroll-thumb: rgba(255, 255, 255, 0.16);
@@ -244,7 +268,20 @@
   --relay-sticky-hover: #e3ebf8;
   --relay-popup-surface: rgba(255, 255, 255, 0.96);
   --relay-popup-border: rgba(12, 32, 64, 0.14);
-  --relay-login-art: url("/app-backdrop-light.png");
+  --relay-hover-text: var(--relay-text-1);
+  --relay-nav-active-bg: var(--relay-accent-strong);
+  --relay-nav-active-text: #ffffff;
+  --relay-field-bg: #ffffff;
+  --relay-field-bg-hover: #ffffff;
+  --relay-tab-active-bg: #ffffff;
+  --relay-deal-card: rgba(255, 255, 255, 0.86);
+  --relay-deal-card-dragging: rgba(255, 255, 255, 0.98);
+  --relay-edge-a: rgba(255, 255, 255, 0.95);
+  --relay-edge-b: rgba(12, 32, 64, 0.12);
+  --relay-edge-c: rgba(12, 32, 64, 0.05);
+  --relay-fallback-tint: rgba(255, 255, 255, 0.95);
+
+  --relay-login-art: url("/login-bg-light.png");
   --relay-login-veil: linear-gradient(180deg, rgba(233, 239, 249, 0.42) 0%, rgba(255, 255, 255, 0.12) 45%, rgba(233, 239, 249, 0.5) 100%);
   color-scheme: light;
 }
@@ -273,6 +310,12 @@
   --color-relay-card-fill-md: var(--relay-card-fill-md);
   --color-relay-sticky: var(--relay-sticky);
   --color-relay-sticky-hover: var(--relay-sticky-hover);
+  --color-relay-hover-text: var(--relay-hover-text);
+  --color-relay-nav-active-bg: var(--relay-nav-active-bg);
+  --color-relay-nav-active-text: var(--relay-nav-active-text);
+  --color-relay-field-bg: var(--relay-field-bg);
+  --color-relay-field-bg-hover: var(--relay-field-bg-hover);
+  --color-relay-tab-active-bg: var(--relay-tab-active-bg);
 }
 
 /* The app shell scope maps the preset's semantic variables onto Relay,
@@ -320,25 +363,31 @@
 
 @layer components {
   /* The one surface: card, panel, table wrapper, dialog. */
-  .light .glass,
-  .light .surface {
-    box-shadow: 0 26px 60px -34px rgba(12, 32, 64, 0.28);
+  /* The shadow is a token now: a deep one for the dark field, a soft blue one
+     for the light field, so neither theme borrows the other's weight. */
+  :root {
+    --relay-shadow: 0 30px 70px -34px rgba(0, 3, 12, 0.9);
+  }
+  .light {
+    --relay-shadow: 0 26px 60px -34px rgba(12, 32, 64, 0.26);
   }
   .surface {
     position: relative;
     background: var(--relay-tint);
+    -webkit-backdrop-filter: var(--relay-blur);
     backdrop-filter: var(--relay-blur);
     border: 1px solid var(--relay-card-border);
     border-radius: var(--radius-card);
-    box-shadow: 0 30px 70px -34px rgba(0, 3, 12, 0.9);
+    box-shadow: var(--relay-shadow);
   }
 
   .glass {
     position: relative;
     background: var(--relay-tint);
+    -webkit-backdrop-filter: var(--relay-blur);
     backdrop-filter: var(--relay-blur);
     border: 1px solid var(--relay-hairline);
-    box-shadow: 0 30px 70px -34px rgba(0, 3, 12, 0.9);
+    box-shadow: var(--relay-shadow);
   }
 
   /* The rim: a masked gradient band, strong at the lit top edge. */
@@ -350,9 +399,9 @@
     padding: 1px;
     background: linear-gradient(
       180deg,
-      var(--relay-rim) 0%,
-      rgba(255, 255, 255, 0.18) 38%,
-      rgba(255, 255, 255, 0.06) 100%
+      var(--relay-edge-a) 0%,
+      var(--relay-edge-b) 38%,
+      var(--relay-edge-c) 100%
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -396,23 +445,7 @@
      crops both glows out and leaves a flat field. Anchoring the crop to the
      left keeps the mist in view on the single-column layouts. */
   @media (max-width: 1023px) {
-    /* Sign-in art: the same two layers as before, now theme-aware. */
-  .login-art {
-    background-image: var(--relay-login-art);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: 78% 72%;
-  }
-  @media (min-width: 640px) {
-    .login-art {
-      background-position: center;
-    }
-  }
-  .login-veil {
-    background: var(--relay-login-veil);
-  }
-
-  .app-backdrop {
+    .app-backdrop {
       background-position: left center;
     }
   }
@@ -421,7 +454,22 @@
      fields, selects, menus and the header bar. */
   .glass-fill {
     background: var(--relay-tint);
+    -webkit-backdrop-filter: var(--relay-blur);
     backdrop-filter: var(--relay-blur);
+  }
+}
+
+/* No frost: Safari before 9, Firefox before 103, and any browser with the
+   feature switched off. Glass over art would read as a hole, so each surface
+   falls back to an opaque sheet of its own hue. The tint alpha is raised
+   rather than replaced, which keeps the theme's colour and the border. */
+@supports not ((-webkit-backdrop-filter: blur(4px)) or (backdrop-filter: blur(4px))) {
+  .glass,
+  .surface,
+  .glass-fill,
+  .deal-card,
+  .deal-card-dragging {
+    background: var(--relay-fallback-tint);
   }
 }
 
@@ -456,7 +504,7 @@ nav.glass button:focus-visible {
   [data-slot="tabs-trigger"]:hover,
   [role="menuitem"]:hover,
   [role="option"]:hover {
-    color: #ffffff;
+    color: var(--relay-hover-text);
     background-color: var(--relay-raised-hover);
   }
 
@@ -534,16 +582,17 @@ nav.glass button:focus-visible {
    token rather than the bright rim. */
 .deal-card {
   position: relative;
-  background: rgba(12, 24, 48, 0.62);
+  background: var(--relay-deal-card);
+  -webkit-backdrop-filter: var(--relay-blur);
   backdrop-filter: var(--relay-blur);
   border: 1px solid var(--relay-card-border);
-  box-shadow: 0 22px 50px -30px rgba(0, 3, 12, 0.85);
+  box-shadow: var(--relay-shadow);
 }
 
 /* The card in the air is opaque enough that the card beneath it never reads
    through, which is what made the drag look broken on a phone. */
 .deal-card-dragging {
-  background: rgba(12, 24, 48, 0.94);
-  box-shadow: 0 34px 70px -28px rgba(0, 3, 12, 0.95);
+  background: var(--relay-deal-card-dragging);
+  box-shadow: var(--relay-shadow);
   cursor: grabbing;
 }

@@ -12,6 +12,7 @@ import { tabBadgeClass } from "@/components/ui/field";
 import { ContactDialog } from "@/components/contacts/contact-dialog";
 import { ContactArchiveButton } from "@/components/contacts/contact-archive";
 import { DealDialog } from "@/components/deals/deal-dialog";
+import { getCurrency } from "@/lib/workspace";
 import { formatMoney, formatDate, initials, timeAgo } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +26,7 @@ const SOURCE_LABEL: Record<string, string> = {
 };
 
 export default async function ContactDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const currency = await getCurrency();
   const { id } = await params;
   const user = await requireUser();
   const contact = await getContactDetail(id);
@@ -163,10 +165,10 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
           {[
             {
               label: "Open pipeline",
-              value: formatMoney(contact.stats.openPipeline),
+              value: formatMoney(contact.stats.openPipeline, currency),
               sub: `${contact.stats.openCount} open`,
             },
-            { label: "Won to date", value: formatMoney(contact.stats.won), sub: `${contact.stats.wonCount} closed` },
+            { label: "Won to date", value: formatMoney(contact.stats.won, currency), sub: `${contact.stats.wonCount} closed` },
             { label: "Deals", value: String(contact.deals.length), sub: "all time" },
             { label: "Last touch", value: timeAgo(lastTouch), sub: `${contact.activities.length} logged` },
           ].map((stat) => (
@@ -239,7 +241,7 @@ export default async function ContactDetailPage({ params }: { params: Promise<{ 
                         </span>
                       </td>
                       <td className="px-4 py-3 text-right tabular-nums text-relay-text-1">
-                        {formatMoney(Number(deal.amount))}
+                        {formatMoney(Number(deal.amount), currency)}
                       </td>
                       <td className="hidden px-4 py-3 text-relay-text-3 md:table-cell">
                         {deal.closeDate ? formatDate(deal.closeDate) : "—"}
